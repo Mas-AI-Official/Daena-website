@@ -69,9 +69,15 @@
       if (open) {
         if (!msgs.children.length) say('Hi, I\'m <strong>Daena</strong>. Ask me how I work, which models I use, or when I stop and check with you.', true);
         input.focus({ preventScroll: true });
-      } else btn.focus({ preventScroll: true });
+      } else (document.body.classList.contains('at-start') ? $('.desk-daena') : btn).focus({ preventScroll: true });
     };
     btn.addEventListener('click', function () { setChat(!panel.classList.contains('open')); });
+    /* On the first screen of the home page the big Daena is the chat button. The small one takes over after it. */
+    var big = $('.desk-daena');
+    if (big) {
+      big.addEventListener('click', function () { setChat(!panel.classList.contains('open')); });
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { document.body.classList.toggle('at-start', es[es.length - 1].isIntersecting); }, { rootMargin: '-90px 0px 0px 0px' }).observe(big);
+    }
     $('#chatClose').addEventListener('click', function () { setChat(false); });
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape') return;
@@ -89,7 +95,7 @@
     var greeted = false;
     try { greeted = !!sessionStorage.getItem('daena:greeted'); sessionStorage.setItem('daena:greeted', '1'); } catch (e) { /* private mode */ }
     if (!greeted) setTimeout(function () {
-      if (panel.classList.contains('open')) return;
+      if (panel.classList.contains('open') || document.body.classList.contains('at-start')) return;
       toast.style.display = 'flex';
       setTimeout(function () { toast.style.display = 'none'; }, 9000);
     }, 6000);
