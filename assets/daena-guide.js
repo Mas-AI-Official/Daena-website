@@ -4,7 +4,7 @@
    See README.md for the JSON. */
 (() => {
 const here = new URL('.', document.currentScript.src), box = document.getElementById('daena-guide'); if (!box) return;
-const data = JSON.parse(box.textContent), calm = matchMedia('(prefers-reduced-motion: reduce)').matches, small = matchMedia('(max-width:820px)'), light = data.look === 'light';
+const data = JSON.parse(box.textContent), calm = matchMedia('(prefers-reduced-motion: reduce)').matches, small = matchMedia('(max-width:820px)'), light = data.look !== 'dark';
 const COLORS = data.colors || ['#1f55f5','#6a3ff0','#0a9d5c','#12a3b4','#ffb400','#ff6207','#4a9bff','#e62b2b','#c53ce0','#ff4f94'];
 const host = document.createElement('div'), root = host.attachShadow({mode:'open'}); document.body.append(host);
 root.innerHTML = `<style>
