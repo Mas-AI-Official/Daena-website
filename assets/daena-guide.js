@@ -1,6 +1,7 @@
 /* Daena, the page guide. No service, no tracking: she only says what the page gives her.
    1. Put a JSON block on the page:  <script type="application/json" id="daena-guide">{...}</script>
-   2. Give any button the attribute  data-daena
+   2. She sits in the lower right corner, and a short note pops up as each section comes into view.
+      Any button with the attribute  data-daena  opens her too.
    See README.md for the JSON. */
 (() => {
 const here = new URL('.', document.currentScript.src), box = document.getElementById('daena-guide'); if (!box) return;
@@ -30,9 +31,21 @@ canvas{position:absolute;left:50%;top:50%;width:220px;height:220px;margin:-110px
 :focus-visible{outline:3px solid #1f55f5;outline-offset:2px}.stage :focus-visible{outline-color:#fff}
 @media(max-width:820px){dialog{inset:auto 0 0;width:100%;max-width:none;max-height:88vh;max-height:88svh;border-radius:28px 28px 0 0;transform:translateY(100%);transform-origin:50% 100%}.stage{height:158px}canvas{width:196px;height:196px;margin:-98px}}
 @media(max-height:620px){.stage{height:104px}canvas{width:140px;height:140px;margin:-70px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.me{position:fixed;right:calc(20px + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));z-index:29;width:68px;height:68px;padding:0;border:0;border-radius:50%;background:var(--p);box-shadow:0 10px 30px rgba(12,10,21,.24),0 1px 4px rgba(12,10,21,.16);display:grid;place-items:center;cursor:pointer;transition:transform .4s cubic-bezier(.22,1,.36,1),opacity .25s,visibility .25s}
+.me img{width:44px;height:44px;object-fit:contain;display:block;pointer-events:none}.me:hover{transform:scale(1.06)}.me:active{transform:scale(.96)}
+.me.off{opacity:0;visibility:hidden;transform:scale(.7)}
+.me.hop img{animation:hop .62s cubic-bezier(.3,1.5,.5,1)}@keyframes hop{0%{transform:none}35%{transform:translateY(-7px) rotate(-9deg)}70%{transform:translateY(1px) rotate(4deg)}100%{transform:none}}
+.tip{position:fixed;right:calc(20px + env(safe-area-inset-right));bottom:calc(100px + env(safe-area-inset-bottom));z-index:29;display:flex;align-items:stretch;max-width:min(300px,calc(100vw - 40px));border-radius:20px 20px 6px 20px;background:var(--p);color:var(--i);box-shadow:0 12px 36px rgba(12,10,21,.22),0 1px 4px rgba(12,10,21,.12);opacity:0;visibility:hidden;transform:translateY(10px) scale(.94);transform-origin:calc(100% - 34px) 100%;transition:opacity .2s,visibility .2s,transform .42s cubic-bezier(.22,1,.36,1)}
+.tip.side{right:calc(100px + env(safe-area-inset-right));bottom:calc(24px + env(safe-area-inset-bottom));border-radius:20px 20px 6px 20px;transform-origin:100% 80%}
+.tip.on{opacity:1;visibility:visible;transform:none}
+.tip button{border:0;background:none;color:inherit;font-family:inherit;cursor:pointer}
+.tip .t{flex:1;padding:13px 0 13px 18px;font-size:1rem;line-height:1.38;font-weight:500;letter-spacing:-.008em;text-align:left;text-wrap:balance}
+.tip .n{flex:none;width:44px;min-height:44px;display:grid;place-items:center;color:var(--d)}.tip .n:hover{color:var(--i)}
+@media(max-width:820px){.me{right:calc(14px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));width:58px;height:58px}.me img{width:38px;height:38px}.tip{right:calc(14px + env(safe-area-inset-right));bottom:calc(82px + env(safe-area-inset-bottom));max-width:min(272px,calc(100vw - 28px))}.tip.side{right:calc(82px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));max-width:calc(100vw - 98px)}}
+@media print{.me,.tip{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.tip{transform:none}}
 ${light ? '.stage{background:var(--daena-stage,#ebe2d4);color:#15171c}.x{color:#15171c;background:rgba(21,23,28,.09)}.x:hover{background:rgba(21,23,28,.17)}.stage :focus-visible{outline-color:#1f55f5}' : ''}
-</style><dialog aria-label="Daena, the page guide"><div class="stage"><canvas width="560" height="560" aria-hidden="true"></canvas><button class="x" type="button" aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3.5 3.5l11 11M14.5 3.5l-11 11"/></svg></button></div>
+</style><button class="me" type="button" aria-label="Ask Daena" aria-haspopup="dialog"><img alt=""></button><div class="tip"><button class="t" type="button"></button><button class="n" type="button" aria-label="Hide Daena’s notes"><svg width="14" height="14" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3.5 3.5l11 11M14.5 3.5l-11 11"/></svg></button></div><dialog aria-label="Daena, the page guide"><div class="stage"><canvas width="560" height="560" aria-hidden="true"></canvas><button class="x" type="button" aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3.5 3.5l11 11M14.5 3.5l-11 11"/></svg></button></div>
 <div class="talk"><p class="q" hidden></p><p class="say" aria-live="polite"></p><button class="go" type="button" hidden></button></div><ul class="asks"></ul><p class="note"></p></dialog>`;
 const $ = s => root.querySelector(s), dlg = $('dialog'), say = $('.say'), q = $('.q'), go = $('.go'), asks = $('.asks'); $('.note').textContent = data.note || 'Prepared answers, not the live app.';
 
@@ -65,11 +78,33 @@ function answer(a) { asked = true; done.add(a.q); q.hidden = false; q.textConten
 function tell(p) { place = p; asked = false; q.hidden = true; go.hidden = true; speak(p.say); list(next()) }
 function jump(to) { if (small.matches) close(); if (to[0] === '#') { const e = document.querySelector(to); e && e.scrollIntoView({behavior:calm ? 'auto' : 'smooth'}) } else location.href = to }
 function where() { let best = data.places[0]; for (const p of data.places) { const e = p.at && document.querySelector(p.at); if (e && e.getBoundingClientRect().top < innerHeight*.32) best = p } return best }
-function open(to) { if (dlg.open) return close(); if (!pic.src) pic.src = new URL(light ? 'daena-light.webp' : 'daena.webp', here); small.matches ? dlg.showModal() : dlg.show(); requestAnimationFrame(() => dlg.classList.add('in')); ripple(true); tell(where()); back = to }
-let back; function close() { clearInterval(talking); dlg.classList.remove('in'); setTimeout(() => { if (!dlg.classList.contains('in')) dlg.close() }, calm ? 0 : 260); back && back.focus({preventScroll:true}) }
+function open(to) { if (dlg.open) return close(); hush(); me.classList.add('off'); if (!pic.src) pic.src = new URL(light ? 'daena-light.webp' : 'daena.webp', here); small.matches ? dlg.showModal() : dlg.show(); requestAnimationFrame(() => dlg.classList.add('in')); ripple(true); tell(where()); back = to }
+let back; function close() { clearInterval(talking); dlg.classList.remove('in'); me.classList.remove('off'); setTimeout(() => { if (!dlg.classList.contains('in')) dlg.close() }, calm ? 0 : 260); back && back.focus({preventScroll:true}) }
 $('.x').onclick = close; dlg.addEventListener('cancel', e => { e.preventDefault(); close() }); dlg.addEventListener('click', e => { if (e.target === dlg && small.matches) close() });
 addEventListener('keydown', e => { if (e.key === 'Escape' && dlg.open) close() });
 document.addEventListener('click', e => { const b = e.target.closest('[data-daena]'); if (b) open(b) });
 // on a big screen she stays open and talks about whatever is in front of you
 let still; addEventListener('scroll', () => { if (!dlg.open || small.matches) return; clearTimeout(still); still = setTimeout(() => { const p = where(); if (p !== place && dlg.classList.contains('in') && !asked) { tell(p); ripple() } else if (p !== place) { place = p; asked = false } }, 260) }, {passive:true});
+
+// her corner: the avatar, and one short note as each section comes into view
+const me = $('.me'), tip = $('.tip'), line = $('.t'), told = new Set, KEY = 'daena-notes'; let quiet = data.notes === false, gone = 0, rest = 0;
+try { quiet ||= sessionStorage[KEY] === 'off' } catch {}
+$('.me img').src = new URL(data.mark || (light ? 'mark-light.png' : 'mark.png'), here);
+function hush() { clearTimeout(gone); clearTimeout(rest); tip.classList.remove('on') }
+// a note never lands on something you can press, watch or type in, and keeps off headings where it can
+const PRESS = 'a,button,input,textarea,select,summary,video[controls],label,[role=button]', seen = e => +getComputedStyle(e).opacity > .1;
+function free(easy) { const x0 = tip.offsetLeft - 8, y0 = tip.offsetTop - 10, x1 = x0 + tip.offsetWidth + 16, y1 = y0 + tip.offsetHeight + 16; if (x0 < 0) return false;
+  for (let y = y0; y <= y1; y += 13) for (let x = x0; x <= x1; x += 21) for (let e of document.elementsFromPoint(Math.min(x, innerWidth - 2), Math.min(y, innerHeight - 2))) if (e !== host && (e.closest(PRESS) || (e = e.closest(easy ? '[data-daena-clear]' : 'h1,h2,h3,[data-daena-clear]')) && seen(e))) return false; return true }
+function spot(easy) { for (const s of [false, true]) { tip.classList.toggle('side', s); if (free(easy)) return true } }
+function note(easy) { const p = where(), text = p && (p.tip || p.say); if (quiet || !p || told.has(p) || dlg.open || document.querySelector('dialog[open]')) return;
+  line.textContent = text; if (!spot() && !(easy === true && spot(true))) return; told.add(p); tip.classList.add('on'); me.classList.remove('hop'); void me.offsetWidth; me.classList.add('hop'); stay() }
+function stay() { clearTimeout(gone); gone = setTimeout(hush, 2600 + line.textContent.length*70) }
+let at = null, end = 0; // she speaks a moment after a section arrives, and tries again when the page comes to rest
+function settle() { const p = where(); if (p !== at) { at = p; hush(); rest = setTimeout(note, 380) } clearTimeout(end); end = setTimeout(() => { if (tip.classList.contains('on') && !free(true)) hush(); note(true) }, 520) }
+addEventListener('scroll', settle, {passive:true}); setTimeout(settle, 1400);
+tip.onpointerenter = () => clearTimeout(gone); tip.onpointerleave = stay; tip.addEventListener('focusin', () => clearTimeout(gone)); tip.addEventListener('focusout', stay);
+line.onclick = () => open(me); me.onclick = () => open(me); $('.n').onclick = () => { quiet = true; hush(); try { sessionStorage[KEY] = 'off' } catch {} me.focus({preventScroll:true}) };
+// she steps aside while you type
+addEventListener('focusin', e => { if (e.target.matches && e.target.matches('input,textarea,select')) { hush(); me.classList.add('off') } });
+addEventListener('focusout', e => { if (e.target.matches && e.target.matches('input,textarea,select') && !dlg.open) me.classList.remove('off') });
 })();

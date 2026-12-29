@@ -9,14 +9,14 @@ One story, told by scrolling. Coloured tiles spiral out, settle into her ten dep
 The film and the clips are drawings of the idea, not recordings of the app. The one picture of the app says so under it.
 
 ## The other pages
-Same words as the first version of this rebuild, in the look of the home page. The terms and the privacy policy keep their wording; only quotation marks changed to the curly kind.
+Written in the look of the home page. The terms and the privacy policy keep their wording; only quotation marks changed to the curly kind.
 
 ## Daena on every page
-"Ask Daena" opens a panel where she explains the page. The answers are written by hand and labelled as prepared. No service behind it, nothing typed, nothing sent.
+She sits in the bottom right corner as a small round avatar. As a section arrives she shows one short note about it, which can be closed for the visit. Pressing her opens a panel with prepared questions. The answers are written by hand and labelled as prepared. No service behind it, nothing typed, nothing sent.
 
 ## Kept
 - The two films
 - The demo form. It says "sent" only when the mail service confirms it, and offers email if it fails.
 
 ## Rule used for the text
-Product facts were checked against the product's code. A number, result or credential without a source was left out.
+Product facts were checked against the product's code. A number, result or credential without a source was left out. Every line was then checked against Wikipedia's page "Signs of AI writing" and rewritten in plain, specific words where it read like a slogan.

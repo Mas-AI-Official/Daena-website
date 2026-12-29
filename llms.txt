@@ -10,7 +10,7 @@ State: private preview. There is no public download, sign-up or price. Demos are
 - Runs commands, including long ones in the background.
 - With Gmail connected: searches, reads and drafts email. Sending waits for approval.
 - Asks three or more models the same question and returns one answer (a council).
-- Uses about 200 skills, called by a slash and the skill's name.
+- Uses over 200 skills, called by a slash and the skill's name.
 
 ## Models
 No single provider is required.
