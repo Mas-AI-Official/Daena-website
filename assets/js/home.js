@@ -139,6 +139,10 @@
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) show(steps.indexOf(e.target)); }); }, { rootMargin: '-49% 0px -49% 0px' });
     steps.forEach(function (s) { io.observe(s); });
   }
+  /* Tabbing into a window that isn't showing brings its step into view first. */
+  panels.forEach(function (p, i) {
+    p.addEventListener('focusin', function () { if (story.classList.contains('pinned') && !p.classList.contains('now')) { show(i); steps[i].scrollIntoView({ block: 'center' }); } });
+  });
   drawJob();
 
   /* ---- Departments: sixty points in a sunflower spiral, gathered into ten cells by scrolling ---- */

@@ -23,7 +23,7 @@ Then open http://localhost:8000.
 | `assets/js/site.js` | Navbar, avatar and chat answers, demo form |
 | `assets/js/home.js` | The job on the home page, the departments drawing, the modes |
 | `assets/js/deck.js` | Pitch deck keys and buttons |
-| `videos/`, `assets/js/video-player.js` | The two videos and their player, unchanged |
+| `videos/`, `assets/js/video-player.js` | The two videos and their player (one fix: a first visit no longer starts silent) |
 | `llms.txt` `llms-full.txt` | The same facts, for AI assistants |
 
 The header and footer are repeated in every page. Change them in all of them.

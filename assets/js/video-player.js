@@ -25,7 +25,8 @@
     video.preload = "none";
 
     // Restore volume and speed
-    const savedVol = +localStorage.getItem("daena:vid:vol");
+    const storedVol = localStorage.getItem("daena:vid:vol");
+    const savedVol = storedVol === null ? 0.8 : +storedVol; // a first visit used to start silent
     if (!Number.isNaN(savedVol)) video.volume = Math.min(1, Math.max(0, savedVol));
     vol.value = video.volume;
     

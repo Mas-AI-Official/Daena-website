@@ -4,7 +4,7 @@
 The old site described the first Daena and led with governance. Daena was rebuilt in October 2026 around doing the work, with governance as a setting. The site now says that.
 
 ## Kept
-- Both home page videos and their player.
+- Both home page videos and their player. One fix there: on a first visit the sound no longer starts at zero.
 - Daena's avatar and her chat. The answers are new and are labelled as written answers.
 - The glass navbar.
 - The wording of the terms and the privacy policy. Only the frame around them is new.

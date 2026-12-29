@@ -99,8 +99,8 @@ html:not(.js) .jobs{display:none}
   .pinned .step{min-height:max(46vh,360px);display:flex;align-items:center;padding:0}
   .pinned .stage{display:block}
   .pinned .stage-in{background:var(--raised);border-radius:var(--r-surface);box-shadow:var(--shadow-window);position:sticky;top:max(96px,calc(50vh - 235px));height:470px}
-  .pinned .stage .panel{position:absolute;inset:0;margin:0;opacity:0;visibility:hidden;box-shadow:none;transition:opacity 140ms linear,visibility 0s 140ms;display:flex;flex-direction:column}
-  .pinned .stage .panel.now{opacity:1;visibility:visible;transition:opacity var(--dur-panel) linear 100ms}
+  .pinned .stage .panel{position:absolute;inset:0;margin:0;opacity:0;pointer-events:none;box-shadow:none;transition:opacity 140ms linear;display:flex;flex-direction:column}
+  .pinned .stage .panel.now{opacity:1;pointer-events:auto;transition:opacity var(--dur-panel) linear 100ms}
   .pinned .stage .panel-in{transform:translateY(14px);transition:transform var(--dur-panel) var(--ease)} .pinned .stage .panel.now .panel-in{transform:none}
   .pinned .stage .panel-in{flex:1;overflow:auto}
   .pinned .step>div{opacity:.72;transition:opacity var(--dur-panel) var(--ease)}
@@ -207,7 +207,8 @@ html:not(.js) .lattice,html:not(.js) .dept-now,html:not(.js) .log-act,html:not(.
 @media(min-width:900px){.films{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .films h3{margin:var(--space-5) 0 var(--space-2)}
 .daena-video .overlay-play{background:linear-gradient(180deg,rgb(11 13 15 / .25),rgb(11 13 15 / .6))}
-.daena-video .overlay-play svg{fill:var(--text)}
+.daena-video .overlay-play svg{fill:var(--text)} .daena-video .overlay-play span{display:none}
+.daena-video .controls .btn{padding:0;min-height:44px;gap:0;color:var(--text)} .daena-video .controls .btn svg{flex:none}
 
 /* Form */
 .form{display:grid;gap:var(--space-4)}
@@ -263,7 +264,7 @@ html:not(.js) .lattice,html:not(.js) .dept-now,html:not(.js) .log-act,html:not(.
 .end .quiet{margin-top:var(--space-7)}
 
 /* Adjustments to the kept parts */
-.nav-inner{background:rgba(8,11,20,.72)} .nav-inner .nav-link{color:rgba(242,239,232,.86)}
+.site-header:not(.scrolled) .nav-inner{background:rgba(8,11,20,.72)} .nav-inner .nav-link{color:rgba(242,239,232,.86)}
 .avatar-wrap{transition:opacity var(--dur-ui) var(--ease),visibility 0s} .at-start .avatar-wrap{opacity:0;visibility:hidden}
 .nav-cta-secondary{display:inline-flex;align-items:center;gap:.5rem;white-space:nowrap} .nav-cta-secondary img{width:20px;height:20px}
 @media(max-width:960px){.nav-inner .nav-cta-secondary{display:none}}
