@@ -1,0 +1,866 @@
+/* The design of mas-ai.co, from the MAS-AI website repo (main): globals.css, motion.css, home.css, stage.css,
+   scenes.css, pages.css and the footer of site.css. Kept as they are there, so both sites can be updated together.
+   Daena's own rules are in daena.css. */
+@layer reset, base, components;
+@layer reset {
+  *, *::before, *::after { box-sizing: border-box; }
+  body, h1, h2, h3, h4, p, ul, ol, dl, dd, figure, pre, fieldset { margin: 0; }
+  h1, h2, h3, h4 { font-size: inherit; font-weight: inherit; }
+  ul, ol, fieldset { padding: 0; border: 0; }
+  ul, ol { list-style: none; }
+  img, svg, video, canvas { display: block; }
+  button { background: none; border: 0; padding: 0; color: inherit; }
+  input, textarea { font: inherit; color: inherit; }
+}
+@layer base {
+  html {
+    background: var(--ground);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-variation-settings: 'wdth' var(--wdth-body);
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  body {
+    min-height: 100dvh;
+    background: var(--ground);
+    font-size: var(--step-0);
+    line-height: 1.6;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--gold); color: var(--gold-ink); }
+  h1, h2, h3, h4 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  img, svg, video { max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  [hidden] { display: none !important; }
+}
+
+@layer components {
+  /* Layout */
+  .wrap {
+    width: 100%;
+    max-width: var(--page-max);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+  .section { padding-block: var(--section-y); }
+  .section + .section { border-top: 1px solid var(--line); }
+
+  /* Type: one family; width axis carries hierarchy, weight carries emphasis */
+  .t-display {
+    font-size: var(--step-5);
+    font-weight: 620;
+    font-variation-settings: 'wdth' var(--wdth-display);
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+  }
+  .t-h2 {
+    font-size: var(--step-4);
+    font-weight: 600;
+    font-variation-settings: 'wdth' var(--wdth-display);
+    line-height: 1.02;
+    letter-spacing: -0.015em;
+  }
+  .t-h3 {
+    font-size: var(--step-2);
+    font-weight: 600;
+    font-variation-settings: 'wdth' var(--wdth-tight);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+  .t-h4 {
+    font-size: var(--step-1);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .t-lead { font-size: var(--step-1); line-height: 1.55; color: var(--text-2); max-width: var(--measure); }
+  .t-body { color: var(--text-2); max-width: var(--measure); }
+  .t-small { font-size: var(--step--1); color: var(--text-2); }
+  .t-mono {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    color: var(--text-3);
+  }
+  .t-label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+  .accent { color: var(--gold); }
+
+  /* Controls. One radius rule: controls and inputs 10px, surfaces 14px. No pills. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: var(--tap);
+    padding: 0.7rem 1.25rem;
+    border-radius: var(--r-control);
+    font-weight: 600;
+    font-size: 0.95rem;
+    line-height: 1;
+    white-space: nowrap;
+    border: 1px solid transparent;
+    touch-action: manipulation;
+    transition: background-color var(--dur-ui) var(--ease), border-color var(--dur-ui) var(--ease),
+      color var(--dur-ui) var(--ease), transform var(--dur-press) var(--ease);
+  }
+  .btn:active { transform: scale(0.97); }
+  /* In content, a button may wrap instead of widening its column past the screen (text at 175 to 200
+     percent pushed "Bring us a bottleneck" wider than a 390 px phone). The header CTA stays on one line. */
+  :is(main, footer) .btn { white-space: normal; max-width: 100%; line-height: 1.2; text-align: center; }
+  .btn-primary { background: var(--gold); color: var(--gold-ink); }
+  .btn-ghost { border-color: var(--line-ui); color: var(--text); }
+  @media (hover: hover) and (pointer: fine) {
+    .btn-primary:hover { background: var(--gold-hi); }
+    .btn-ghost:hover { border-color: var(--text-2); background: var(--panel); }
+    .btn:hover .lucide-arrow-right { transform: translateX(3px); }
+    .btn:hover .lucide-arrow-up-right { transform: translate(2px, -2px); }
+  }
+  /* Hover motion runs on one clock, --dur-ui (220 ms, above the 100 to 150 ms house range on purpose): the text,
+     its arrow and the button around it start and land together. */
+  .btn svg { width: 1rem; height: 1rem; flex: none; transition: transform var(--dur-ui) var(--ease); }
+
+  .link {
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-color: var(--line-ui);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    transition: text-decoration-color var(--dur-ui) var(--ease);
+  }
+  .link:hover { text-decoration-color: var(--gold); text-decoration-thickness: 2px; }
+  .link-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 600;
+    color: var(--text);
+    transition: color var(--dur-ui) var(--ease);
+  }
+  .link-arrow svg { width: 1rem; height: 1rem; transition: transform var(--dur-ui) var(--ease); }
+  @media (hover: hover) and (pointer: fine) {
+    .link-arrow:hover { color: var(--gold); }
+    .link-arrow:hover svg { transform: translateX(3px); }
+  }
+
+  /* Surfaces */
+  .surface {
+    background: var(--raised);
+    border: 1px solid var(--line);
+    border-radius: var(--r-surface);
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: var(--r-control);
+    border: 1px solid var(--line-2);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    color: var(--text-2);
+  }
+  .chip-gold { border-color: rgb(217 168 62 / 0.45); color: var(--gold); }
+
+  /* Forms */
+  .field { display: grid; gap: 0.5rem; }
+  .field label, .field legend { font-weight: 600; font-size: 0.95rem; }
+  .field .hint { font-size: var(--step--1); color: var(--text-2); }
+  .input {
+    width: 100%;
+    min-height: var(--tap);
+    padding: 0.7rem 0.9rem;
+    border-radius: var(--r-input);
+    border: 1px solid var(--line-ui);
+    background: var(--ground);
+    color: var(--text);
+    font: inherit;
+  }
+  .input::placeholder { color: var(--text-3); }
+  .input:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; border-color: var(--gold); }
+  .input[aria-invalid='true'] { border-color: var(--error); }
+  .field .error { display: flex; gap: 0.4rem; align-items: flex-start; color: var(--error); font-size: var(--step--1); }
+
+  /* Skip link */
+  .skip-link {
+    position: fixed;
+    left: 1rem;
+    top: 0.75rem;
+    z-index: var(--z-skip);
+    padding: 0.6rem 1rem;
+    border-radius: var(--r-control);
+    background: var(--gold);
+    color: var(--gold-ink);
+    font-weight: 600;
+    transform: translateY(-200%);
+  }
+  .skip-link:focus-visible { transform: none; }
+
+  .visually-hidden {
+    position: absolute !important;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0);
+    white-space: nowrap; border: 0;
+  }
+}
+
+/*
+ * Motion grammar (design-motion numbers, story-first architecture, PLAN-v1):
+ * - Content is visible by default. A hidden start state exists ONLY once RevealRoot has armed the page
+ *   (html.reveal-armed, after hydration) AND under no-preference. Until then every element shows as painted.
+ * - Reveals are scroll-TRIGGERED (IntersectionObserver in components/site/RevealRoot.tsx), timed with the
+ *   single site ease, 14 px rise, 560 ms. They reset only after the element has fully left the viewport,
+ *   so they play again scrolling up, and nothing visible ever disappears.
+ * - Anything scroll-LINKED uses linear timing inside @supports (animation-timeline: view()).
+ * - Nothing in the first viewport waits for scroll or for JavaScript: it is marked in before the page is armed,
+ *   so it never hides (scripts/qa/firstview.py). The LCP heading never animates.
+ * - Reduced motion: no movement, no pins, final states shown; opacity fades of 200 ms at most.
+ */
+
+@media (prefers-reduced-motion: no-preference) {
+  html.reveal-armed [data-reveal]:not(.is-in) {
+    opacity: 0;
+    translate: 0 var(--rise);
+  }
+  html.reveal-live [data-reveal] {
+    transition: opacity var(--dur-reveal) var(--ease), translate var(--dur-reveal) var(--ease);
+    transition-delay: calc(var(--i, 0) * 60ms);
+  }
+
+  /* State text that a drawing is about to show (a capability, a deployment) lands with the drawing instead of
+     before it. Starts at 0.3, never 0, so a swap never shows a blank. The deploy picker uses it for pointer
+     changes only (keys swap at once); a /start/ step is a new screen and eases in either way. */
+  .state-in { animation: state-in var(--dur-ui) var(--ease) var(--state-delay, 0ms) both; }
+
+  /* Scroll-linked: work figures settle from 0.96 as they enter (linear, compositor-only). */
+  @supports (animation-timeline: view()) {
+    [data-settle] {
+      animation: settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+  }
+}
+
+@keyframes state-in {
+  from { opacity: 0.3; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes settle {
+  from { transform: scale(0.96); opacity: 0.6; }
+  to { transform: none; opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  [data-reveal] { opacity: 1 !important; translate: none !important; }
+}
+
+/* Homepage sections outside the stage: company and FAQ. Every multi-column layout declares its < 768 px collapse in the same block. */
+
+/* ---------- Company ---------- */
+.company__grid { display: grid; gap: var(--space-8); }
+.company__head { display: grid; gap: var(--space-5); align-content: start; justify-items: start; }
+.company__founder { display: grid; gap: var(--space-1); padding-left: var(--space-4); border-left: 2px solid var(--gold); }
+.principles { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-6); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.principles li { display: grid; gap: var(--space-2); padding-top: var(--space-4); border-top: 1px solid var(--line-2); }
+.creds { margin: var(--space-8) 0 0; display: grid; gap: var(--space-4); }
+.creds > div { display: grid; gap: var(--space-1); }
+.creds dd { margin: 0; color: var(--text-2); }
+@media (max-width: 479px) { .principles { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 1024px) { .company__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-9); } }
+
+/* ---------- FAQ ---------- */
+.faq__grid { display: grid; gap: var(--space-7); }
+.faq__item { border-top: 1px solid var(--line); }
+.faq__item:last-child { border-bottom: 1px solid var(--line); }
+.faq__item summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-5) 0;
+  font-weight: 600;
+  font-size: var(--step-1);
+  min-height: var(--tap);
+  transition: color var(--dur-ui) var(--ease);
+}
+@media (hover: hover) and (pointer: fine) { .faq__item summary:hover { color: var(--gold); } }
+.faq__item summary::-webkit-details-marker { display: none; }
+.faq__item summary::after { content: '+'; font-family: var(--font-mono); color: var(--gold); font-size: 1.25rem; line-height: 1; transition: transform var(--dur-ui) var(--ease); }
+.faq__item[open] summary::after { transform: rotate(45deg); }
+.faq__item p { padding-bottom: var(--space-5); color: var(--text-2); max-width: 64ch; }
+@media (min-width: 1024px) { .faq__grid { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: var(--space-9); } }
+
+/* Homepage stage: one sticky canvas, seven copy blocks scrolling over it (Stage.tsx, stage/field.ts).
+   The copy column width here is mirrored in computeView(); change both together. */
+
+.stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.stage__sticky {
+  grid-row: 1 / span 7;
+  grid-column: 1;
+  align-self: start;
+  position: sticky;
+  top: var(--header-h);
+  height: calc(100svh - var(--header-h));
+  overflow: hidden;
+  z-index: 0;
+}
+.stage__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.stage__shot {
+  position: absolute;
+  height: auto;
+  opacity: 0;
+  border-radius: var(--r-surface);
+  outline: 1px solid rgb(255 255 255 / 0.1);
+  outline-offset: -1px;
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.5);
+}
+
+.stage__block {
+  grid-column: 1;
+  position: relative;
+  z-index: 1;
+  min-height: calc(100svh - var(--header-h));
+  display: flex;
+  align-items: center;
+}
+/* Every block gets an explicit row, in document order (child 1 is the sticky). Auto-placement put a
+   block pinned by id ahead of its siblings once the ids changed. */
+.stage > .stage__block:nth-child(2) { grid-row: 1; }
+.stage > .stage__block:nth-child(3) { grid-row: 2; }
+.stage > .stage__block:nth-child(4) { grid-row: 3; }
+.stage > .stage__block:nth-child(5) { grid-row: 4; }
+.stage > .stage__block:nth-child(6) { grid-row: 5; }
+.stage > .stage__block:nth-child(7) { grid-row: 6; }
+.stage > .stage__block:nth-child(8) { grid-row: 7; }
+
+.stage__inner { display: grid; align-items: center; column-gap: 24px; }
+.stage__copy { display: grid; gap: var(--space-5); justify-items: start; max-width: min(42vw, 560px); }
+.stage__copy .t-h2 { max-width: 16ch; }
+
+.stage__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--gold);
+  font-weight: 600;
+  font-size: 0.95rem;
+  font-variation-settings: 'wdth' var(--wdth-tight);
+}
+.stage__eyebrow::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  border: 1.5px solid var(--gold);
+}
+.stage__title {
+  font-size: clamp(2.6rem, 1.1rem + 3.9vw, 4.6rem);
+  letter-spacing: -0.025em;
+}
+.stage__line { display: block; }
+
+/* The system line under "Find the gap.": broken under the word, closed in gold by the intro (Stage.tsx
+   measures --gap-l / --gap-w and scales .stage__gapfill). Without JS it is one unbroken hairline. */
+.stage__ruled { position: relative; display: inline-block; padding-bottom: 0.1em; --gap-l: 0px; --gap-w: 0px; }
+.stage__ruled::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(to right,
+    var(--line-ui) var(--gap-l), transparent var(--gap-l),
+    transparent calc(var(--gap-l) + var(--gap-w)), var(--line-ui) calc(var(--gap-l) + var(--gap-w)));
+}
+.stage__gapfill {
+  position: absolute;
+  left: var(--gap-l);
+  width: var(--gap-w);
+  bottom: 0;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+.stage__trace { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
+.stage__trace path { fill: none; stroke: var(--gold); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.stage__trace circle { fill: var(--gold); opacity: 0; }
+/* Act 2: "a system" takes the gold mark where the hand-off line from the hero lands. It fills from the right,
+   the side the line arrives on. Kept on one line so the mark never splits. */
+.stage__mark { position: relative; display: inline-block; padding-bottom: 0.08em; }
+.stage__markfill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: right center;
+}
+@media (prefers-reduced-motion: reduce) { .stage__markfill { transform: scaleX(1); } }
+.stage[data-flow] .stage__markfill { transform: scaleX(1); }
+
+.stage__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-2); }
+.stage__note { font-size: var(--step--1); color: var(--text-3); max-width: 44ch; }
+.stage__note--wide { max-width: 52ch; }
+.stage__close { font-size: var(--step-1); font-weight: 600; color: var(--text); max-width: 30ch; }
+.stage__links { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-6); }
+.stage__statement { font-size: clamp(2.6rem, 1.1rem + 3.9vw, 4.6rem); letter-spacing: -0.025em; max-width: 12ch; }
+
+/* Act 5: where it runs. Pressed state in cyan (a live system choice), not gold. */
+.stage__deploy { display: grid; gap: var(--space-3); }
+.stage__modes { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.stage__mode {
+  min-height: var(--tap);
+  padding: 0 0.85rem;
+  border-radius: var(--r-control);
+  border: 1px solid var(--line-2);
+  background: var(--raised);
+  color: var(--text-2);
+  font-weight: 600;
+  font-size: var(--step--1);
+  transition: color var(--dur-ui) var(--ease), border-color var(--dur-ui) var(--ease);
+}
+.stage__mode[aria-pressed='true'] { color: var(--text); border-color: var(--cyan); box-shadow: inset 0 0 0 1px var(--cyan); }
+@media (hover: hover) and (pointer: fine) {
+  .stage__mode:hover { color: var(--text); border-color: var(--line-ui); }
+}
+.stage__modeline { font-size: var(--step--1); color: var(--text-2); max-width: 44ch; min-height: 2.9em; }
+.stage__modeline > span { display: block; }
+
+/* Act 6: the canvas prints what the example system did, as it happens (decorative; described in text). */
+.stage__logwrap { display: grid; gap: var(--space-2); width: 100%; max-width: 30rem; }
+.stage__loglabel { font-size: var(--step--1); color: var(--text-3); }
+.stage__log {
+  list-style: none;
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  height: 7.5rem;
+  overflow: hidden;
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+  border-left: 2px solid var(--line-2);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-2);
+}
+/* One line per event, fixed box: a wrapped line grew the bottom-aligned block and shifted the layout. */
+.stage__log li { display: grid; grid-template-columns: 5.2rem 5.6rem minmax(0, 1fr); gap: 0.5rem; white-space: nowrap; min-height: 1.4em; }
+.stage__log li > * { overflow: hidden; text-overflow: ellipsis; }
+.stage__log li:first-child { color: var(--text); }
+.stage__log time { color: var(--text-3); font-variant-numeric: tabular-nums; }
+.stage__log span:nth-child(2) { color: var(--cyan); }
+
+@media (min-width: 900px) {
+  .stage__inner { grid-template-columns: min(42vw, 560px) minmax(0, 1fr); }
+  /* Canvas starts 64px left of the world area (computeView: copy column right edge + 24px). */
+  .stage__canvas { left: calc(max(0px, (100% - 1320px) / 2) + var(--gutter) + min(42%, 560px) - 40px); width: auto; }
+}
+
+/* Phones and small tablets: the stage is an opaque panel under the header and the copy slides beneath
+   it, so text never sits on the drawing. Height tracks the viewport so the hero copy fits below. */
+@media (max-width: 899.98px) {
+  /* --panel-fit (Stage.tsx) lowers the panel when the tallest copy block needs the room. */
+  .stage {
+    --stage-cap: clamp(190px, calc((100svh - var(--header-h)) * 0.34), 360px);
+    --stage-panel: min(var(--panel-fit, 100vh), var(--stage-cap));
+  }
+  .stage__sticky {
+    height: var(--stage-panel);
+    z-index: 2;
+    overflow: visible;
+    background: var(--ground);
+  }
+  .stage__sticky::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 28px;
+    background: linear-gradient(var(--ground), rgb(11 13 15 / 0));
+    pointer-events: none;
+  }
+  /* The header is a floating pill, so its box is see-through around it. Copy that slid under the pinned panel
+     would show again in that band, above and below the pill. The panel's ground reaches up under the header.
+     It never covers live copy: the panel's top is at or above the header's bottom, so the band stays inside it.
+     It takes taps like the panel does, so a hidden button under it cannot be pressed. */
+  .stage__sticky::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 100%;
+    height: var(--header-h);
+    background: var(--ground);
+  }
+  /* Copy rests right under the panel and its fade (PANEL_FADE 28 + 8 in Stage.tsx), so each act's words sit
+     next to its drawing; bottom-aligned copy left a 140 to 285 px empty band between them at 390x844. The offset
+     uses the panel's CSS cap, not --panel-fit: the fit arrives after hydration, and copy that followed it moved
+     (CLS 0.018 at 768x1024 with 130% text). When the fit is lower the gap grows a little; nothing moves. */
+  .stage__block { align-items: flex-start; padding-top: calc(var(--stage-cap) + 36px); padding-bottom: 5svh; }
+  .stage__copy { max-width: none; gap: var(--space-4); }
+  /* Wrap before the fixed guide launcher in the bottom-right corner. */
+  .stage__proofline { max-width: calc(100% - 104px); }
+  .stage__logwrap { max-width: min(30rem, calc(100% - 72px)); }
+}
+@media (min-width: 600px) and (max-width: 899.98px) {
+  /* Tablets in portrait: a taller panel instead of a wide empty band between drawing and copy. */
+  .stage {
+    --stage-cap: clamp(190px, calc((100svh - var(--header-h)) * 0.46), 480px);
+    --stage-panel: min(var(--panel-fit, 100vh), var(--stage-cap));
+  }
+}
+@media (max-width: 599.98px) {
+  .stage__log { height: 5.9rem; }
+  .stage__log li:nth-child(4) { display: none; }
+  .stage__log li { grid-template-columns: 4.6rem minmax(0, 1fr); }
+  .stage__log li > span:nth-child(2) { display: none; }
+}
+
+/* Stills: reduced motion and no-JS get the end frame of each act and a plain screenshot. */
+.stage__still, .stage__still-shot { display: none; }
+.stage__still-shot {
+  width: 100%;
+  height: auto;
+  border-radius: var(--r-surface);
+  outline: 1px solid rgb(255 255 255 / 0.1);
+  outline-offset: -1px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage__sticky { display: none; }
+  .stage__block { min-height: 0; padding-block: var(--section-y); align-items: center; }
+  .stage__inner { background: none; padding-top: 0; row-gap: var(--space-6); }
+  .stage__still { display: block; width: 100%; aspect-ratio: 1000 / 620; }
+  .stage__still-shot { display: block; }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 899.98px) {
+  .stage__still, .stage__still-shot { order: -1; }
+  #deploy .stage__still { order: 1; }
+}
+html:not(.js) .stage__sticky, html:not(.js) .stage__still { display: none; }
+html:not(.js) .stage__block { min-height: 0; padding-block: var(--section-y); }
+html:not(.js) .stage__still-shot { display: block; }
+
+/* The live log only makes sense while the loop runs. */
+@media (prefers-reduced-motion: reduce) {
+  .stage__logwrap { display: none; }
+  .stage__gapfill { transform: scaleX(1); }
+}
+html:not(.js) .stage__logwrap { display: none; }
+
+/* Phones whose text does not fit under the panel (Stage.tsx sets data-flow): the stage stops pinning and
+   every act sits in normal flow with its still above the copy, like reduced motion. Text keeps its size. */
+.stage[data-flow] .stage__sticky { display: none; }
+.stage[data-flow] .stage__block { min-height: 0; padding-block: var(--section-y); align-items: center; }
+.stage[data-flow] .stage__inner { row-gap: var(--space-6); }
+.stage[data-flow] .stage__still { display: block; width: 100%; aspect-ratio: 1000 / 620; order: -1; }
+.stage[data-flow] .stage__still-shot { display: block; order: -1; }
+.stage[data-flow] #deploy .stage__still { order: 1; }
+.stage[data-flow] .stage__logwrap { display: none; }
+
+/* The live log never truncates: by its own width in mono characters it drops the actor column, then the time
+   column. Messages are at most 21 characters (Stage.tsx logLine), so 32ch holds time plus message. */
+.stage__log { container-type: inline-size; }
+@container (max-width: 46ch) {
+  .stage__log li { grid-template-columns: 8.5ch minmax(0, 1fr); }
+  .stage__log li > span:nth-child(2) { display: none; }
+}
+@container (max-width: 32ch) {
+  .stage__log li { grid-template-columns: minmax(0, 1fr); }
+  .stage__log li > time { display: none; }
+}
+
+/* Capabilities (living system per capability), selected work, the closing act, service page heads. */
+
+.system-scene { display: block; width: 100%; aspect-ratio: 1000 / 620; }
+
+/* Capabilities: a list of steps read by scrolling, beside one system that stays in view and changes shape to the
+   step at the reading line (Capabilities.tsx). Ordinary scrolling, no pin, no snap. */
+.caps__head { display: grid; gap: var(--space-4); max-width: 46rem; margin-bottom: var(--space-7); }
+.caps__grid { display: grid; gap: var(--space-5); }
+.caps__steps { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+/* 22svh per step: the house floor for one state of a scroll sequence, so each step is read, never skipped. */
+.caps__step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  min-height: 22svh;
+  padding: var(--space-6) 0;
+  border-bottom: 1px solid var(--line);
+}
+.caps__step::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: var(--space-6);
+  bottom: var(--space-6);
+  width: 2px;
+  border-radius: 2px;
+  background: var(--gold);
+  transform: scaleY(0);
+  transform-origin: top center;
+}
+/* The step at the reading line leads only with JS; without it every step reads the same. */
+html.js .caps__step[data-active='true']::before { transform: scaleY(1); }
+.caps__step:focus { outline: none; }
+.caps__step:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 4px; }
+.caps__num { padding: 0.35rem 0 0 0.9rem; font-size: var(--step--1); color: var(--text-3); }
+html.js .caps__step[data-active='true'] .caps__num { color: var(--gold); }
+/* min-width 0 and breakable words: at 320 px with 200% text "implementation" alone was wider than the column. */
+.caps__body { display: grid; gap: var(--space-3); justify-items: start; align-content: start; min-width: 0; overflow-wrap: break-word; hyphens: auto; }
+.caps__name {
+  font-size: var(--step-1);
+  font-weight: 600;
+  line-height: 1.25;
+  font-variation-settings: 'wdth' var(--wdth-tight);
+  color: var(--text-2);
+}
+html.js .caps__step[data-active='true'] .caps__name { color: var(--text); }
+.caps__line { color: var(--text-2); max-width: 52ch; }
+/* Technical depth for technical readers, under the buyer line. Wide screens only: on phones the system is sticky above
+   the list and each step must stay short; the service pages carry the same detail. */
+.caps__stack { color: var(--text-3); font-size: var(--step--1); line-height: 1.5; max-width: 60ch; }
+@media (prefers-reduced-motion: no-preference) {
+  .caps__step::before { transition: transform var(--dur-panel) var(--ease); }
+  .caps__num, .caps__name { transition: color var(--dur-ui) var(--ease); }
+}
+
+.caps__panel { display: grid; gap: var(--space-3); }
+.caps__scene { background: var(--raised); border-radius: var(--r-surface); outline: 1px solid var(--line); outline-offset: -1px; }
+.caps__progress { display: grid; gap: var(--space-1); }
+html:not(.js) .caps__progress { display: none; }
+/* Every name sits in one cell and only the current one shows, so the cell is always as tall as the longest name: names
+   wrap when text is enlarged instead of being cut off, and the panel's height still never changes with the step (a
+   height that did moved the steps under the reading line, and the current step with them). */
+/* The name drops to its own full-width line when the longest one does not fit beside the count. */
+.caps__count { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.5rem; font-size: var(--step--1); color: var(--text-3); white-space: nowrap; min-width: 0; }
+.caps__index { color: var(--gold); }
+.caps__current { display: grid; color: var(--text-2); min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+.caps__current > span { grid-area: 1 / 1; visibility: hidden; }
+.caps__current > [data-on] { visibility: visible; }
+/* Same grammar as the /start/ progress, at control contrast (3:1 or more): upcoming bars --line-ui, done bars lighter,
+   the current one gold. */
+.caps__ticks { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; }
+.caps__tick { position: relative; height: 28px; padding: 0; background: none; border: 0; cursor: pointer; }
+.caps__tick::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 3px;
+  margin-top: -1.5px;
+  border-radius: 2px;
+  background: var(--line-ui);
+}
+.caps__tick[data-state='done']::before { background: var(--text-3); }
+.caps__tick[data-state='current']::before { background: var(--gold); }
+.caps__tick:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
+@media (prefers-reduced-motion: no-preference) {
+  .caps__tick::before { transition: background-color var(--dur-ui) var(--ease); }
+}
+@media (hover: hover) and (pointer: fine) {
+  .caps__tick:hover::before { background: var(--text-2); }
+  .caps__tick[data-state='current']:hover::before { background: var(--gold-hi); }
+}
+
+@media (min-width: 960px) {
+  .caps__grid { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: var(--space-8); align-items: start; }
+  .caps__steps { grid-column: 1; grid-row: 1; padding-bottom: 18vh; }
+  .caps__panel { grid-column: 2; grid-row: 1; position: sticky; top: calc(var(--header-h) + 24px); }
+}
+/* Phones and tablets: the system stays pinned above the list while the steps scroll under it. */
+@media (max-width: 959.98px) {
+  .caps__panel {
+    position: sticky;
+    top: var(--header-h);
+    z-index: 2;
+    padding-block: var(--space-3) var(--space-2);
+    background: var(--ground);
+    border-bottom: 1px solid var(--line);
+  }
+  /* The header is a floating pill, so its box is see-through around it. While the panel is stuck under it, the panel's
+     ground reaches up under the header so steps that slid under the panel do not show again above it. */
+  .caps__panel[data-stuck]::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 100%;
+    height: var(--header-h);
+    background: var(--ground);
+  }
+  /* Height-capped so the stuck panel leaves room for the steps, but never under 300 px: narrower, its labels collide. */
+  .caps__scene { width: min(100%, max(300px, calc(26svh * 1000 / 620))); margin-inline: auto; }
+  .caps__step { padding: var(--space-5) 0; grid-template-columns: min(2.5rem, 40px) minmax(0, 1fr); }
+  .caps__step::before { top: var(--space-5); bottom: var(--space-5); }
+  .caps__num { padding-left: 0.7rem; }
+  .caps__line { font-size: var(--step--1); }
+  .caps__stack { display: none; }
+  .caps__steps { padding-bottom: 12svh; }
+}
+
+/* Selected work: problem first, one row each, the whole row is the link. */
+.sw__head { display: grid; gap: var(--space-4); max-width: 46rem; margin-bottom: var(--space-7); }
+.sw__list { list-style: none; margin: 0 0 var(--space-6); padding: 0; border-top: 1px solid var(--line); }
+.sw__item { position: relative; display: grid; gap: var(--space-3); padding: var(--space-6) 0; border-bottom: 1px solid var(--line); }
+.sw__meta { font-size: var(--step--1); color: var(--text-3); }
+.sw__body { display: grid; gap: var(--space-3); }
+.sw__problem { font-size: var(--step-1); line-height: 1.45; color: var(--text); max-width: 50ch; }
+.sw__link { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.2em; transition: text-decoration-color var(--dur-ui) var(--ease); }
+.sw__link::after { content: ''; position: absolute; inset: 0; }
+.sw__link:focus-visible { outline: none; }
+.sw__item:has(.sw__link:focus-visible) { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 4px; }
+.sw__arrow { width: 1.25rem; height: 1.25rem; color: var(--text-3); transition: transform var(--dur-ui) var(--ease), color var(--dur-ui) var(--ease); }
+@media (hover: hover) and (pointer: fine) {
+  .sw__item:hover .sw__arrow { color: var(--gold); transform: translateX(4px); }
+  .sw__item:hover .sw__link { text-decoration-color: var(--line-ui); }
+}
+@media (min-width: 900px) {
+  .sw__item { grid-template-columns: 13rem minmax(0, 1fr) 2rem; gap: var(--space-6); align-items: start; }
+  .sw__meta { padding-top: 0.35rem; }
+  .sw__arrow { margin-top: 0.35rem; }
+}
+
+/* The closing act: signals from the story route into one system. --p (0..1) is scroll progress. */
+.closing { padding-block: clamp(5rem, 4rem + 7vw, 9.5rem); }
+.closing__inner { display: grid; gap: var(--space-7); justify-items: center; text-align: center; }
+.closing__svg { width: 100%; max-width: 1000px; height: auto; overflow: visible; --p: 1; }
+html.js .closing__svg { --p: 0; }
+/* Offsets in px (a user unit, scaled by pathLength like a plain number): Firefox drops a unitless calc() here and
+   computes 0, which showed every line already drawn. */
+.closing__path { fill: none; stroke: var(--line-2); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: calc((1 - var(--p)) * 1px); }
+.closing__end {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 2;
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc((1 - clamp(0, (var(--p) - 0.45) * 3, 1)) * 1px);
+}
+.closing__label { font-family: var(--font-mono); font-size: 13px; fill: var(--text-3); opacity: clamp(0, var(--p) * 3, 1); }
+/* The system arrives as the lines reach it, well before the drawing is fully in view. */
+.closing__core { fill: var(--panel); stroke: var(--gold); stroke-width: 1.5; opacity: clamp(0, (var(--p) - 0.5) * 4, 1); }
+.closing__mark { opacity: clamp(0, (var(--p) - 0.55) * 4, 1); }
+.closing__copy { display: grid; gap: var(--space-5); justify-items: center; max-width: 40rem; }
+.closing__title { max-width: 14ch; }
+.closing__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: center; }
+/* Phones: the 1000-unit drawing renders at about a third of its size, so strokes and labels are drawn in proportion
+   (a 1.5 stroke was half a pixel and the sources were hidden, so lines arrived from nowhere). Labels render ~11.5 px. */
+@media (max-width: 600px) {
+  .closing__label { font-size: 32px; }
+  .closing__path { stroke-width: 4; }
+  .closing__end { stroke-width: 5; }
+  .closing__core { stroke-width: 4; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.js .closing__svg { --p: 1; }
+}
+
+/* Service page heads: the heading beside the operation drawn in that service's shape. */
+.page-head__grid { display: grid; gap: var(--space-6); }
+.page-head__scene { background: var(--raised); border-radius: var(--r-surface); outline: 1px solid var(--line); outline-offset: -1px; }
+@media (min-width: 1024px) {
+  .page-head--visual .page-head__grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); align-items: center; gap: var(--space-8); }
+}
+
+/* Shared inner-page primitives: PageHead, CtaBand, prose blocks, lists. Owned by the lead; agents compose. */
+
+.page-head { padding-block: clamp(2.5rem, 2rem + 3vw, 5rem) clamp(2.5rem, 2rem + 3vw, 4.5rem); border-bottom: 1px solid var(--line); }
+.page-head__inner { display: grid; gap: var(--space-5); justify-items: start; }
+.page-head__title { max-width: 18ch; font-size: clamp(2.5rem, 1.6rem + 3.6vw, 4.75rem); }
+.page-head__lead { max-width: 56ch; }
+.page-head__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-2); }
+
+.crumbs { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-3); }
+.crumbs li + li::before { content: '/'; margin-right: var(--space-2); color: var(--line-ui); }
+.crumbs a { color: var(--text-2); }
+.crumbs a:hover { color: var(--text); }
+.crumbs [aria-current] { color: var(--text-3); }
+
+.cta-band { background: linear-gradient(180deg, transparent, var(--gold-wash)); }
+.cta-band__inner { display: grid; gap: var(--space-5); justify-items: start; }
+.cta-band__inner .t-h2 { max-width: 18ch; }
+
+/* Two-column content block: heading left, content right on wide screens. */
+.split { display: grid; gap: var(--space-6); }
+@media (min-width: 1024px) { .split { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: var(--space-9); } }
+
+/* Readable prose */
+.prose { display: grid; gap: var(--space-4); max-width: var(--measure); color: var(--text-2); }
+.prose h2, .prose h3 { color: var(--text); margin-top: var(--space-5); }
+.prose ul { padding-left: 1.1rem; display: grid; gap: var(--space-2); }
+.prose a { color: var(--text); text-decoration: underline; text-decoration-color: var(--line-ui); text-underline-offset: 0.2em; }
+.prose a:hover { text-decoration-color: var(--gold); }
+
+/* Checked list with gold square markers (same marker as service cards) */
+.tick-list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-3); }
+.tick-list li { display: flex; gap: var(--space-3); color: var(--text-2); }
+.tick-list li::before { content: ''; flex: none; width: 8px; height: 8px; margin-top: 0.6em; border-radius: 2px; border: 1.5px solid var(--gold); }
+
+/* Hairline-divided rows (use for <= 6 items) */
+.rows { list-style: none; padding: 0; margin: 0; }
+.rows > li { display: grid; gap: var(--space-2); padding: var(--space-5) 0; border-top: 1px solid var(--line); }
+.rows > li:last-child { border-bottom: 1px solid var(--line); }
+@media (min-width: 900px) { .rows > li { grid-template-columns: minmax(0, 16rem) minmax(0, 1fr); gap: var(--space-6); } }
+
+/* Footer */
+.site-footer { border-top: 1px solid var(--line); background: var(--raised); padding-block: var(--space-9) calc(var(--space-6) + var(--tap) + var(--space-4)); }
+.site-footer__top { display: grid; gap: var(--space-8); }
+.site-footer__brand { display: grid; gap: var(--space-5); align-content: start; justify-items: start; }
+.site-footer__line { max-width: 18ch; }
+/* Two columns while a column fits a long link ("MCP Switchboard"); one column at large text sizes. */
+.site-footer__cols { display: grid; gap: var(--space-6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); }
+.site-footer__cols ul, .site-footer__bottom ul { list-style: none; margin: var(--space-3) 0 0; padding: 0; display: grid; gap: var(--space-2); }
+.site-footer__cols a, .site-footer__bottom a { color: var(--text-2); font-size: 0.95rem; overflow-wrap: anywhere; transition: color var(--dur-ui) var(--ease); }
+.site-footer__cols a:hover, .site-footer__bottom a:hover { color: var(--text); }
+.site-footer__cols li a { display: inline-flex; min-height: 32px; align-items: center; }
+.site-footer__bottom {
+  margin-top: var(--space-9);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-6);
+  justify-content: space-between;
+  font-size: var(--step--1);
+  color: var(--text-3);
+}
+.site-footer__bottom ul { margin: 0; display: flex; flex-wrap: wrap; gap: var(--space-5); }
+@media (min-width: 768px) { .site-footer__cols { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .site-footer__top { grid-template-columns: minmax(0, 0.9fr) minmax(0, 2fr); } }
