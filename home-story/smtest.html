@@ -1,0 +1,13 @@
+<!DOCTYPE html><meta charset=utf-8><title>motion walk</title><style>body{margin:0;font:13px monospace}iframe{width:390px;height:800px;border:0;border-right:2px solid red;float:left}#o{white-space:pre;padding:4px}</style>
+<div id=o>running</div><iframe name=a src="sm-old.html"></iframe><iframe name=b src="sm-new.html"></iframe><iframe name=stuck1 src="sm-old.html"></iframe><iframe name=stuck2 src="sm-new.html"></iframe>
+<script>
+const L=['old','new','old, animations stuck','new, animations stuck'],F=[...document.querySelectorAll('iframe')],Z=ms=>new Promise(r=>setTimeout(r,ms)),out={};
+const hid=(w,e)=>{const c=w.getComputedStyle(e);const m=/inset\(\S+ ([\d.]+)px/.exec(c.clipPath||'');return c.opacity<.5||(m&&m[1]>40)};
+async function walk(f,i){const w=f.contentWindow,d=w.document,H=800,parts=[...d.querySelectorAll('[data-enter]')],R={parts:parts.length,upHidden:new Set,down2Hidden:new Set,clip:new Set,err:0};w.addEventListener('error',()=>R.err++);
+const see=(set)=>{parts.forEach((p,k)=>{const r=p.getBoundingClientRect();if(r.bottom>80&&r.top<H*.85&&hid(w,p))set&&set.add(k)});d.querySelectorAll('.clip').forEach(c=>{const r=c.getBoundingClientRect(),p=c.querySelector('.pic');if(r.bottom>80&&r.top<H*.85&&!(p&&p.naturalWidth))R.clip.add(c.dataset.clip||c.id)})};
+const go=async(from,to,set)=>{const s=Math.sign(to-from)*280;for(let y=from;s>0?y<to:y>to;y+=s){w.scrollTo({top:y,behavior:'instant'});await Z(260);see(set)}};
+const E=d.documentElement.scrollHeight-H;await go(0,E,null);w.scrollTo({top:E,behavior:'instant'});await Z(2000);await go(E,0,R.upHidden);await go(0,E,R.down2Hidden);
+await Z(1800);const still=parts.filter(p=>hid(w,p)).length;
+out[i]=L[i]+': parts '+R.parts+', hidden going up '+R.upHidden.size+', hidden going down again '+R.down2Hidden.size+', still hidden at the end '+still+', clips without a picture '+[...R.clip].join('/')+' errors '+R.err;o.textContent=Object.values(out).join('\n')+(Object.keys(out).length==4?'\nALLDONE':'')}
+onload=async()=>{await Z(2500);F.forEach(walk)}
+</script>

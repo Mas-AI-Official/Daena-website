@@ -1,0 +1,14 @@
+<!doctype html><meta charset=utf-8><title>film buttons</title><style>body{margin:0;font:12px/1.35 monospace}iframe{border:0;float:left;outline:1px solid red}pre{margin:4px;white-space:pre-wrap;min-height:190px}</style><pre id=o>running</pre>
+<iframe data-g="f-low" width=390 height=664></iframe><iframe data-g="f-ok" width=390 height=664></iframe><iframe data-g="f-calm" width=390 height=664></iframe>
+<script>
+const o=document.getElementById('o'),Z=t=>new Promise(r=>setTimeout(r,t)),F=[...document.querySelectorAll('iframe')],T=[];const say=()=>o.textContent=T.join('\n')+(T.filter(x=>x&&x.endsWith('END')).length===3?'\nALLDONE':'');
+async function run(f,i){f.src=f.dataset.g+'.html';await new Promise(r=>f.onload=r);const w=f.contentWindow,d=w.document,$=q=>d.querySelector(q),errs=[];w.addEventListener('error',e=>errs.push(e.message));w.addEventListener('unhandledrejection',e=>errs.push('rej '+e.reason));d.documentElement.style.scrollBehavior='auto';T[i]=f.dataset.g+': ';const L=x=>{T[i]+=x+'; ';say()};await Z(1000);
+const to=q=>{const r=$(q).getBoundingClientRect();w.scrollTo(0,w.scrollY+r.top+r.height/2-w.innerHeight/2)},vis=()=>[...d.querySelectorAll('#by,#bn,#ba')].filter(b=>!b.hidden&&b.offsetParent).map(b=>b.textContent.trim()).join('/'),until=async(fn,ms=7000)=>{const t=performance.now();while(performance.now()-t<ms){if(fn())return Math.round(performance.now()-t);await Z(50)}return 'NEVER'};
+const up=k=>{const q=w.FF.find(x=>x.src.includes('/'+k+'-'));return q&&[q.v,q.c].some(e=>e.style.opacity==='1')};
+to('#askclip');L('asks '+await until(()=>!$('#by').hidden));$('#bn').click();L('no plays '+await until(()=>up('no'),2500));L('then '+(await until(()=>!$('#ba').hidden))+' '+vis());$('#ba').click();L('again asks '+await until(()=>!$('#by').hidden));$('#by').click();await until(()=>!$('#ba').hidden);L('yes: '+$('#say').textContent);
+w.scrollTo(0,0);await Z(500);to('#askclip');await Z(300);L('back: '+$('#say').textContent+' asks '+await until(()=>!$('#by').hidden));
+to('#logclip');await Z(3600);$('#lt').click();L('changed '+await until(()=>up('tamper'),2500)+' '+$('#lt').textContent);await Z(700);$('#lt').click();await Z(500);L($('#lt').textContent+' shown '+up('tamper')+' pic '+$('#logclip .pic').src.split('/').pop());
+to('[data-clip=hands]');await Z(1500);const h=$('[data-clip=hands]').film,b=$('[data-clip=hands] button');L('hands runs '+(h.currentTime>.2)+' '+b.getAttribute('aria-label'));const was=b.getAttribute('aria-label');b.click();await Z(300);const t0=h.currentTime;await Z(600);L('after tap '+b.getAttribute('aria-label')+' stands '+(h.currentTime===t0));$('#list li:nth-child(4) button').click();await Z(500);L('voice at '+h.currentTime.toFixed(1));
+L('films moving '+w.FF.filter(x=>!x.paused).length);T[i]+=' errors '+errs.join(' / ')+' END';say()}
+F.forEach(run)
+</script>

@@ -1,0 +1,11 @@
+<!doctype html><meta charset=utf-8><title>note and buttons</title><style>body{margin:0;font:12px/1.4 monospace}iframe{border:0;display:block}pre{margin:6px}</style><pre id=o>running</pre><iframe id=f></iframe><script>
+// for many window sizes and stopping points: is a button ever under the note while a section loads?
+const q=new URLSearchParams(location.search),f=document.getElementById('f'),o=document.getElementById('o'),W=+q.get('w')||1280,H=+q.get('h')||800,id=q.get('id')||'films',sleep=t=>new Promise(r=>setTimeout(r,t));let bad=0,shown=0,runs=0,out=[];
+(async()=>{for(const stop of (q.get('stops')||'.0,.1,.2,.3').split(',')){f.width=W;f.height=H;f.src=(q.get('g')?'home-was.html':'index.html')+'?n='+stop;await new Promise(r=>f.onload=r);const w=f.contentWindow,d=w.document;w.sessionStorage.removeItem('daena-notes');await sleep(700);
+ const top=d.getElementById(id).getBoundingClientRect().top+w.scrollY,to=top-H*(+stop);w.scrollTo({top:to-H*1.2,behavior:'instant'});await sleep(500);
+ for(let i=0;i<=12;i++){w.scrollTo({top:to-H*1.2*(1-i/12),behavior:'instant'});await sleep(28)}
+ const root=[...d.body.children].map(e=>e.shadowRoot).find(Boolean),tip=root.querySelector('.tip');let hit='',on=0,turns=0;root.querySelector('.me').addEventListener('animationstart',()=>turns++);
+ for(let t=0;t<2600;t+=60){await sleep(60);if(!tip.classList.contains('on'))continue;on++;const a=tip.getBoundingClientRect();for(const b of d.querySelectorAll('main a,main button,main input,main textarea')){const r=b.getBoundingClientRect();if(r.width&&r.left<a.right&&r.right>a.left&&r.top<a.bottom&&r.bottom>a.top)hit+=' '+t}}
+ runs++;shown+=!!on;bad+=!!hit;out.push(`stop ${stop} note ${on?'shown':'-'} turns ${turns} covered at${hit||' never'}`);o.textContent=out.join('\n')}
+ o.textContent+=`\nDONE runs ${runs} notes ${shown} covered ${bad}`})()
+</script>

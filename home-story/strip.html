@@ -1,0 +1,6 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;background:#f4ede2;font:14px sans-serif}div{display:flex;gap:34px;padding:50px 30px}img{width:112px;height:112px}
+</style><body><script>
+fetch('daena-guide.js').then(r=>r.text()).then(s=>{const k=s.match(/@keyframes turn\{.*?\}\}/)[0].replace(/(\d+)px\)/g,(m,a)=>a*1.75+'px)');const e=document.createElement('style');
+e.textContent=k+' img{--lean:-13deg;animation:turn 950ms cubic-bezier(.45,.05,.3,1) both paused}';document.head.append(e);
+for(const L of [[0,.1,.2,.26,.3,.36],[.42,.5,.6,.72,.85,1]]){const d=document.createElement('div');for(const t of L){const i=new Image;i.src='mark-light.png';i.style.animationDelay=-950*Math.min(t,.9999)+'ms';d.append(i)}document.body.append(d)}});
+</script>

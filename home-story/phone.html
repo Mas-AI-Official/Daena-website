@@ -1,0 +1,8 @@
+<!DOCTYPE html><meta charset="utf-8"><title>phone check</title><style>body{margin:0;background:#888;display:flex;flex-wrap:wrap;gap:10px;font:14px sans-serif}iframe{border:0;background:#fff;display:block}p{margin:0;background:#fff;max-width:390px}</style><body><script>
+// ?b=base&f=page*w*h*step.step,...  step: m=open menu, 0..3 fold n, x=close, e=end, #id=jump by own link, s=services row
+const q=new URLSearchParams(location.search),wait=t=>new Promise(r=>setTimeout(r,t));
+q.get('f').split(',').forEach(async p=>{const[u,w,h,st]=p.split('*'),d=document.createElement('div'),f=document.createElement('iframe'),c=document.createElement('p');f.width=w;f.height=h;d.append(f,c);document.body.append(d);
+f.src=q.get('b')+u;await new Promise(r=>f.onload=r);await wait(1500);const D=f.contentDocument,W=f.contentWindow,m=D.getElementById('bar'),r=m.shadowRoot,o=[];const vis=e=>e.getClientRects().length;
+for(const s of (st||'').split('.')){if(s==='m')[...r.querySelectorAll('button')].filter(b=>vis(b)&&!b.closest('nav,.ph'))[0].click();else if(/^\d$/.test(s))[...r.querySelectorAll('.ph button')].filter(vis)[+s].click();else if(s==='e')W.scrollTo(0,1e7);else if(s==='s')D.querySelector('.more').scrollIntoView();else if(s[0]==='!'){[...r.querySelectorAll('.ph a')].find(a=>a.getAttribute('href')==='#'+s.slice(1)).click();await wait(1800);o.push(s+' top '+Math.round(D.getElementById(s.slice(1)).getBoundingClientRect().top)+' focus '+(D.activeElement.id||D.activeElement.localName))}await wait(700)}
+o.push('sideways '+(D.documentElement.scrollWidth-D.documentElement.clientWidth));o.push(m.className);c.textContent=u+' '+w+': '+o.join(' | ')});
+</script>

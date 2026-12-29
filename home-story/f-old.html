@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script>HTMLMediaElement.prototype.play=function(){return Promise.reject(new DOMException('low power','NotAllowedError'))}</script><script>delete self.VideoDecoder;self.VideoDecoder=undefined</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daena | Get it done without doing it yourself</title>
+<meta name="description" content="Daena is an AI for small teams. She works in your files, on the web and on your command line, and asks before she deletes anything or puts it online.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="MAS-AI Technologies Inc.">
+<meta name="theme-color" content="#f4ede2">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://mas-ai.co/#organization",
+   "name": "MAS-AI Technologies Inc.",
+   "alternateName": "MAS-AI",
+   "url": "https://mas-ai.co",
+   "logo": "https://mas-ai.co/mas-ai-logo.png",
+   "founder": {
+    "@type": "Person",
+    "name": "Masoud Masoori",
+    "jobTitle": "Founder and CEO"
+   },
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Richmond Hill",
+    "addressRegion": "Ontario",
+    "addressCountry": "CA"
+   },
+   "sameAs": [
+    "https://github.com/Mas-AI-Official",
+    "https://www.linkedin.com/in/masoud-masoori/"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://daena.mas-ai.co/#website",
+   "name": "Daena",
+   "url": "https://daena.mas-ai.co/",
+   "publisher": {
+    "@id": "https://mas-ai.co/#organization"
+   },
+   "inLanguage": "en"
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://mas-ai.co/#daena",
+   "name": "Daena",
+   "applicationCategory": "BusinessApplication",
+   "url": "https://daena.mas-ai.co/",
+   "description": "Daena is an AI workspace that reads, writes, searches and runs things on the AI models you choose, and waits for your yes before anything that can't be undone.",
+   "publisher": {
+    "@id": "https://mas-ai.co/#organization"
+   }
+  }
+ ]
+}</script>
+<style>
+@font-face{font-family:"Daena Text";src:url(text.woff2) format("woff2");font-weight:100 700;font-display:swap}
+:root{color-scheme:light;
+ --paper:#f4ede2;--card:#ebe2d4;--ink:#15171c;--dim:#5b564d;--line:#d9cfbf;--night:#0c0a15;--indigo:#1f55f5;
+ --display:clamp(3.25rem,1.6rem + 6.6vw,7rem);      /* one per page */
+ --statement:clamp(2.625rem,1.75rem + 3.6vw,5rem);  /* the moments that matter */
+ --heading:clamp(1.875rem,1.5rem + 1.55vw,3rem);    /* everything else */
+ --lead:clamp(1.1875rem,1.12rem + .3vw,1.375rem);
+ --gap:clamp(7rem,4.6rem + 9vw,13rem);              /* between sections */
+ --gutter:clamp(24px,5vw,72px);--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:88px;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.5 "Daena Text",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,figure,fieldset{margin:0;padding:0}ul{list-style:none}
+h1,h2,h3{font-weight:600;text-wrap:balance}
+h1{font-size:var(--display);line-height:.98;letter-spacing:-.045em}
+.statement{font-size:var(--statement);line-height:1.02;letter-spacing:-.038em}
+.heading{font-size:var(--heading);line-height:1.1;letter-spacing:-.026em}
+.lead{font-size:var(--lead);line-height:1.42;letter-spacing:-.006em;color:var(--dim);max-width:27em;text-wrap:pretty}
+h1+.lead,.statement+.lead{margin-top:20px}.heading+.lead{margin-top:12px}
+.wrap{width:100%;max-width:1344px;margin-inline:auto;padding-inline:var(--gutter)}
+.mid{text-align:center}.mid .lead{margin-inline:auto;text-wrap:balance}
+section{margin-top:var(--gap)}
+small,figcaption{font-size:.875rem;line-height:1.45;color:var(--dim)}
+[hidden]{display:none!important}
+button,.btn{font:600 1.0625rem/1 "Daena Text",system-ui,sans-serif;min-height:52px;padding:0 26px;border:0;border-radius:99px;display:inline-flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background .2s,transform .3s var(--ease);-webkit-tap-highlight-color:transparent}
+button:active,.btn:active{transform:scale(.97)}
+.dark{background:var(--ink);color:#fff}.dark:hover{background:#33363e}
+.soft{background:rgba(21,23,28,.09);color:var(--ink)}.soft:hover{background:rgba(21,23,28,.16)}
+.yes{background:#087a47;color:#fff}.yes:hover{background:#06643a}
+:focus-visible{outline:3px solid var(--indigo);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;z-index:99;background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px}.skip:focus{left:8px}.only-heard{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}.mid .row{justify-content:center}
+
+/* the bar: light glass on paper, dark glass over the dark parts */
+.bar{position:fixed;inset:0 0 auto;z-index:30;padding:12px 12px 0;pointer-events:none;--b:rgba(250,246,239,.74);--f:var(--ink);--h:rgba(21,23,28,.08);--e:rgba(21,23,28,.08)}
+.bar.over{--b:rgba(24,21,38,.62);--f:#fff;--h:rgba(255,255,255,.14);--e:rgba(255,255,255,.13)}
+.bar nav{pointer-events:auto;margin:auto;max-width:1200px;border-radius:22px;background:var(--b);color:var(--f);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);box-shadow:inset 0 0 0 1px var(--e);transition:background .35s,color .35s,transform .5s var(--ease)}
+.bar.away nav{transform:translateY(-90px)}.bar.away:focus-within nav{transform:none}
+.top{display:flex;align-items:center;gap:8px;height:60px;padding:0 8px 0 14px}
+.bar a{color:inherit;text-decoration:none}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:1.1875rem;letter-spacing:-.02em;min-height:44px;margin-right:auto}
+.brand img{width:36px;height:36px}
+.links{display:flex;margin-right:6px}.links a{position:relative;font-weight:500;font-size:1rem;padding:12px 13px;border-radius:12px}.links a:hover{background:var(--h)}
+.links a::after{content:"";position:absolute;left:13px;right:13px;bottom:7px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:0 0;transition:transform .45s var(--ease)}.links a[aria-current]::after{transform:none}
+.bar .btn,.bar button{min-height:44px;padding:0 18px;font-size:1rem}
+.bar .btn{background:var(--f);color:var(--paper)}.bar.over .btn{color:var(--ink)}
+.bar .menu{display:none;width:48px;padding:0;background:none;color:inherit}.menu svg{width:22px;height:22px}
+.bar :focus-visible{outline-color:currentColor}
+.sheet{border:0;margin:0;padding:0;width:100%;max-width:none;height:100%;max-height:none;background:var(--paper);color:var(--ink);opacity:0;transition:opacity .25s}
+.sheet.in{opacity:1}.sheet>div{min-height:100%;display:flex;flex-direction:column;padding:12px 12px calc(24px + env(safe-area-inset-bottom))}
+.sheet .top{flex:none}.sheet .menu{display:inline-flex;width:48px;min-height:44px;padding:0;background:none;margin-left:auto}
+.sheet a{color:inherit;text-decoration:none}
+.go{padding:clamp(12px,4svh,36px) 12px 0}.go a{display:flex;align-items:center;gap:18px;font-weight:600;font-size:clamp(1.625rem,4.3svh,2.125rem);letter-spacing:-.03em;line-height:1.1;min-height:52px;padding:clamp(6px,1.3svh,12px) 0;opacity:0;transform:translateY(16px);transition:opacity .5s var(--ease),transform .6s var(--ease)}
+.go a[aria-current]::after{content:"Here";margin-left:auto;white-space:nowrap;font-size:.875rem;font-weight:500;letter-spacing:0;color:var(--dim)}
+.go i{width:20px;height:23px;flex:none;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.in .go a{opacity:1;transform:none}
+.sheet .also{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;margin:auto 12px 0;padding-top:20px}.also a{min-height:44px;display:flex;align-items:center;font-size:1.0625rem;color:var(--dim)}
+.sheet .btn{margin:16px 12px 0;color:#fff}
+@media(max-width:940px){.links{display:none}.bar .menu{display:inline-flex}}
+
+/* opening */
+.hero{margin:0;padding-top:clamp(116px,17svh,190px);position:relative;z-index:2}
+.hero .lead{color:var(--ink);max-width:25em}
+.film{margin-top:-5vh;height:430vh;position:relative}
+.stick{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
+.stick canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fade{position:absolute;inset:0 0 auto;height:24%;background:linear-gradient(var(--paper) 10%,rgba(244,237,226,0));pointer-events:none}
+.map{position:absolute;left:50%;top:50%;opacity:0;visibility:hidden}
+.map li{position:absolute;width:calc(9*var(--u));transform:translate(-50%,-50%);text-align:center;line-height:1}
+.map b{display:inline-block;font-weight:600;font-size:max(.75rem,calc(1.08*var(--u)));background:var(--paper);border-radius:99px;padding:.42em .74em;white-space:nowrap}
+.map h2{color:#fff;font-size:calc(2.3*var(--u));letter-spacing:-.035em;line-height:1.02}.map li:first-child{width:calc(14.4*var(--u))}
+.one{position:absolute;inset:auto 0 max(9vh,64px);text-align:center;color:#fff;opacity:0;font-weight:600}
+
+/* the app */
+.night{background:var(--night);color:#fff;margin:0;padding-block:clamp(88px,11vw,168px)}
+.night .lead,.night figcaption{color:#c3bfd0}
+.shot{margin-top:clamp(36px,4.4vw,64px);border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.14);aspect-ratio:1600/913}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;transform-origin:58% 59%}
+figcaption{margin-top:14px}
+@media(max-width:820px){.shot{aspect-ratio:1/1.04}.shot img{object-position:68% 50%;transform-origin:50% 60%}}
+
+/* clips: the picture melts into the page, so words and picture read as one */
+.clip{position:relative}.clip video,.clip .pic{display:block;width:100%;height:100%;object-fit:cover}.clip video{position:relative;opacity:0}.clip canvas{width:100%;height:100%;object-fit:cover}.clip .pic{position:absolute;inset:0}.full .clip video,.full .clip canvas,.full .clip .pic{object-position:50% 58%}
+
+.again{position:absolute;right:20px;bottom:16px;width:48px;min-height:48px;padding:0;background:rgba(244,237,226,.9);color:var(--ink);opacity:0;pointer-events:none;transition:opacity .4s}
+.again.on{opacity:1;pointer-events:auto}.again svg{width:20px;height:20px}
+.wide{position:relative}
+.wide .words{position:relative;z-index:2}
+.wide .clip{aspect-ratio:16/9;width:100%}
+@media(min-width:821px){
+ .side{display:grid;align-items:center}.side>*{grid-area:1/1}
+ .side .words>div{max-width:25rem}
+ .side .clip{width:72%;margin-left:28%;-webkit-mask:linear-gradient(90deg,transparent 3%,#000 26%),linear-gradient(transparent,#000 16% 84%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent 3%,#000 26%),linear-gradient(transparent,#000 16% 84%,transparent);mask-composite:intersect}
+ .side.flip .words>div{margin-left:auto}.side.flip .clip{width:67%;margin-left:-4%;transform:none;-webkit-mask-image:linear-gradient(270deg,transparent 3%,#000 26%),linear-gradient(transparent,#000 16% 84%,transparent);mask-image:linear-gradient(270deg,transparent 3%,#000 26%),linear-gradient(transparent,#000 16% 84%,transparent)}
+ .full .clip{aspect-ratio:auto;height:clamp(400px,100svh - 330px,56.25vw);margin-top:-1.2vw;-webkit-mask:linear-gradient(transparent,#000 22% 86%,transparent);mask:linear-gradient(transparent,#000 22% 86%,transparent)}
+}
+@media(max-width:480px){.row{gap:8px}.row>*{padding:0 20px}}
+@media(max-width:820px){.wide .clip{aspect-ratio:4/5;margin-top:-4px;-webkit-mask:linear-gradient(transparent,#000 15% 86%,transparent);mask:linear-gradient(transparent,#000 15% 86%,transparent)}}
+
+.pair{display:grid;gap:clamp(16px,1.8vw,24px)}
+.card{background:var(--card);border-radius:28px;overflow:hidden;display:flex;flex-direction:column}
+.card .words{padding:clamp(28px,3vw,44px) clamp(24px,3vw,44px) 0}
+.card .clip{margin-top:auto;aspect-ratio:1/1;-webkit-mask:linear-gradient(transparent,#000 20%);mask:linear-gradient(transparent,#000 20%)}
+.card .clip video,.card .clip canvas,.card .clip .pic{object-position:50% 45%}
+@media(min-width:821px){.pair{grid-template-columns:1fr 1fr}.pair .lead{min-height:4.4em}}
+
+.models{margin:clamp(20px,2.4vw,32px) 0 0}.models div{display:grid;grid-template-columns:minmax(6.5rem,1fr) 2.2fr;gap:4px 20px;padding:18px 0;border-top:1px solid var(--line);font-size:var(--lead);line-height:1.4}.models div:last-child{border-bottom:1px solid var(--line)}.models dt{color:var(--dim)}.models dd{margin:0;font-weight:500;text-wrap:pretty}
+@media(min-width:821px){.models{grid-column:1/-1;display:grid;grid-template-columns:4fr 6fr 3fr;gap:0 clamp(32px,4vw,64px);margin-top:28px}.models div,.models div:last-child{display:block;border:0;border-top:1px solid var(--line);padding:20px 0 0}.models dt{font-size:1rem;margin-bottom:4px}}
+
+.hands{display:grid;gap:28px}
+.hands .clip{aspect-ratio:4/5;border-radius:28px;overflow:hidden}
+.list button{width:100%;min-height:0;padding:15px 0;border-radius:0;border-top:1px solid var(--line);display:grid;grid-template-columns:7rem 1fr;gap:12px;text-align:left;justify-content:start;white-space:normal;background:none;color:var(--dim);font-weight:400;line-height:1.35;transition:color .35s}
+.list button:active{transform:none}.list b{font-weight:600}
+.list button[aria-current=true]{color:var(--ink)}
+.list i{grid-column:1/-1;height:2px;margin:0 0 -17px;background:var(--ink);transform:scaleX(0);transform-origin:0 0}
+.list li:last-child{border-bottom:1px solid var(--line)}
+@media(min-width:821px){.hands{grid-template-columns:5fr 6fr;gap:clamp(48px,7vw,112px);align-items:center}.list{margin-top:44px}}
+@media(max-width:820px){.hands .clip{order:1;margin-inline:calc(var(--gutter)*-1);border-radius:0;-webkit-mask:linear-gradient(transparent,#000 12% 88%,transparent);mask:linear-gradient(transparent,#000 12% 88%,transparent)}.hands .words{display:contents}.hands .list{order:2}.hands .t{order:0}}
+
+@media(max-width:820px){.full #logclip{aspect-ratio:1/1.02}}
+/* meet Daena: three pictures, shown no larger than they stay sharp */
+.meet{display:grid;gap:18px 16px;grid-template-columns:1fr 1fr}
+.meet .words{grid-column:1/-1}.meet img{display:block;width:100%;max-width:176px;height:auto;aspect-ratio:328/584;border-radius:20px;background:var(--card)}
+.meet .cap{margin:12px 0 0;font-size:1.0625rem;line-height:1.35;color:var(--dim);max-width:176px;text-wrap:pretty}.meet .cap b{display:block;color:var(--ink);font-size:1.25rem;letter-spacing:-.02em;margin-bottom:3px}
+.meet .p{align-self:start}.meet .ai{font-size:1.0625rem;color:var(--ink);font-weight:500;margin-top:16px;max-width:28em;text-wrap:balance}
+@media(max-width:820px){.meet .one-p{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center;margin-top:8px}.meet .one-p .cap{margin:0;font-size:var(--lead);max-width:none}.meet .one-p b{font-size:1.625rem}}
+@media(min-width:821px){.meet{grid-template-columns:176px 1fr 176px 176px;gap:0 24px;align-items:start}.meet .words{grid-column:2;grid-row:1;padding:0 clamp(16px,3.4vw,56px) 0 clamp(12px,2vw,32px);align-self:center}.meet .statement{font-size:clamp(2.25rem,.6rem + 3.5vw,4.25rem)}.meet .one-p{grid-column:1;grid-row:1}}
+.panel{width:min(440px,100%);margin:20px auto 0;text-align:center;position:relative;z-index:2}
+.panel p{font-weight:600;font-size:1.25rem;line-height:1.35;min-height:1.35em}
+.panel .row{margin-top:16px;justify-content:center;min-height:52px}.panel .row button{flex:1 1 0}
+.done{font-variant-numeric:tabular-nums;font-size:1rem;color:var(--dim);margin-top:14px;min-height:1.5em}
+
+.dial{display:grid;gap:36px}
+.seg{border:0;padding:5px;border-radius:99px;background:rgba(21,23,28,.09);display:grid;grid-template-columns:repeat(3,1fr)}
+.seg legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.seg label{position:relative;text-align:center;font-weight:600;font-size:1rem}
+.seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.seg span{display:block;padding:12px 0;border-radius:99px;transition:background .3s,color .3s}
+.seg input:checked+span{background:var(--ink);color:#fff}.seg input:focus-visible+span{outline:3px solid var(--indigo);outline-offset:2px}
+.risk{margin-top:20px}.risk li{display:flex;justify-content:space-between;align-items:center;min-height:58px;border-bottom:1px solid var(--line);font-size:1.0625rem}
+.risk b{display:flex;align-items:center;gap:12px;font-weight:600}
+.risk i{width:26px;height:30px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:#0a9d5c;transition:background .35s,transform .6s var(--ease)}
+.risk .wait i{background:#e62b2b;transform:rotateY(180deg)}
+@media(min-width:821px){.dial{grid-template-columns:5fr 6fr;gap:clamp(48px,7vw,112px);align-items:center}}
+
+.why ul{margin-top:clamp(28px,3.6vw,56px)}
+.why li{border-top:1px solid var(--line)}.why li:last-child{border-bottom:1px solid var(--line)}
+.why li>*{display:grid;grid-template-columns:34px 1fr 22px;gap:4px 18px;padding:22px 0;align-items:center;color:inherit;text-decoration:none}
+.why i{width:30px;height:34px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);transition:transform .9s var(--ease)}
+.why li:not(.in) i{transform:rotateY(180deg) scale(.2)}
+.why h3{font-size:clamp(1.5rem,1.3rem + .9vw,2.125rem);letter-spacing:-.022em;line-height:1.15}
+.why p{grid-column:2;grid-row:2;color:var(--dim);font-size:var(--lead);line-height:1.4;text-wrap:balance}
+.why svg{width:22px;height:22px;grid-column:3;grid-row:1;color:var(--dim);transition:transform .4s var(--ease),color .2s}.why a:hover svg{transform:translateY(-4px);color:var(--ink)}.why a:hover i{transform:rotateY(180deg)}
+@media(min-width:821px){.why li>*{grid-template-columns:34px 5fr 7fr 24px;gap:24px;padding:28px 0}.why p{grid-column:3;grid-row:1}.why svg{grid-column:4}}
+
+.films{margin-top:var(--gap)}
+.two{display:grid;gap:24px clamp(32px,4vw,64px);align-items:center;margin-top:clamp(32px,4vw,56px)}
+.two video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:20px;background:#000;object-fit:cover}
+.vid{position:relative;border-radius:20px;overflow:hidden}.vid .pic,.vid canvas{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}.vid video{position:relative}
+.two figcaption{color:#fff;font-size:1.0625rem}.two span{color:#c3bfd0}
+@media(min-width:821px){.two{grid-template-columns:7fr 4fr}}
+.end{padding-bottom:0;overflow:hidden}
+.end img{display:block;width:100%;aspect-ratio:2.2;object-fit:cover;object-position:50% 12%;margin-top:clamp(8px,1vw,20px);-webkit-mask:linear-gradient(transparent,#000 26%);mask:linear-gradient(transparent,#000 26%)}
+@media(max-width:820px){.end img{aspect-ratio:1/1.02;object-position:50% 14%}}
+
+.foot{background:var(--night);color:#c3bfd0;padding:clamp(48px,5vw,80px) 0 calc(36px + env(safe-area-inset-bottom))}
+.foot .wrap{display:grid;grid-template-columns:1fr 1fr;gap:36px 24px}.foot a{color:#fff;text-decoration:none}.foot nav a{display:flex;align-items:center;min-height:44px}.foot a:hover{text-decoration:underline;text-underline-offset:4px}
+.foot .brand{grid-column:1/-1;margin:0}.foot h2{font-size:.9375rem;font-weight:500;margin-bottom:6px}.foot p{grid-column:1/-1;font-size:.9375rem;padding-top:24px;border-top:1px solid rgba(255,255,255,.14)}.foot .made{display:flex;align-items:flex-start;gap:14px}.foot .made img{flex:none;width:28px;height:32px}.foot .made span{display:block;max-width:40em;line-height:1.6;text-wrap:pretty}.foot .made a{display:inline;min-height:0;color:#fff;text-decoration:underline;text-underline-offset:.22em}@media(max-width:820px){.foot{padding-bottom:calc(92px + env(safe-area-inset-bottom))}}
+@media(min-width:821px){.foot .wrap{grid-template-columns:2fr 1fr 1fr 1fr}.foot .brand{grid-column:1;align-self:start}}
+
+#dlg{border:0;padding:0;background:#000;border-radius:20px;width:min(1280px,96vw);max-width:none;overflow:hidden}
+#dlg::backdrop{background:rgba(5,4,10,.88)}#dlg video{display:block;width:100%;height:auto}
+#dlg button{position:absolute;right:10px;top:10px;min-height:44px;padding:0 18px;background:rgba(255,255,255,.94);color:var(--ink);z-index:1}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.why li:not(.in) i{transform:none}*{transition:none!important}.film{height:auto}.stick{position:relative}}
+.ask-form{max-width:34rem;margin:32px auto 0;text-align:left;display:grid;gap:14px}.ask-form label{display:grid;gap:7px;font-weight:600;font-size:1rem}.ask-form small{font-size:1rem;font-weight:400}
+.ask-form input,.ask-form textarea{font:400 1.0625rem/1.45 "Daena Text",system-ui,sans-serif;color:var(--ink);background:#fffaf2;border:1px solid #8d8577;border-radius:16px;padding:14px 16px;width:100%;min-height:52px}.ask-form textarea{min-height:112px;resize:vertical}
+.ask-form button{margin-top:6px}.ask-form p{text-align:center;color:var(--dim)}.ask-form .no{color:#b01515}.ask-form .ok{color:#087a47}.ask-form p a{color:var(--ink)}
+@media(min-width:560px){.ask-form .half{display:grid;grid-template-columns:1fr 1fr;gap:14px}}@media(max-width:559px){.ask-form .half{display:grid;gap:14px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+<header class="bar" id="bar"><nav aria-label="Main"><div class="top">
+  <a class="brand" href="#top"><img src="mark-light.png" alt="">Daena</a>
+  <div class="links" id="links"><a href="#work">What she does</a><a href="#ask">When she asks</a><a href="#why">What’s different</a><a href="#films">Film</a></div>
+  <a class="btn" href="#demo">Bring her a task</a>
+  <button class="menu" id="menu" type="button" aria-label="Menu" aria-haspopup="dialog"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7.5h16"/><path d="M3 14.5h16"/></svg></button>
+</div></nav></header>
+<dialog class="sheet" id="sheet" aria-label="Menu"><div>
+  <div class="top"><a class="brand" href="#top"><img src="mark-light.png" alt="">Daena</a><button class="menu" id="shutmenu" type="button" autofocus aria-label="Close menu"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4.5 4.5l13 13M17.5 4.5l-13 13"/></svg></button></div>
+  <nav class="go" aria-label="On this page"><a href="#film"><i style="background:#1f55f5"></i>Her departments</a><a href="#meet"><i style="background:#0d9fb5"></i>Meet Daena</a><a href="#work"><i style="background:#6a3ff0"></i>How she plans</a><a href="#hands"><i style="background:#0a9d5c"></i>What she does</a><a href="#ask"><i style="background:#e62b2b"></i>When she asks</a><a href="#log"><i style="background:#ffb400"></i>Her log</a><a href="#why"><i style="background:#ff6207"></i>What’s different</a><a href="#films"><i style="background:#c53ce0"></i>Film</a></nav>
+  <nav class="also" aria-label="More pages"><a href="https://daena.mas-ai.co/docs.html">Docs</a><a href="https://daena.mas-ai.co/whats-new.html">What’s new</a><a href="https://daena.mas-ai.co/origin.html">Her story</a><a href="https://daena.mas-ai.co/funding.html">Investors</a></nav>
+  <a class="btn dark" href="#demo">Bring her a task</a>
+</div></dialog>
+
+<main id="top" tabindex="-1">
+<section class="hero mid"><div class="wrap">
+  <h1>Get it done without doing it&nbsp;yourself.</h1>
+  <p class="lead">Daena is an AI for small teams. She works in your files, on the web and on your command line, and asks before she deletes anything or puts it&nbsp;online.</p>
+  <div class="row"><a class="btn dark" href="#demo">Bring her a task</a><button class="soft" id="play" type="button">Watch the film</button></div>
+</div></section>
+
+<section class="film" id="film" aria-label="Daena’s ten departments"><div class="stick">
+  <canvas id="c" role="img" aria-label="Coloured tiles spiral out from the centre, settle into ten departments around a dark centre, then turn over to show Daena's emblem"></canvas>
+  <div class="fade" id="fade"></div>
+  <p class="only-heard">Daena’s ten departments are Engineering, Product, Marketing, Sales, Finance, Operations, Research, Legal, Skills and Security.</p>
+  <ul class="map" id="map"><li><h2>Ten departments.</h2></li><li><b>Engineering</b></li><li><b>Product</b></li><li><b>Marketing</b></li><li><b>Sales</b></li><li><b>Finance</b></li><li><b>Operations</b></li><li><b>Research</b></li><li><b>Legal</b></li><li><b>Skills</b></li><li><b>Security</b></li></ul>
+  <p class="one statement" id="one" data-daena-clear>You only need to ask&nbsp;Daena.</p>
+</div></section>
+
+<section class="night" id="app"><div class="wrap">
+  <div class="mid"><h2 class="heading">This is where you work with&nbsp;her.</h2><p class="lead">Ask Daena, or open a department’s own chat.</p></div>
+  <figure><div class="shot"><img id="brain" src="brain.webp" width="1600" height="913" alt="Daena's app: Daena at the centre of ten connected departments, from Engineering to Security Operations"></div><figcaption>The real app, September 2026, with demo data.</figcaption></figure>
+</div></section>
+
+<section class="wrap meet" id="meet">
+  <div class="words" data-enter="words"><h2 class="statement">Meet Daena, your AI vice&nbsp;president.</h2><p class="lead">Ten departments report to her. She reports to&nbsp;you.</p><p class="ai">She’s an AI, and these pictures of her were made with&nbsp;AI.</p></div>
+  <div class="p one-p" data-enter="show"><img src="meet-board.webp" width="328" height="584" alt="AI-generated picture of Daena at a whiteboard, holding out her hand" loading="lazy"><p class="cap"><b>She plans.</b>How hard it is, how risky, and which model fits.</p></div>
+  <div class="p" data-enter="show"><img src="meet-desk.webp" width="328" height="584" alt="AI-generated picture of Daena at a desk in the evening" loading="lazy"><p class="cap"><b>She works.</b>In your files, on the web and on the command&nbsp;line.</p></div>
+  <div class="p" data-enter="show"><img src="meet-lake.webp" width="328" height="584" alt="AI-generated picture of Daena by the lake in Toronto" loading="lazy"><p class="cap"><b>She waits.</b>What can’t be undone needs your&nbsp;yes.</p></div>
+</section>
+<section id="work" class="wide side"><div class="wrap words"><div data-enter="words"><h2 class="statement">She plans before she&nbsp;spends.</h2><p class="lead">Rules on your computer work out how hard and how risky the job is before she calls a model. A simple question skips the planning.</p></div></div>
+  <div class="clip" data-clip="sort" data-alt="Scattered coloured tiles sort themselves into groups"></div></section>
+
+<section class="wrap pair" id="minds">
+  <div class="card"><div class="words" data-enter="words"><h2 class="heading">Use the AI you already pay&nbsp;for.</h2><p class="lead">Or bring your own API key, or a model on your computer. If one fails, the next takes over.</p></div><div class="clip" data-clip="minds" data-tall data-alt="One group of tiles docks in the centre, turns grey and leaves, and another takes its place"></div></div>
+  <div class="card"><div class="words" data-enter="words"><h2 class="heading">Get a second opinion, and a&nbsp;third.</h2><p class="lead">Three or more models answer separately, and she brings you one&nbsp;answer.</p></div><div class="clip" data-clip="council" data-tall data-alt="Tiles from five groups stream together and become one gold shape"></div></div>
+  <dl class="models" data-enter="words"><div><dt>Your plans</dt><dd>Claude Code, Codex, Gemini CLI</dd></div><div><dt>Your keys</dt><dd>Anthropic, OpenAI, Gemini, Groq, Qwen, Perplexity, Together, OpenRouter</dd></div><div><dt>Your computer</dt><dd>llama.cpp, vLLM</dd></div></dl>
+</section>
+
+<section class="wrap hands" id="hands">
+  <div class="words"><h2 class="statement t" data-enter="words">Hand her any of&nbsp;these.</h2>
+  <ul class="list" id="list" data-enter="words">
+    <li><button type="button"><b>Files</b><span>She finds the line and changes it.</span><i></i></button></li>
+    <li><button type="button"><b>Commands</b><span>Long ones run in the background.</span><i></i></button></li>
+    <li><button type="button"><b>The web</b><span>She opens the pages and reads them.</span><i></i></button></li>
+    <li><button type="button"><b>Voice</b><span>Talk to her, and she talks back.</span><i></i></button></li>
+    <li><button type="button"><b>Skills</b><span>Over 200 come with her. Type / to use one.</span><i></i></button></li>
+    <li><button type="button"><b>Mail</b><span>Connect Gmail, and she reads it when you ask.</span><i></i></button></li>
+  </ul></div>
+  <div class="clip" data-clip="hands" data-tall data-loop data-alt="Tiles turn over to draw a page, a command prompt, a magnifying glass, a microphone, a slash and an envelope"></div>
+</section>
+
+<section id="ask" class="wide full"><div class="wrap words mid" data-enter="words"><h2 class="statement">If it can’t be undone, she asks&nbsp;first.</h2><p class="lead">Try it. She has corrected a price on your site and wants to put it online.</p></div>
+  <div class="clip" id="askclip"><video id="yes" muted playsinline preload="none" aria-label="A trail of coloured tiles runs until one group turns red, lifts up and waits"></video><video id="no" muted playsinline preload="none" aria-hidden="true" style="position:absolute;inset:0;opacity:0"></video></div>
+  <div class="wrap"><div class="panel"><p id="say" role="status">She’s working.</p>
+    <div class="row"><button class="yes" id="by" type="button" hidden>Approve</button><button class="soft" id="bn" type="button" hidden>Not this one</button><button class="soft" id="ba" type="button" hidden>Try the other answer</button></div></div></div>
+</section>
+
+<section class="wrap dial" id="dial">
+  <div data-enter="words"><h2 class="heading">You set how often she asks.</h2><p class="lead">Want fewer questions? Choose Unleashed. In a company, start with Governed.</p></div>
+  <div data-enter="words"><fieldset class="seg" id="modes"><legend>How often she asks</legend><label><input type="radio" name="m" value="3"><span>Unleashed</span></label><label><input type="radio" name="m" value="2" checked><span>Balanced</span></label><label><input type="radio" name="m" value="1"><span>Governed</span></label></fieldset>
+  <ul class="risk" id="risk" aria-live="polite"><li>Low risk<b></b></li><li>Medium risk<b></b></li><li>High risk<b></b></li><li>Critical<b></b></li><li>Can’t be undone<b></b></li></ul></div>
+</section>
+
+<section class="wide full" id="log"><div class="wrap words mid" data-enter="words"><h2 class="statement">Check what she did, line by&nbsp;line.</h2><p class="lead">Edit an old line in her log, and every line after it stops matching. Try&nbsp;it.</p></div>
+  <div class="clip" id="logclip"><video id="l1" muted playsinline preload="none" aria-label="Links join up into one chain"></video><video id="l2" muted playsinline preload="none" aria-hidden="true" style="position:absolute;inset:0;opacity:0"></video></div>
+  <div class="wrap"><div class="panel"><div class="row"><button class="dark" id="lt" type="button">Change one line</button></div></div></div>
+</section>
+
+<section class="wrap pair" id="keep">
+  <div class="card"><div class="words" data-enter="words"><h2 class="heading">Say “remember that”&nbsp;once.</h2><p class="lead">She’ll have it in later chats. Small details fade within a day.</p></div><div class="clip" data-clip="keep" data-tall data-alt="Most tiles fade away while a few turn gold and gather in the centre"></div></div>
+  <div class="card"><div class="words" data-enter="words"><h2 class="heading">She runs on your computer.</h2><p class="lead">Your chats and her memory are saved there. An online model sees your question. A local one keeps that there too.</p></div><div class="clip" data-clip="home" data-tall data-alt="A dark wall rises around ten coloured groups"></div></div>
+</section>
+
+<section class="wide side flip" id="scan"><div class="wrap words"><div data-enter="words"><h2 class="statement">Look for leaks before someone else&nbsp;does.</h2><p class="lead">Point her at a site or repo you own. She lists exposed passwords, risky code and missing security headers, with suggested fixes.</p></div></div>
+  <div class="clip" data-clip="scan" data-alt="A wave passes over a coloured field and three red groups rise out of it"></div></section>
+
+<section class="wrap why" id="why"><h2 class="statement" data-enter="words">What’s different about&nbsp;her.</h2>
+  <ul><li><a href="#minds"><i style="background:#1f55f5"></i><h3>Use any model.</h3><p>When a better one comes out, just switch.</p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a></li>
+  <li><a href="#ask"><i style="background:#0a9d5c"></i><h3>You approve.</h3><p>Deleting a file or running a command always waits for you.</p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a></li>
+  <li><a href="#log"><i style="background:#ffb400"></i><h3>Read the log.</h3><p>It shows what she did and what you decided.</p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a></li>
+  <li><div><i style="background:#ff6207"></i><h3>Set a budget.</h3><p>One for the month, and a cap for each run.</p></div></li>
+  <li><a href="#keep"><i style="background:#6a3ff0"></i><h3>Keep your chats.</h3><p>They’re saved on your computer, along with her memory.</p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a></li></ul></section>
+
+<section class="night films" id="films"><div class="wrap"><h2 class="heading" data-enter="words">Rather watch&nbsp;first?</h2>
+  <div class="two" data-enter="show"><figure><div class="vid"><video id="act" muted playsinline controls preload="none" src="../videos/daena-in-action.mp4" poster="film1.jpg" aria-label="Daena’s app at work: a chat, the approvals page, the log, her skills, the models and the settings"></video></div><figcaption>Daena in Action <span>1:10, no sound</span></figcaption></figure>
+  <p class="lead">This is an earlier version of her app. You’ll see a chat, the approvals page, the log, her skills, the models she can use, and the settings.</p>
+</div></div></section>
+
+<section class="end mid" id="demo"><div class="wrap"><h2 class="statement">What would you give her&nbsp;first?</h2><p class="lead">Pick the task that keeps slipping down your list. She’s in private preview, with no price yet, so we’ll try it together on a&nbsp;call.</p><form class="ask-form" id="demoForm" aria-describedby="formNote" action="mailto:masoud.masoori@mas-ai.co" method="post" enctype="text/plain" novalidate>
+  <div class="half"><label>Your name<input aria-describedby="said" name="name" autocomplete="name" required></label><label>Your email<input aria-describedby="said" name="email" type="email" autocomplete="email" required></label></div>
+  <label>Which task?<textarea name="message" aria-describedby="said" required></textarea></label>
+  <p id="formNote">Please fill in all three. The button opens your email app, and nothing is sent until you press Send there. We use your details only to answer you. <a href="privacy-policy.html">Read how</a>.</p>
+  <button class="dark" type="submit">Write the email</button>
+  <p class="said" id="said" role="status"></p><p>Your message goes to Masoud Masoori, who built her. Or <a href="https://calendly.com/masoud-masoori-mas-ai/30min">pick a time yourself</a> on Calendly.</p>
+</form></div><img src="end.jpg" alt="" loading="lazy"></section>
+</main>
+<footer class="foot"><div class="wrap"><a class="brand" href="#top"><img src="mark-light.png" alt="">Daena</a>
+  <nav aria-label="Daena"><h2>Daena</h2><a href="#hands">What she does</a><a href="#ask">When she asks</a><a href="#why">What’s different</a><a href="#films">Film</a></nav>
+  <nav aria-label="Learn more"><h2>Learn more</h2><a href="https://daena.mas-ai.co/docs.html">Docs</a><a href="https://daena.mas-ai.co/whats-new.html">What’s new</a><a href="https://daena.mas-ai.co/origin.html">Her story</a></nav>
+  <nav aria-label="Company"><h2>Company</h2><a href="https://daena.mas-ai.co/funding.html">Investors</a><a href="terms-of-service.html">Terms</a><a href="privacy-policy.html">Privacy</a><a href="accessibility.html">Accessibility</a><a href="https://mas-ai.co/">MAS-AI</a></nav>
+  <p class="made" data-daena-clear><img src="mas-ai-logo.webp" alt="" width="28" height="32" loading="lazy"><span>Daena is made by MAS-AI. We build automation for companies, and we’re building Daena for that work. Need something set up for your team? Tell us the job at <a href="https://mas-ai.co/">mas-ai.co</a>.</span></p></div></footer>
+<dialog id="dlg" aria-label="The film. It has no sound: coloured tiles spiral out, settle into Daena’s ten departments, then turn over to show her emblem."><button type="button" id="shut">Close</button><video id="big" src="film.mp4" controls muted playsinline preload="none"></video></dialog>
+<script type="application/json" id="daena-guide">{"note": "Daena is an AI. These are prepared answers, not the live app.", "places": [{"at": "#top", "say": "Hi, I’m Daena. Give me a job and you can watch how I do it.", "tip": "Hi, I’m Daena. Scroll, and I’ll show you what I can take off your hands."}, {"at": "#film", "say": "Each colour is one of my departments. You ask me, and I work in all ten.", "ask": [{"q": "What are the ten?", "a": "Engineering, Product, Marketing, Sales, Finance, Operations, Research, Legal, Skills and Security. Each one has its own chat.", "go": "#app", "label": "See them in the app"}], "tip": "Ten departments, and you only need to ask me."}, {"at": "#app", "say": "This is the real app with demo data in it. Each dot around me is a department you can open.", "tip": "This is the real app, with demo data."}, {"at": "#meet", "say": "That’s me. I’m an AI, so the face is a picture. I plan the job, do the work and wait for your yes.", "tip": "That’s me. I’m an AI, so the face is a picture."}, {"at": "#work", "say": "Before I call a model, I check what you want, how hard it is and what could go wrong. Rules on your computer do that, not a model.", "ask": [{"q": "Why check first?", "a": "A quick question gets a quick answer. The long planning, and the budget it uses, is kept for work that needs it."}], "tip": "I plan first, so a small question stays small."}, {"at": "#minds", "say": "I can use one model or several. Choose it yourself, or let me pick. On a hard question I ask at least three and give you one answer.", "tip": "No new AI plan needed if you already have one."}, {"at": "#hands", "say": "I work with files, commands and the web. I can also listen, talk, and read your Gmail once you connect it.", "ask": [{"q": "Do you send mail for me?", "a": "Not yet. Once you connect Gmail, I can read it when you ask, and write the reply for you to copy.", "go": "#ask", "label": "See how I ask"}], "tip": "Pick one, and think of a job you’d give me."}, {"at": "#ask", "say": "Here I stop and wait for you. Try both answers. Nothing real goes online.", "tip": "I stop here until you answer. Try both buttons."}, {"at": "#dial", "say": "You choose how often I ask. A step that can’t be undone waits for you on every setting.", "tip": "If I ask too often, turn me down here."}, {"at": "#log", "say": "My log shows what I did and what you decided. Each line carries a fingerprint of the one before it, so an edit shows.", "ask": [{"q": "Can someone still edit it?", "a": "Yes, a file on a computer can always be changed. You’d see it, because the lines after the edit stop matching."}], "tip": "Try to change my log. You’ll see it break."}, {"at": "#keep", "say": "Small details fade within a day. If you say “remember that”, I keep it for later chats.", "tip": "Say “remember that”, and you won’t have to say it again."}, {"at": "#scan", "say": "Give me a site or repo you own. I’ll list what’s exposed, suggest fixes and write you a report.", "tip": "I only check sites and repos you say are yours."}, {"at": "#why", "say": "These five are what I’d want you to compare with whatever you use now.", "tip": "Compare these five with what you use now."}, {"at": "#films", "say": "The film shows me working. It’s an earlier version of me.", "tip": "This film shows an earlier version of me."}, {"at": "#demo", "say": "Bring something you’d really want done this week. You’ll see quickly if I’m any good at it.", "tip": "Bring me something you need done this week.", "ask": [{"q": "What does it cost?", "a": "There’s no price yet. I’m in private preview, so you try me on a call."}, {"q": "What should I bring?", "a": "Something you’d really hand over: a file to fix, a question to research or a site of yours to check."}]}], "always": [{"q": "Can I trust you with real work?", "a": "Up to a point, and you set it. Anything that can’t be undone waits for your yes, and you can check my log afterwards.", "go": "#ask", "label": "Show me"}, {"q": "What can you do?", "a": "I read and edit files, run commands and search the web. I can talk and listen, and I come with over 200 skills. Connect Gmail and I can read your mail too.", "go": "#hands", "label": "Show me"}, {"q": "Which models do you use?", "a": "Claude Code, Codex or Gemini if you have them, your own API keys, or a model on your computer. If one fails, I move to the next.", "go": "#minds", "label": "Show me"}, {"q": "Where does my data live?", "a": "Your chats and my memory are saved on your computer. If you choose an online model, it gets what it needs to answer. A local model runs on your machine.", "go": "#keep", "label": "Show me"}, {"q": "Can I set a limit?", "a": "Yes. You can give me a monthly budget and a cap for each run.", "go": "#why", "label": "Show me"}, {"q": "How do I try you?", "a": "Bring a real task to a call. You’ll see how I do it, and where I stop to ask you.", "go": "#demo", "label": "Take me there"}]}</script>
+<script src="daena-guide.js"></script>
+<script src="section-motion.js"></script>
+<script src="film.js"></script><script>Film=class extends Film{constructor(...a){super(...a);(self.FF||=[]).push(this)}}</script>
+<script>
+{
+const $=i=>document.getElementById(i), clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), ss=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)};
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches, TALL=innerHeight>innerWidth*1.05, phone=innerWidth<=820, HALF=TALL?48:24.6;
+// menu
+const bar=$('bar'),sheet=$('sheet'),shutMenu=()=>{sheet.classList.remove('in');setTimeout(()=>sheet.close(),calm?0:220)};
+$('menu').onclick=()=>{let here;for(const a of sheet.querySelectorAll('.go a')){a.removeAttribute('aria-current');const t=$(a.hash.slice(1)).getBoundingClientRect().top;if(scrollY>innerHeight*.6&&t<innerHeight*.5&&$('demo').getBoundingClientRect().top>innerHeight*.5)here=a}here?.setAttribute('aria-current','true');sheet.showModal();requestAnimationFrame(()=>sheet.classList.add('in'));[...sheet.querySelectorAll('.go a')].forEach((a,i)=>a.style.transitionDelay=60+i*35+'ms')};
+$('shutmenu').onclick=shutMenu; sheet.addEventListener('cancel',e=>{e.preventDefault();shutMenu()}); sheet.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();sheet.classList.remove('in');sheet.close();jump(a.getAttribute('href'))});
+// "Ten departments" is a moment inside the film, so go to that moment
+const jump=h=>{const f=$('film');scrollTo({top:h==='#film'?f.offsetTop+.57*(f.offsetHeight-innerHeight)-.0*innerHeight:$(h.slice(1)).getBoundingClientRect().top+scrollY-(h==='#top'?0:72),behavior:calm?'auto':'smooth'})};
+const spots=[...$('links').children].map(a=>[a,$(a.hash.slice(1))]), darks=[...document.querySelectorAll('.night,.foot')];
+let was=0;const track=()=>{const y=42,f=film.getBoundingClientRect(),q=-f.top/(f.height-innerHeight);if(Math.abs(scrollY-was)>6){bar.classList.toggle('away',scrollY>was&&q>.06&&q<.8);was=scrollY}if(q>=.8||q<.02)bar.classList.remove('away');bar.classList.toggle('over',darks.some(d=>{const r=d.getBoundingClientRect();return r.top<y&&r.bottom>y})||(cur>8.3&&film.getBoundingClientRect().bottom>y&&scrollY>innerHeight));
+  let on;for(const[a,e]of spots)if(e.getBoundingClientRect().top<innerHeight*.5)on=a;if($('demo').getBoundingClientRect().top<innerHeight*.5)on=null;spots.forEach(([a])=>a===on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
+
+// opening film, driven by the scroll
+const TIMES=/*T*/[["wide",7,[0.0,0.07,0.13,0.2,0.27,0.33,0.4,0.47,0.53,0.6,0.67,0.73,0.8,0.87,0.93,1.0,1.07,1.13,1.2,1.27,1.33,1.4,1.47,1.53,1.6,1.67,1.73,1.8,1.87,1.93,2.0,2.07,2.13,2.2,2.27,2.33,2.4,2.47,2.53,2.6,2.67,2.73,2.8,2.87,2.93,3.0,3.07,3.13,3.2,3.27,3.33,3.4,3.47,3.53,3.6,3.67,3.73,3.8,3.87,3.93,4.0,4.13,4.27,4.4,4.53,4.67,4.8,4.93,5.07,5.2,5.33,5.47,5.6,5.73,5.87,6.0,6.33,6.53,6.73,6.93,7.07,7.2,7.33,7.47,7.6,7.73,7.87,8.0,8.13,8.27,8.4,8.53,8.67,8.8,8.93,9.07,9.2,9.33,9.47,9.6,9.67,10.0,10.33,10.67,11.0,11.33,11.67]],["tall",7,[0.0,0.07,0.13,0.2,0.27,0.33,0.4,0.47,0.53,0.6,0.67,0.73,0.8,0.87,0.93,1.0,1.07,1.13,1.2,1.27,1.33,1.4,1.47,1.53,1.6,1.67,1.73,1.8,1.87,1.93,2.0,2.07,2.13,2.2,2.27,2.33,2.4,2.47,2.53,2.6,2.67,2.73,2.8,2.87,2.93,3.0,3.07,3.13,3.2,3.27,3.33,3.4,3.47,3.53,3.6,3.67,3.73,3.8,3.87,3.93,4.0,4.13,4.27,4.4,4.53,4.67,4.8,4.93,5.07,5.2,5.33,5.47,5.6,5.73,5.87,6.0,6.33,6.53,6.73,6.93,7.07,7.2,7.33,7.47,7.6,7.73,7.87,8.0,8.13,8.27,8.4,8.53,8.67,8.8,8.93,9.07,9.2,9.33,9.47,9.6,9.67,10.0,10.33,10.67,11.0,11.33,11.67]]]/*T*/;
+const [pack,packs,list]=TIMES[TALL?1:0], imgs=[];
+const cv=$('c'), cx=cv.getContext('2d',{alpha:false}), film=$('film'), map=$('map'), one=$('one'), fade=$('fade'), brain=$('brain');
+[...map.children].forEach((li,i)=>{ if(!i){li.style.left=li.style.top=0;return} const a=(i-1)*Math.PI/5; li.style.left=`calc(${(17.2*Math.sin(a)).toFixed(2)}*var(--u))`; li.style.top=`calc(${(-17.2*Math.cos(a)).toFixed(2)}*var(--u))`; });
+let W,H,wide0=0,last=-1,cur=0,t0=performance.now(),raf=0;
+function size(){ const r=cv.getBoundingClientRect(); if(r.width===wide0&&phone)return; wide0=r.width; const d=Math.min(devicePixelRatio||1,TALL?3:2,(TALL?1170:2560)/r.width); W=cv.width=Math.round(r.width*d); H=cv.height=Math.round(r.height*d); cx.imageSmoothingQuality='high'; const ar=TALL?900/1950:16/9; map.style.setProperty('--u',Math.max(r.height,r.width/ar)/(2*HALF)+'px'); cx.fillStyle='#f4ede2'; cx.fillRect(0,0,W,H); last=-1; }
+const one64=(k,b)=>new Promise(ok=>{ const m=new Image(); m.onload=()=>{imgs[k]=m;last=-1;kick();ok()}; m.onerror=ok; m.src='data:image/webp;base64,'+b; });
+async function loadPack(n){ try{ const r=await fetch(`${pack}-${n}.json`); await Promise.all((await r.json()).map(([k,b])=>one64(k,b))) }catch(e){} }
+async function loadAll(){ await loadPack(0); t0=performance.now(); kick(); await loadPack(1); for(let n=2;n<packs;n+=2) await Promise.all([loadPack(n),n+1<packs&&loadPack(n+1)]); }
+function idx(t){let k=0;while(k<list.length-1&&list[k+1]<=t+1e-3)k++;for(let d=0;d<list.length;d++){if(imgs[k-d])return k-d;if(imgs[k+d])return k+d}return -1}
+const KEY=[[0,0],[.36,4],[.50,6.1],[.64,6.9],[.86,9.7],[.93,10.4],[1,11.9]];
+function at(p){for(let i=1;i<KEY.length;i++)if(p<=KEY[i][0]){const[a,b]=KEY[i-1],[c,d]=KEY[i];return b+(d-b)*(p-a)/(c-a)}return KEY.at(-1)[1]}
+function draw(){
+  raf=0; const end=film.offsetTop+film.offsetHeight-innerHeight, p=clamp(scrollY/end);
+  const intro=1.65*(1-Math.pow(1-clamp((performance.now()-t0)/3200),2)), goal=calm?6.5:Math.max(intro,at(p));
+  cur+=(goal-cur)*(calm?1:.22); if(Math.abs(goal-cur)<.004)cur=goal;
+  const k=idx(cur); if(k>=0&&k!==last){last=k;const m=imgs[k],s=Math.max(W/m.naturalWidth,H/m.naturalHeight),w=m.naturalWidth*s,h=m.naturalHeight*s;cx.drawImage(m,(W-w)/2,(H-h)/2,w,h)}
+  const ok=k>=0&&Math.abs(list[k]-cur)<.5, o=ok*ss(5.95,6.25,cur)*(1-ss(6.82,7.02,cur)); map.style.opacity=o; map.style.visibility=o>.01?'visible':'hidden';
+  one.style.opacity=ok*ss(9.9,10.4,cur); fade.style.opacity=1-ss(1.4,2.4,cur);
+  if(!calm){const r=brain.parentElement.getBoundingClientRect(),q=clamp((innerHeight-r.top)/(innerHeight*.5+r.height*.5));brain.style.transform=`scale(${((phone?1.75:1.5)-.5*ss(.25,1,q)).toFixed(4)})`}
+  track(); if(cur!==goal||(!calm&&performance.now()-t0<3300))kick();
+}
+const kick=()=>{raf||=requestAnimationFrame(draw)};
+addEventListener('scroll',kick,{passive:true}); addEventListener('resize',()=>{size();kick()}); size(); kick(); loadAll();
+const dlg=$('dlg'),big=$('big'); $('play').onclick=()=>{dlg.showModal();big.currentTime=0;big.play().catch(()=>{})}; $('shut').onclick=()=>dlg.close(); dlg.onclose=()=>big.pause(); dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
+
+// films start by themselves each time they come into view, going down or up, and rest on their last picture.
+// a still picture always lies under each film, so one that is late or can't move never leaves an empty space
+const src=(n,tall)=>`clips/${n}-${tall||phone?'tall':'wide'}`, still=n=>`clips/${n}-tall.json`;
+const pic=(box,u)=>{let m=box.pic; if(!m){m=box.pic=new Image;m.className='pic';m.alt='';box.prepend(m);m.src=box.want=u;return m.decode().catch(()=>{})} if(box.want===u)return m.decode().catch(()=>{}); box.want=u; const n=new Image;n.src=u;return n.decode().catch(()=>{}).then(()=>{if(box.want===u)m.src=u;return m.decode().catch(()=>{})})};
+const film1=(v,n,o={})=>new Film(v,src(n,o.tall)+'.mp4',{frames:still(n),loop:o.loop});
+// far films give their memory back: a phone holds only a few at a time
+const near=new IntersectionObserver(es=>es.forEach(e=>e.target.dispatchEvent(new Event(e.isIntersecting?'near':'far'))),{rootMargin:'120% 0px'});
+const seen=new IntersectionObserver(es=>es.forEach(e=>{const b=e.target,on=e.intersectionRatio>=.35||e.intersectionRect.height>innerHeight*.4;if(on&&!b.on){b.on=true;b.dispatchEvent(new Event('enter'))}else if(!e.isIntersecting&&b.on){b.on=false;b.dispatchEvent(new Event('gone'))}}),{threshold:[0,.1,.2,.35,.5]});
+const PLAY='<svg viewBox="0 0 20 20" fill="currentColor"><path d="M6 3.6v12.8L16.4 10z"/></svg>', PAUSE='<svg viewBox="0 0 20 20" fill="currentColor"><rect x="5" y="4" width="3.4" height="12" rx="1"/><rect x="11.6" y="4" width="3.4" height="12" rx="1"/></svg>';
+function auto(box,f,FIRST,LAST){
+  let held=calm; const go=()=>f.play().then(ok=>{if(!ok){f.shown=false;pic(box,LAST)}});
+  box.addEventListener('near',()=>{pic(box,calm&&!f.loop?LAST:FIRST);if(!calm)f.load()}); near.observe(box); if(calm&&!f.loop)return;
+  if(f.loop){const b=document.createElement('button'),face=()=>{b.innerHTML=held?PLAY:PAUSE;b.setAttribute('aria-label',held?'Play':'Pause')}; b.className='again on';b.type='button';face();box.append(b); b.onclick=()=>{held=!held;face();held?f.pause():go()}} // a film that keeps moving can be paused
+  f.addEventListener('ended',()=>pic(box,LAST));
+  box.addEventListener('enter',()=>{if(!held)go()}); box.addEventListener('gone',()=>{f.pause();if(!f.loop){pic(box,FIRST).then(()=>{if(!box.on)f.shown=false});f.currentTime=0}}); seen.observe(box);
+  box.addEventListener('far',()=>f.drop());
+}
+document.querySelectorAll('[data-clip]').forEach(box=>{
+  const v=document.createElement('video'),n=box.dataset.clip,tall='tall' in box.dataset; v.setAttribute('aria-label',box.dataset.alt); box.append(v);
+  auto(box,box.film=film1(v,n,{tall,loop:'loop' in box.dataset}),src(n,tall)+'.jpg',src(n,tall)+'-end.jpg');
+});
+{ const v=$('act'),u=v.getAttribute('src'),p=v.poster; v.removeAttribute('src');v.removeAttribute('poster'); auto(v.parentElement,new Film(v,u,{frames:'clips/film1.json',loop:true}),p,p); }
+// what she does: the list follows the picture, and the picture follows a tap
+{ const v=document.querySelector('[data-clip=hands]').film,it=[...$('list').querySelectorAll('button')],S=1.55; let on=-1;
+  const show=()=>{const t=v.currentTime,k=Math.min(5,Math.floor((t+.05)/S)); if(k!==on){on=k;it.forEach((b,i)=>{b.setAttribute('aria-current',i===k);b.lastElementChild.style.transform=''})} it[k].lastElementChild.style.transform=`scaleX(${clamp((t-k*S)/S).toFixed(3)})`; if(!v.paused)requestAnimationFrame(show)};
+  v.addEventListener('play',show); it.forEach((b,i)=>b.onclick=()=>{if(calm)return;v.load();v.currentTime=i*S+.02;v.play()}); it[0].setAttribute('aria-current',true); }
+// the step that waits
+{ const HOLD=2.93,y=film1($('yes'),'ask'),n=film1($('no'),'no'),say=$('say'),by=$('by'),bn=$('bn'),ba=$('ba'),box=$('askclip'); let st='';
+  const show=(...b)=>[by,bn,ba].forEach(x=>x.hidden=!b.includes(x));
+  const pics=u=>pic(box,src(u.replace('-end',''))+(u.endsWith('-end')?'-end.jpg':'.jpg')), fix=u=>pics(u).then(()=>{y.shown=n.shown=false});
+  box.addEventListener('near',()=>{if(!box.pic)pics(calm?'no':'ask');if(!calm){y.load();n.load()}}); near.observe(box);
+  box.addEventListener('far',()=>{y.drop();n.drop()});
+  const wait=()=>{if(st!=='run')return;st='wait';y.pause();pics('no');say.textContent='The price is corrected. Put it online?';show(by,bn)};
+  const watch=()=>{if(st!=='run')return;y.currentTime>=HOLD-.03?wait():requestAnimationFrame(watch)};
+  const start=async()=>{st='run';n.pause();n.shown=false;say.textContent="She’s working.";show();if(calm)return wait();y.currentTime=0;pics('ask');if(await y.play())watch();else{fix('no');wait()}};
+  const fin=(v,u,t)=>{let d=false;const f=()=>{if(!d){d=true;if(st==='yes'||st==='no')show(ba)}};say.textContent=t;show();v.addEventListener('ended',f,{once:true});setTimeout(f,3600);
+    if(calm)return fix(u); v.play().then(ok=>ok?setTimeout(()=>{if(st==='yes'||st==='no')pics(u)},1200):fix(u))};
+  by.onclick=()=>{st='yes';if(!calm&&y.currentTime<HOLD-.1)y.currentTime=HOLD;fin(y,'ask-end','It’s online, and she carries on with the job.')};
+  bn.onclick=()=>{st='no';if(!calm)n.currentTime=0;fin(n,'no-end','It stays offline. She stops, and your answer goes in the log.')};
+  ba.onclick=start; box.addEventListener('enter',()=>{if(!st)start()}); box.addEventListener('gone',()=>{if(calm)return;st='';y.pause();n.pause();n.shown=y.shown=false;pics('ask');say.textContent="She’s working.";show()}); seen.observe(box); }
+// the log
+{ const a=film1($('l1'),'log'),b=film1($('l2'),'tamper'),bt=$('lt'),box=$('logclip'); let bad=false;
+  const pics=(u,last)=>pic(box,src(u)+(last?'-end.jpg':'.jpg')), fix=u=>pics(u,true).then(()=>{a.shown=b.shown=false}), label=()=>bt.textContent=bad?'Put it back':'Change one line';
+  box.addEventListener('near',()=>{if(!box.pic)pics('log',calm);if(!calm){a.load();b.load()}}); near.observe(box); box.addEventListener('far',()=>{a.drop();b.drop()});
+  a.addEventListener('ended',()=>{if(!bad)pics('log',true)}); b.addEventListener('ended',()=>{if(bad)pics('tamper',true)});
+  box.addEventListener('enter',async()=>{if(calm||bad)return;a.currentTime=0;if(!await a.play())fix('log')}); box.addEventListener('gone',()=>{if(calm)return;bad=false;label();a.pause();b.pause();a.shown=b.shown=false;pics('log')}); seen.observe(box);
+  bt.onclick=async()=>{ bad=!bad; label(); if(!bad||calm){b.pause();a.pause();return fix(bad?'tamper':'log')} b.currentTime=0;if(!await b.play())fix('tamper') }; }
+// how often she asks
+const rows=[...$('risk').children], set=v=>rows.forEach((li,i)=>{const w=i===4||i>=v;li.className=w?'wait':'';li.querySelector('b').innerHTML=(w?'Waits for you':'Goes ahead')+'<i></i>'});
+$('modes').onchange=e=>set(+e.target.value); set(2);
+// the small tiles in the list turn once
+const rise=new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}}),{threshold:.25}); document.querySelectorAll('.why li').forEach(e=>rise.observe(e));
+document.querySelector('main').addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();jump(a.getAttribute('href'))}});
+}
+// the demo form writes an email in the visitor's own email app; nothing goes through another service
+{ const f=document.getElementById('demoForm'),said=document.getElementById('said'),TO='masoud.masoori@mas-ai.co';
+  f.onsubmit=e=>{ e.preventDefault(); said.className='said'; f.querySelectorAll('input,textarea').forEach(x=>x.setAttribute('aria-invalid',!x.checkValidity())); const bad=f.querySelector(':invalid');
+    if(bad){said.classList.add('no');said.textContent=bad.type==='email'&&bad.value?'That email address doesn’t look complete.':'Please fill in '+(bad.name==='name'?'your name.':bad.name==='email'?'your email.':'the task.');bad.focus();return}
+    const d=Object.fromEntries(new FormData(f)); location.href='mailto:'+TO+'?subject='+encodeURIComponent('A task for Daena')+'&body='+encodeURIComponent(d.message+'\n\n'+d.name+'\n'+d.email);
+    said.classList.add('ok'); said.textContent='Your email is ready to send in your email app. If nothing opened, write to '+TO+'.' } }
+</script>
+</body>
+</html>

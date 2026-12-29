@@ -1,0 +1,10 @@
+<!doctype html><meta charset=utf-8><title>note while scrolling</title><style>body{margin:0;font:12px/1.4 monospace}iframe{border:0;display:block}pre{margin:6px;white-space:pre-wrap}</style><pre id=o>running</pre><iframe id=f width=390 height=800></iframe><script>
+const o=document.getElementById('o'),f=document.getElementById('f'),sleep=t=>new Promise(r=>setTimeout(r,t));
+(async()=>{let txt='';for(const g of ['gold','gnew']){f.src=g+'.html';await new Promise(r=>f.onload=r);const w=f.contentWindow,d=w.document;w.sessionStorage.removeItem('daena-notes');d.documentElement.style.scrollBehavior='auto';await sleep(800);
+ const root=[...d.body.children].map(e=>e.shadowRoot).find(Boolean),tip=root.querySelector('.tip');let fr=0,rest=0,notes=0,was=false,moving=false,runF=0,ep=0;
+ const look=()=>{const on=tip.classList.contains('on');if(on&&!was)notes++;was=on;let hit=false;if(+w.getComputedStyle(tip).opacity>.3){const a=tip.getBoundingClientRect();for(const b of d.querySelectorAll('main a,main button,main input,main textarea,main label')){const r=b.getBoundingClientRect();if(r.width&&+w.getComputedStyle(b).opacity>.1&&r.left<a.right&&r.right>a.left&&r.top<a.bottom&&r.bottom>a.top){hit=true;break}}}if(hit){moving?fr++:rest++;if(!runF)ep++;runF=1}else runF=0};
+ let y=d.getElementById('hands').getBoundingClientRect().top+w.scrollY-900;const end=d.documentElement.scrollHeight-800;let k=0;
+ while(y<end){moving=true;const n=[18,30,45][k++%3],v=[7,11,16][k%3];for(let i=0;i<n;i++){y+=v;w.scrollTo(0,y);await new Promise(r=>w.requestAnimationFrame(r));look()}moving=false;const t=performance.now();while(performance.now()-t<900){await new Promise(r=>w.requestAnimationFrame(r));look()}o.textContent=txt+g+' at '+Math.round(y)}
+ txt+=`${g}: notes ${notes}, times over something pressable ${ep}, frames while scrolling ${fr}, frames at rest ${rest}\n`;o.textContent=txt}
+ o.textContent=txt+'ALLDONE'})()
+</script>

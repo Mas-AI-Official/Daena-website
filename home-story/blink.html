@@ -1,0 +1,17 @@
+<!doctype html><meta charset=utf-8><title>openings</title><style>body{margin:0;font:12px/1.4 monospace}iframe{border:0;float:left;outline:1px solid red}pre{margin:4px;white-space:pre-wrap}</style><pre id=o>running</pre>
+<iframe data-g="gold" width=360 height=640></iframe><iframe data-g="gnew" width=360 height=640></iframe><iframe data-g="gfix" width=360 height=640></iframe><iframe data-g="gnew" width=390 height=664></iframe><iframe data-g="gfix" width=390 height=664></iframe>
+<script>
+const o=document.getElementById('o'),sleep=t=>new Promise(r=>setTimeout(r,t)),F=[...document.querySelectorAll('iframe')],T=[],P=[];
+async function run(f,i){f.src=f.dataset.g+'.html';await new Promise(r=>f.onload=r);const w=f.contentWindow,d=w.document;d.documentElement.style.scrollBehavior='auto';await sleep(1500);
+const tip=[...d.body.children].map(e=>e.shadowRoot).find(Boolean).querySelector('.tip'),pl=JSON.parse(d.getElementById('daena-guide').textContent).places;
+const where=()=>{let b=pl[0];for(const p of pl){const e=p.at&&d.querySelector(p.at);if(e&&e.getBoundingClientRect().top<w.innerHeight*.32)b=p}return b.at};
+const open={},len=[],gap=[];let was=false,t0=0,tEnd=0,at0='',over=0,overMove=0,moving=false,stop=false;
+(function look(){if(stop)return;const on=tip.classList.contains('on'),t=performance.now();if(on&&!was){const p=where();open[p]=(open[p]||0)+1;if(tEnd&&at0===p)gap.push(Math.round(t-tEnd));t0=t;at0=p}if(!on&&was){len.push(Math.round(t-t0));tEnd=t}was=on;
+if(+w.getComputedStyle(tip).opacity>.3){const a=tip.getBoundingClientRect();for(const b of d.querySelectorAll('main a,main button,main input,main textarea,main label')){const r=b.getBoundingClientRect();if(r.width&&+w.getComputedStyle(b).opacity>.1&&r.left<a.right&&r.right>a.left&&r.top<a.bottom&&r.bottom>a.top){moving?overMove++:over++;break}}}
+requestAnimationFrame(look)})();
+let y=d.getElementById('hands').getBoundingClientRect().top+w.scrollY-1500,k=0;const y0=y,end=d.documentElement.scrollHeight-w.innerHeight;w.scrollTo(0,y);
+while(y<end){moving=true;const step=[50,90,130,70][k%4],p=[560,640,700,1300][(k*7+(k>>2))%4];for(let j=0;j<8;j++){y+=step/8;w.scrollTo(0,y);await new Promise(r=>requestAnimationFrame(r))}moving=false;k++;await sleep(p);P[i]=Math.round(100*(y-y0)/(end-y0));o.textContent=T.filter(Boolean).join('\n')+'\n'+P.join(' ')}
+await sleep(1500);stop=true;const v=Object.values(open);T[i]=f.dataset.g+' '+f.width+'x'+f.height+': most openings in one section '+Math.max(...v)+', sections with more than one '+v.filter(n=>n>1).length+' of '+v.length+', shown under 600ms '+len.filter(n=>n<600).length+' of '+len.length+', shortest gap '+(gap.length?Math.min(...gap):'-')+', over pressable moving/still '+overMove+'/'+over+' '+JSON.stringify(open);
+o.textContent=T.filter(Boolean).join('\n')+(T.filter(Boolean).length===F.length?'\nALLDONE':'\n'+P.join(' '))}
+F.forEach(run)
+</script>

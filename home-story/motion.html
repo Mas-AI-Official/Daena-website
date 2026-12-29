@@ -1,0 +1,17 @@
+<!doctype html><meta charset=utf-8><title>section motion check</title>
+<style>body{margin:0;font:12px/1.35 monospace;display:flex;gap:10px}iframe{border:0;flex:none;background:#fff;transform-origin:0 0}pre{margin:6px;white-space:pre-wrap;max-width:420px}</style>
+<div id=b><iframe id=f></iframe></div><pre id=o>running</pre><script>
+const q=new URLSearchParams(location.search),W=+q.get('w')||390,H=+q.get('h')||780,Z=+q.get('z')||1,at=q.get('at'),ms=+q.get('ms')||200,step=+q.get('s')||14,f=document.getElementById('f'),o=document.getElementById('o');
+f.width=W;f.height=H;f.style.transform=`scale(${Z})`;b.style.cssText=`width:${W*Z}px;height:${H*Z}px;flex:none;overflow:hidden`;
+f.src=(q.get('sha')?'../../'+q.get('sha')+'/index.html':'index.html')+(q.get('hash')?'#'+q.get('hash'):'');
+f.onload=()=>setTimeout(()=>{const w=f.contentWindow,d=w.document,name=e=>(e.closest('section')?.id||'?')+' '+e.dataset.enter+' '+(e.textContent.trim().slice(0,22)||e.className),log=[],seen=new Set,marks=[...d.querySelectorAll('[data-enter]')];
+ const err=[];w.addEventListener('error',e=>err.push(e.message));let y=w.scrollY,stop=false;
+ const done=why=>{stop=true;const left=marks.filter(e=>!seen.has(e)).map(name),hid=marks.filter(e=>+w.getComputedStyle(e).opacity<1).map(name),st=marks.filter(e=>e.style.opacity!=='').map(name);
+  o.textContent=why+`\nmarks ${marks.length} played ${seen.size}\n`+log.join('\n')+`\nNOT PLAYED: ${left.join(' | ')}\nHIDDEN NOW: ${hid.join(' | ')}\nSTYLE LEFT: ${st.join(' | ')}\nERRORS ${err.join()}\noverflow ${d.documentElement.scrollWidth-d.documentElement.clientWidth}`};
+ if(q.get('hash')){const vis=()=>marks.filter(e=>{const r=e.getBoundingClientRect();return r.bottom>0&&r.top<H*.95&&+w.getComputedStyle(e).opacity<1}).map(name).join();const r1=vis();
+ d.querySelector('.why a').click();setTimeout(()=>done('hidden in view after link: '+r1+'\nhidden in view after menu jump: '+vis()+'\nnow at '+Math.round(d.getElementById('minds').getBoundingClientRect().top)),2600);return}
+ const go=()=>{if(stop)return;const an=d.getAnimations().filter(a=>a.effect.target?.dataset?.enter);
+  for(const a of an){const e=a.effect.target;if(!seen.has(e)){seen.add(e);log.push(`${name(e)}  top ${(e.getBoundingClientRect().top/H).toFixed(2)}`)}
+   if(at&&e.closest('section')?.id===at){an.forEach(a=>{if(a.effect.target.closest('section')?.id===at){a.pause();a.currentTime=ms}});return done('PAUSED at '+at)}}
+  y+=step;w.scrollTo({top:y,behavior:'instant'});if(y>d.documentElement.scrollHeight-H)return setTimeout(()=>done('END'),1200);w.requestAnimationFrame(go)};go()},2500);
+</script>

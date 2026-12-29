@@ -1,0 +1,6 @@
+<!DOCTYPE html><meta charset="utf-8"><title>review</title><style>body{margin:0;background:#888;display:flex;flex-wrap:wrap;gap:10px}iframe{border:0;background:#fff;flex:none;transform-origin:0 0}</style><body aria-hidden="true"><script>
+// ?w=390&h=844&z=1&s=sel@offset,...  offset in screen heights; do=selector to press
+const q=new URLSearchParams(location.search),w=+q.get('w')||390,h=+q.get('h')||844,z=+q.get('z')||1;
+q.get('s').split(',').forEach(p=>{const[s,o,d]=p.split('@'),f=document.createElement('iframe');f.width=w;f.height=h;f.style.transform=`scale(${z})`;f.style.marginRight=-w*(1-z)+'px';f.style.marginBottom=-h*(1-z)+'px';
+f.onload=()=>{const W=f.contentWindow,D=f.contentDocument;D.documentElement.style.scrollBehavior='auto';D.documentElement.style.scrollbarWidth='none';const go=()=>W.scrollTo(0,D.getElementById(s).getBoundingClientRect().top+W.scrollY+(+o||0)*h);go();setTimeout(go,1500);if(d)setTimeout(()=>D.querySelector(d).click(),3500)};f.src=q.get('p')||'index.html';document.body.append(f)});
+</script>

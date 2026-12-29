@@ -1,0 +1,5 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;background:#777;display:flex;flex-wrap:wrap;gap:8px}iframe{border:0;background:#fff}</style><script>
+const p=(u,w,h)=>{const f=document.createElement('iframe');f.width=w;f.height=h;f.src='motion.html?'+u;document.body.append(f)};
+addEventListener('DOMContentLoaded',()=>{const q=new URLSearchParams(location.search);
+if(q.get('d'))q.get('d').split(',').forEach(a=>p(a.includes('#')?`w=390&h=780&z=.5&hash=${a.slice(1)}`:`w=1280&h=800&z=.5&s=30&ms=170&at=${a}`,640,400));
+else (q.get('p')||'meet,hands,dial,films').split(',').forEach(a=>p(`w=390&h=780&z=.78&s=20&ms=170&at=${a}`,304,608))})</script>
