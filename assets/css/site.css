@@ -130,7 +130,7 @@ html:not(.js) .jobs{display:none}
 .hold-act .btn{flex:1 1 140px}
 .hold[data-said=yes]{border-color:var(--ok);background:rgb(61 190 122 / .08)}
 .hold[data-said=no]{border-color:var(--line-ui);background:var(--panel)}
-.hold-said{margin-top:var(--space-4)}
+.hold-said{margin-top:var(--space-4)} .hold-said:empty{display:none}
 .log li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.1rem var(--space-4);padding:.6rem 0;border-bottom:1px solid var(--line)}
 .log span{min-width:0}
 .log code{color:var(--text-3);grid-column:1/-1}

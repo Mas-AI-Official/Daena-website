@@ -14,7 +14,7 @@
       files: ['orders.csv', 'refund-policy.txt'],
       work: [['Read the email', 'from Mara'], ['Found the order', 'orders.csv, line 1042'], ['Checked the rule', 'refund-policy.txt'], ['Writing the reply']],
       hold: 'Send this reply to Mara?', refuse: 'Don\'t send',
-      body: 'Hi Mara,\nI\'m sorry about the lamp. You\'ll get the full $84\nback, and there\'s no need to return it.',
+      body: 'Hi Mara,\nI\'m sorry about the lamp. You\'ll get the full $84 back, and there\'s no need to return it.',
       yes: 'Sent to Mara. The refund itself stays with you.',
       no: 'Not sent. The draft is still there for you to change.',
       log: ['You asked for a reply about order 1042', 'Read 1 email and 2 files', 'Asked to send the reply'],
