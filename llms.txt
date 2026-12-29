@@ -8,7 +8,7 @@ State: private preview. There is no public download, sign-up or price. Demos are
 - Reads, searches and edits files in a project folder, and reads its AGENTS.md, CLAUDE.md or GEMINI.md first.
 - Searches the web and opens pages.
 - Runs commands, including long ones in the background.
-- With Gmail connected: searches, reads and drafts email. Sending waits for approval.
+- With Gmail connected: searches and reads email when asked. She does not send it yet.
 - Asks three or more models the same question and returns one answer (a council).
 - Uses over 200 skills, called by a slash and the skill's name.
 
