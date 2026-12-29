@@ -1,18 +1,5 @@
-# ─────────────────────────────────────────────────────────────────────────
-# robots.txt for Daena AI Platform (daena.mas-ai.co)
-# Maintained: 2026-04-20 · Stance: AEO/GEO-forward (citation-first)
-#
-# CRITICAL DESIGN NOTE:
-# The default "Block All AI Scrapers" advice (Cloudflare / generic
-# playbooks) blocks the wrong bots for a startup. The bots that put our
-# canonical text into ChatGPT, Claude, Perplexity and Google AI Overview
-# answers (OAI-SearchBot, ChatGPT-User, Claude-User, PerplexityBot,
-# Googlebot) are *different* from the training-only crawlers (GPTBot,
-# ClaudeBot, CCBot). We ALLOW everything because our goal is:
-#   "When a human asks 'what is Daena', the LLM's answer uses OUR words."
-# Patent IP protection lives upstream of this file (provisional filings,
-# NDAs with enterprise customers, code not published here).
-# ─────────────────────────────────────────────────────────────────────────
+# robots.txt for daena.mas-ai.co
+# Every crawler is allowed, including the ones that answer questions in AI assistants.
 
 # ─── Sitemap declaration (fetched by every compliant crawler) ───
 Sitemap: https://daena.mas-ai.co/sitemap.xml
@@ -34,7 +21,7 @@ Allow: /
 # ─── Google AI (Gemini + AI Overviews) ───
 # Training control. Blocking this does NOT affect Search or AI Overview
 # inclusion. Google's doc is explicit about that. We allow to maximize
-# model knowledge of Daena/Klyntar.
+# what models know about Daena.
 User-agent: Google-Extended
 Allow: /
 
