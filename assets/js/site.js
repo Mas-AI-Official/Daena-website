@@ -94,8 +94,9 @@
     $('.x', toast).addEventListener('click', function () { toast.style.display = 'none'; });
     var greeted = false;
     try { greeted = !!sessionStorage.getItem('daena:greeted'); sessionStorage.setItem('daena:greeted', '1'); } catch (e) { /* private mode */ }
-    if (!greeted) setTimeout(function () {
-      if (panel.classList.contains('open') || document.body.classList.contains('at-start')) return;
+    if (!greeted) setTimeout(function greet() {
+      if (panel.classList.contains('open') || msgs.children.length) return;
+      if (document.body.classList.contains('at-start')) { setTimeout(greet, 2500); return; }
       toast.style.display = 'flex';
       setTimeout(function () { toast.style.display = 'none'; }, 9000);
     }, 6000);
