@@ -7,7 +7,7 @@
 <meta name="description" content="How Daena works: models, projects, commands, skills, departments, approvals, memory, the log and security checks.">
 <meta name="robots" content="index, follow">
 <meta name="author" content="MAS-AI Technologies Inc.">
-<meta name="theme-color" content="#0b0d0f">
+<meta name="theme-color" content="#f4ede2">
 <link rel="canonical" href="https://daena.mas-ai.co/docs.html">
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48 64x64">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -18,83 +18,58 @@
 <meta property="og:url" content="https://daena.mas-ai.co/docs.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Daena">
-<meta property="og:image" content="https://daena.mas-ai.co/assets/img/daena-logo-blue.png">
-<meta name="twitter:card" content="summary">
-<script>document.documentElement.classList.add('js')</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..750&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Syne:wght@700;800&display=swap">
-<link rel="stylesheet" href="assets/css/tokens.css">
-<link rel="stylesheet" href="assets/css/kept.css">
+<meta property="og:image" content="https://daena.mas-ai.co/assets/story/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/css/site.css">
-
 </head>
-<body>
+<body class="p-docs">
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-header" id="siteHeader">
-  <nav class="nav-inner" aria-label="Main">
-    <a class="brand" href="index.html"><img src="assets/img/daena-logo-blue.png" alt="" width="36" height="36"><span class="brand-name">Daena</span></a>
-    <div class="nav-links">
-      <a href="index.html#story" class="nav-link">How it works</a>
-      <a href="index.html#limits" class="nav-link">What she won't do</a>
-      <a href="docs.html" class="nav-link" aria-current="page">Docs</a>
-      <a href="whats-new.html" class="nav-link">What's new</a>
-    </div>
-    <div class="nav-cta">
-      <a class="nav-cta-secondary" href="https://mas-ai.co/"><img src="assets/img/mas-ai-mark.png" alt="" width="20" height="20">mas-ai.co</a>
-      <a class="nav-cta-primary" href="index.html#demo">Request Demo</a>
-      <button class="nav-burger" id="navBurger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobileNav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-    </div>
-  </nav>
-  <div class="mobile-nav" id="mobileNav">
-    <a href="index.html#story">How it works</a>
-    <a href="index.html#limits">What she won't do</a>
-    <a href="docs.html" aria-current="page">Docs</a>
-    <a href="whats-new.html">What's new</a>
-    <a href="index.html#demo" class="mobile-cta-primary">Request Demo</a>
-    <a href="https://mas-ai.co/" class="mobile-cta-secondary">mas-ai.co</a>
-  </div>
-</header>
-<main id="main"><div class="page wrap">
-<h1>Docs</h1><p class="lead page-lead">The ideas you'll meet in the app, in the order you'll meet them.</p>
-<div class="docs"><nav class="docs-nav" aria-label="On this page"><ul><li><a href="#start">Start here</a></li><li><a href="#models">Models</a></li><li><a href="#projects">Projects and files</a></li><li><a href="#commands">Commands</a></li><li><a href="#skills">Skills</a></li><li><a href="#departments">Departments</a></li><li><a href="#approvals">Approvals</a></li><li><a href="#memory">Memory</a></li><li><a href="#log">The log</a></li><li><a href="#security">Security checks</a></li></ul></nav><div><section class="prose" id="start"><h2>Start here</h2>
-<p>Daena is a chat workspace that can act. You give her a project folder and a model, and she reads, writes, searches and runs commands to get a job done. This page explains the ideas you'll meet in the app.</p>
-<p>She's in private preview, so there's no installer to link to yet. <a href="index.html#demo">Ask for a demo</a> if you'd like to see any of this on your own work.</p></section><section class="prose" id="models"><h2>Models</h2>
+<header class="bar" id="bar"><nav aria-label="Main"><div class="top">
+  <a class="brand" href="index.html"><img src="assets/mark.png" alt="">Daena</a>
+  <div class="links"><a href="index.html#work">What she does</a><a href="index.html#ask">Your yes</a><a href="docs.html" aria-current="page">Docs</a><a href="whats-new.html">What’s new</a></div>
+  <button class="her" type="button" data-daena>Ask Daena</button>
+  <a class="btn" href="index.html#demo">Get a demo</a>
+  <button class="menu" id="menu" type="button" aria-label="Menu"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7.5h16"/><path d="M3 14.5h16"/></svg></button>
+</div></nav></header>
+<dialog class="sheet" id="sheet" aria-label="Menu"><div>
+  <div class="top"><a class="brand" href="index.html"><img src="assets/mark.png" alt="">Daena</a><button class="menu" id="shutmenu" type="button" autofocus aria-label="Close menu"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4.5 4.5l13 13M17.5 4.5l-13 13"/></svg></button></div>
+  <nav class="go" aria-label="Pages"><a href="index.html"><i style="background:#1f55f5"></i>Home</a><a href="index.html#hands"><i style="background:#0a9d5c"></i>What she does</a><a href="index.html#ask"><i style="background:#e62b2b"></i>Your yes</a><a href="docs.html" aria-current="page"><i style="background:#6a3ff0"></i>Docs</a><a href="whats-new.html"><i style="background:#ffb400"></i>What’s new</a><a href="origin.html"><i style="background:#ff6207"></i>Her story</a><a href="funding.html"><i style="background:#c53ce0"></i>Investors</a></nav>
+  <nav class="also" aria-label="Legal"><a href="terms-of-service.html">Terms</a><a href="privacy-policy.html">Privacy</a></nav>
+  <a class="btn dark" href="index.html#demo">Get a demo</a>
+</div></dialog>
+<main id="main"><div class="art"><img src="assets/art/art-hands.webp" alt=""></div><div class="page wrap">
+<h1>Docs</h1><p class="lead page-lead">The ideas you’ll meet in the app, in the order you’ll meet them.</p>
+<div class="docs"><nav class="docs-nav" aria-label="On this page"><ul><li><a href="#start">Start here</a></li><li><a href="#models">Models</a></li><li><a href="#projects">Projects and files</a></li><li><a href="#commands">Commands</a></li><li><a href="#skills">Skills</a></li><li><a href="#departments">Departments</a></li><li><a href="#approvals">Approvals</a></li><li><a href="#memory">Memory</a></li><li><a href="#log">The log</a></li><li><a href="#security">Security checks</a></li><li><a href="#questions">Questions</a></li></ul></nav><div><section class="prose" id="start"><h2>Start here</h2>
+<p>Daena is a chat workspace that can act. You give her a project folder and a model, and she reads, writes, searches and runs commands to get a job done. This page explains the ideas you’ll meet in the app.</p>
+<p>She’s in private preview, so there’s no installer to link to yet. <a href="index.html#demo">Ask for a demo</a> if you’d like to see any of this on your own work.</p></section><section class="prose" id="models"><h2>Models</h2>
 <p>Daena needs at least one model. No particular one is required.</p>
 <ul><li><strong>Local.</strong> llama-server, vLLM, or any server that speaks the OpenAI format. Ollama works too once you switch it on.</li>
-<li><strong>Your own key.</strong> Anthropic, OpenAI, Gemini, Groq, OpenRouter, Perplexity, Together and Qwen Cloud. Keys are encrypted with AES-256-GCM before they're stored, and a new key works without a restart.</li>
+<li><strong>Your own key.</strong> Anthropic, OpenAI, Gemini, Groq, OpenRouter, Perplexity, Together and Qwen Cloud. Keys are encrypted with AES-256-GCM before they’re stored, and a new key works without a restart.</li>
 <li><strong>A plan you already pay for.</strong> Claude Code, Codex and Gemini CLI, through the login on your computer.</li></ul>
 <p>You can pick the model for a chat or let Daena choose. With three or more models connected, you can ask for a council: they answer separately, and she brings back one answer.</p></section><section class="prose" id="projects"><h2>Projects and files</h2>
 <p>Point Daena at a folder and she can list it, search inside the files, read them and edit them. If the folder holds an <code>AGENTS.md</code>, <code>CLAUDE.md</code> or <code>GEMINI.md</code>, she reads it as your house rules before she starts.</p>
-<p>In the chat itself you can attach text files. PDFs and pictures aren't read there yet.</p></section><section class="prose" id="commands"><h2>Commands</h2>
-<p>She can run commands on the computer she's installed on. A long one, such as a build, carries on in the background: ask to see its output so far, or stop it.</p>
-<p>Stop in the chat ends the answer she's writing and anything she started for it.</p></section><section class="prose" id="skills"><h2>Skills</h2>
+<p>In the chat itself you can attach text files. PDFs and pictures aren’t read there yet.</p></section><section class="prose" id="commands"><h2>Commands</h2>
+<p>She can run commands on the computer she’s installed on. A long one, such as a build, carries on in the background: ask to see its output so far, or stop it.</p>
+<p>Stop in the chat ends the answer she’s writing and anything she started for it.</p></section><section class="prose" id="skills"><h2>Skills</h2>
 <p>A skill is a written way of doing one kind of job: reviewing a contract, auditing a page, preparing release notes. About 200 come with Daena. Type a slash and the name of the skill to use it, or describe the job and let her pick.</p></section><section class="prose" id="departments"><h2>Departments</h2>
 <p>There are ten: Engineering, Product, Marketing, Sales, Finance, Operations, Research, Legal &amp; Compliance, Skill Governance and Security Operations. Each is a room with its own brief, so she starts with the right background.</p>
 <p>Six roles sit in each room: Mind, Eyes, Hands, Voice, Shield and Memory. PhiLattice is our name for the way the rooms are laid out.</p></section><section class="prose" id="approvals"><h2>Approvals</h2>
 <p>The mode decides how risky a step has to be before she stops and asks.</p>
 <ul><li><strong>Unleashed</strong> asks about critical steps.</li><li><strong>Balanced</strong> asks about high and critical ones.</li><li><strong>Governed</strong> asks about medium, high and critical ones.</li></ul>
-<p>Deleting, sending and anything else that can't be undone waits for you in all three. Your yes covers that one step and lapses after 15 minutes. If the check itself fails, the step doesn't run.</p>
+<p>Deleting, sending and anything else that can’t be undone waits for you in all three. Your yes covers that one step and lapses after 15 minutes. If the check itself fails, the step doesn’t run.</p>
 <p>On a personal install the owner starts on Unleashed. Everyone else starts on Governed.</p></section><section class="prose" id="memory"><h2>Memory</h2>
 <p>Memory has five levels. Working memory lasts 30 minutes and short-term memory lasts 24 hours. Long-term, core and immutable memories stay.</p>
 <p>Something moves up a level only for a reason, and the reason is recorded with it. She finds memories by the words in them, so naming a thing the same way each time helps.</p></section><section class="prose" id="log"><h2>The log</h2>
-<p>What she did and what you decided goes into a log. Each entry holds a SHA-256 fingerprint of itself and the entry before it. If someone edits an old entry, every fingerprint after it stops matching. You can <a href="index.html#story">try that on the home page</a>.</p></section><section class="prose" id="security"><h2>Security checks</h2>
-<p>Klyntar is the name for Daena's security side. She can look through a folder, a git repository or a website, and report exposed secrets, risky code, missing web security headers and paths that shouldn't be public.</p>
-<p>The checks only read. They run only against targets you've declared, so an empty list means no scan. Declare only what's yours, or what you have written permission to test.</p></section></div></div></div></main>
-<footer class="end">
-  <div class="wrap">
-    <div class="end-grid">
-      <p><b>Daena is made by <a href="https://mas-ai.co/">MAS-AI Technologies Inc.</a></b><br>Greater Toronto Area, Canada</p>
-      <nav aria-labelledby="f1"><h2 id="f1">Daena</h2><ul>
-        <li><a href="index.html#story">How it works</a></li><li><a href="index.html#films">Videos</a></li><li><a href="docs.html">Docs</a></li><li><a href="whats-new.html">What's new</a></li><li><a href="origin.html">Origin</a></li></ul></nav>
-      <nav aria-labelledby="f2"><h2 id="f2">Company</h2><ul>
-        <li><a href="https://mas-ai.co/">MAS-AI</a></li><li><a href="funding.html">Investors</a></li><li><a href="pitch-deck.html">Pitch deck</a></li><li><a href="https://github.com/Mas-AI-Official">GitHub</a></li><li><a href="https://www.linkedin.com/in/masoud-masoori/">LinkedIn</a></li></ul></nav>
-      <nav aria-labelledby="f3"><h2 id="f3">Contact</h2><ul>
-        <li><a href="index.html#demo">Ask for a demo</a></li><li><a href="https://calendly.com/masoud-masoori-mas-ai/30min">Book a call</a></li><li><a href="mailto:masoud.masoori@mas-ai.co">Email</a></li><li><a href="terms-of-service.html">Terms</a></li><li><a href="privacy-policy.html">Privacy</a></li></ul></nav>
-    </div>
-    <p class="quiet">&copy; 2026 MAS-AI Technologies Inc.</p>
-  </div>
-</footer>
-<script src="assets/js/site.js" defer></script>
+<p>What she did and what you decided goes into a log. Each entry holds a SHA-256 fingerprint of itself and the entry before it. If someone edits an old entry, every fingerprint after it stops matching. You can <a href="index.html#log">try that on the home page</a>.</p></section><section class="prose" id="security"><h2>Security checks</h2>
+<p>Daena can look through a folder, a git repository or a website, and report exposed secrets, risky code, missing web security headers and paths that shouldn’t be public.</p>
+<p>The checks only read. They run only against targets you’ve declared, so an empty list means no scan. Declare only what’s yours, or what you have written permission to test.</p></section><section class="prose qa" id="questions"><h2>Questions</h2><details><summary>Can I use Daena today?</summary><p>Only with us, for now. She runs on our own machines and we show her on a call. There is no public download, no sign-up page and no price yet.</p></details><details><summary>Do I need an account with one AI company?</summary><p>No. She can run on a model on your own computer, on a provider you hold a key for, or through Claude Code, Codex or Gemini CLI if you already pay for one. You can use several and change your mind later.</p></details><details><summary>Can she send email?</summary><p>If you connect Gmail, she can search it, read it and write drafts. Sending waits for your yes, and that yes covers one email. If you leave it for more than 15 minutes, she has to ask again.</p></details><details><summary>What happens when I decline?</summary><p>The step isn’t taken. Your answer goes in the log, and you can tell her what to do differently.</p></details></section></div></div></div></main>
+<footer class="foot"><div class="wrap"><a class="brand" href="index.html"><img src="assets/mark.png" alt="">Daena</a>
+  <nav aria-label="Daena"><h2>Daena</h2><a href="index.html#hands">What she does</a><a href="index.html#ask">Your yes</a><a href="index.html#why">Why it’s better</a><a href="index.html#films">Films</a></nav>
+  <nav aria-label="Learn more"><h2>Learn more</h2><a href="docs.html">Docs</a><a href="whats-new.html">What’s new</a><a href="origin.html">Her story</a></nav>
+  <nav aria-label="Company"><h2>Company</h2><a href="funding.html">Investors</a><a href="terms-of-service.html">Terms</a><a href="privacy-policy.html">Privacy</a><a href="https://mas-ai.co/">MAS-AI</a></nav>
+  <p>Daena is made by MAS-AI Technologies.</p></div></footer>
+<script type="application/json" id="daena-guide">{"note": "Prepared answers, not the live app.", "places": [{"at": "#main", "say": "These are my docs, in the order you’ll meet things in the app."}, {"at": "#models", "say": "I need at least one model, and any of these will do.", "ask": [{"q": "Which should I pick?", "a": "If you already pay for Claude Code, Codex or Gemini, start there. If you want the thinking to stay on your machine, pick a local model."}]}, {"at": "#commands", "say": "I run commands on the computer I’m installed on. Long ones carry on in the background."}, {"at": "#approvals", "say": "This is how I decide when to stop and ask you.", "ask": [{"q": "What always waits?", "a": "Deleting, sending, and anything else that can’t be undone. That holds on every setting."}]}, {"at": "#memory", "say": "Small details fade. What you tell me to remember stays."}, {"at": "#log", "say": "Every step I take goes here, and a changed line shows."}, {"at": "#security", "say": "I only look at sites and folders you’ve told me are yours."}], "always": [{"q": "What can you do?", "a": "I find, read and edit files, run commands, search the web, talk and listen, and use over 200 skills.", "go": "index.html#hands", "label": "Show me"}, {"q": "How do I try you?", "a": "Get a demo and bring one real job.", "go": "index.html#demo", "label": "Take me there"}]}</script>
+<script src="assets/daena-guide.js"></script>
+<script src="assets/js/site.js"></script>
 </body>
 </html>

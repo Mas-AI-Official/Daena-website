@@ -4,8 +4,8 @@
   "description": "An AI workspace that waits for your yes before anything that can't be undone.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0b0d0f",
-  "theme_color": "#0b0d0f",
+  "background_color": "#f4ede2",
+  "theme_color": "#f4ede2",
   "icons": [
     {
       "src": "/favicon.ico",

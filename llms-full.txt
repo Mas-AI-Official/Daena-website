@@ -26,7 +26,7 @@ No single provider is required.
 ## Limits
 - She needs at least one model from you.
 - The chat takes text files. PDFs and pictures are not read there yet.
-- Security checks (Klyntar) only read, and only run against targets the user has declared.
+- Security checks only read, and only run against targets the user has declared.
 
 ## Departments
 Ten rooms, each with its own brief and six roles (Mind, Eyes, Hands, Voice, Shield, Memory): Engineering, Product, Marketing, Sales, Finance, Operations, Research, Legal & Compliance, Skill Governance, Security Operations. The layout is called PhiLattice.
@@ -41,8 +41,8 @@ The first Daena (versions up to 3.7) was built around rules and approvals. In Oc
 MAS-AI Technologies Inc. was incorporated in Canada in January 2026. Founder: Masoud Masoori.
 
 ## Pages
-- [Home](https://daena.mas-ai.co/): one job from start to finish, limits, models, questions
-- [Docs](https://daena.mas-ai.co/docs.html)
+- [Home](https://daena.mas-ai.co/): what she does, how she asks, models, films
+- [Docs](https://daena.mas-ai.co/docs.html): every idea in the app, and common questions
 - [What's new](https://daena.mas-ai.co/whats-new.html)
 - [Origin](https://daena.mas-ai.co/origin.html): why Daena was built twice
 - [Investors](https://daena.mas-ai.co/funding.html)
