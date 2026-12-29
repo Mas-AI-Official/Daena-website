@@ -1,293 +1,56 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
-    <title>For Investors & Partners | Daena AI — Mas-AI Technology Inc.</title>
-    <meta name="description"
-        content="Daena AI and VibeAgent: AI-native business operating systems. Investment opportunities, partnerships, and funding information for investors.">
-    <meta name="keywords"
-        content="Daena, Daena AI, VibeAgent, AI investment, AI funding, Mas-AI Technology Inc., AI startup, refugee entrepreneur">
-    <meta name="author" content="MAS-AI">
-    <link rel="canonical" href="https://daena.mas-ai.co/funding.html">
-
-    <!-- Open Graph -->
-    <meta property="og:title" content="For Investors & Partners | Daena AI">
-    <meta property="og:description"
-        content="Daena AI and VibeAgent: AI-native business operating systems. Investment opportunities and partnerships.">
-    <meta property="og:image" content="https://daena.mas-ai.co/assets/img/daena-logo-blue.png">
-    <meta property="og:image:width" content="1024">
-    <meta property="og:image:height" content="1024">
-    <meta property="og:url" content="https://daena.mas-ai.co/funding.html">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Daena AI">
-
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="For Investors & Partners | Daena AI">
-    <meta name="twitter:description"
-        content="Daena AI and VibeAgent: AI-native business operating systems. Investment opportunities and partnerships.">
-    <meta name="twitter:image" content="https://daena.mas-ai.co/assets/img/daena-logo-blue.png">
-
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- Global CSS -->
-    <link rel="stylesheet" href="/assets/css/global.css">
-
-    <style>
-        .hero-section {
-            min-height: calc(100vh - var(--nav-h, 72px));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .glass-card {
-            background: rgba(12, 14, 20, 0.72);
-            backdrop-filter: blur(12px);
-            box-shadow: 0 12px 40px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .06);
-            border: 1px solid rgba(255, 255, 255, .06);
-            border-radius: 20px;
-            padding: clamp(20px, 4vw, 44px);
-        }
-
-        .glass-button {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 12px 24px;
-            border-radius: 8px;
-            color: white;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            text-decoration: none;
-            display: inline-block;
-        }
-
-        .glass-button:hover {
-            background: rgba(255, 255, 255, 0.1);
-            border-color: rgba(255, 215, 0, 0.5);
-            color: #ffd700;
-            transform: translateY(-2px);
-        }
-
-        .feature-card {
-            transition: transform 0.3s ease;
-        }
-
-        .feature-card:hover {
-            transform: translateY(-4px);
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Investors | Daena</title>
+<meta name="description" content="What MAS-AI is building with Daena, where it stands, and how to talk to us.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="MAS-AI Technologies Inc.">
+<meta name="theme-color" content="#f4ede2">
+<link rel="canonical" href="https://daena.mas-ai.co/funding.html">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta property="og:title" content="Investors | Daena">
+<meta property="og:description" content="What MAS-AI is building with Daena, where it stands, and how to talk to us.">
+<meta property="og:url" content="https://daena.mas-ai.co/funding.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Daena">
+<meta property="og:image" content="https://daena.mas-ai.co/assets/story/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/css/site.css">
 </head>
-
-<body class="bg-gradient-to-b from-gray-900 via-blue-900 to-gray-900 text-white min-h-screen">
-    <!-- Navigation -->
-    <nav class="fixed top-0 left-0 right-0 z-[100]" role="navigation" aria-label="Main navigation"
-        style="pointer-events: none;">
-        <div class="max-w-7xl mx-auto px-4 pt-4" style="pointer-events: auto;">
-            <div class="glass-card flex items-center justify-between p-4" style="position: relative; z-index: 100;">
-                <a href="/" class="text-xl font-bold">Daena</a>
-                <div class="hidden md:flex items-center gap-6">
-                    <a href="/" class="hover:text-yellow-400 transition">Home</a>
-                    <a href="/docs.html#live" class="hover:text-yellow-400 transition">Live Demo</a>
-                    <a href="/pitch-deck.html" class="hover:text-yellow-400 transition">Pitch Deck</a>
-                    <a href="/docs.html" class="hover:text-yellow-400 transition">Docs & Benchmarks</a>
-                    <a href="/funding.html" class="hover:text-yellow-400 transition text-yellow-400 font-semibold">For Investors</a>
-                    <a href="/#contact" class="hover:text-yellow-400 transition">Contact</a>
-                    <a href="https://mas-ai.co" target="_blank" rel="noopener noreferrer" class="hover:text-yellow-400 transition">MAS-AI</a>
-                </div>
-                <button class="md:hidden" aria-label="Menu" id="mobile-menu-btn">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M4 6h16M4 12h16M4 18h16"></path>
-                    </svg>
-                </button>
-            </div>
-            <div class="hidden md:hidden p-4 border-t border-white/10" id="mobile-menu">
-                <div class="flex flex-col gap-4">
-                    <a href="/" class="hover:text-yellow-400 transition">Home</a>
-                    <a href="/docs.html#live" class="hover:text-yellow-400 transition">Live Demo</a>
-                    <a href="/pitch-deck.html" class="hover:text-yellow-400 transition">Pitch Deck</a>
-                    <a href="/docs.html" class="hover:text-yellow-400 transition">Docs & Benchmarks</a>
-                    <a href="/funding.html" class="hover:text-yellow-400 transition text-yellow-400 font-semibold">For Investors</a>
-                    <a href="/#contact" class="hover:text-yellow-400 transition">Contact</a>
-                    <a href="https://mas-ai.co" target="_blank" rel="noopener noreferrer" class="hover:text-yellow-400 transition">MAS-AI</a>
-                </div>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <section class="hero-section px-4 py-20" id="hero">
-        <div class="max-w-6xl mx-auto text-center">
-            <h1 class="text-4xl md:text-6xl font-bold mb-6">
-                <span class="text-yellow-400">For Investors & Partners</span>
-            </h1>
-            <p class="text-xl md:text-2xl text-gray-200 mb-8">
-                Building the Future of AI-Native Business Operations
-            </p>
-            <p class="text-lg text-gray-300 mb-12 max-w-3xl mx-auto">
-                Mas-AI Technology Inc. is developing Daena and VibeAgent—revolutionary AI systems that enable any business to operate with an intelligent AI Vice President that learns, governs, and scales.
-            </p>
-        </div>
-    </section>
-
-    <!-- Vision Section -->
-    <section class="px-4 py-20" id="vision">
-        <div class="max-w-6xl mx-auto">
-            <div class="glass-card mb-12">
-                <h2 class="text-3xl md:text-4xl font-bold mb-6 text-yellow-400">Vision</h2>
-                <p class="text-lg text-gray-300 mb-4">
-                    <strong class="text-white">AI-Native VP for Every Founder</strong>
-                </p>
-                <p class="text-gray-300 mb-4">
-                    We envision a world where every business—from startups to enterprises—can operate with an intelligent AI Vice President that handles strategic decisions, coordinates teams of specialized AI agents, and learns from experience while maintaining governance and auditability.
-                </p>
-                <p class="text-gray-300">
-                    Daena and VibeAgent make this vision a reality by combining:
-                </p>
-                <ul class="list-disc list-inside text-gray-300 mt-4 space-y-2 ml-4">
-                    <li>Unique Sunflower-Honeycomb architecture (patent-pending)</li>
-                    <li>Multi-LLM brain with consensus mechanisms</li>
-                    <li>Built-in governance, safety, and audit systems</li>
-                    <li>Visual no-code interface for non-technical users</li>
-                </ul>
-            </div>
-        </div>
-    </section>
-
-    <!-- Technology Section -->
-    <section class="px-4 py-20" id="technology">
-        <div class="max-w-6xl mx-auto">
-            <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center text-yellow-400">Technology</h2>
-            <div class="grid md:grid-cols-2 gap-8">
-                <!-- Daena -->
-                <div class="glass-card feature-card">
-                    <h3 class="text-2xl font-bold mb-4 text-yellow-400">Daena: AI-Native VP</h3>
-                    <ul class="space-y-3 text-gray-300">
-                        <li><strong class="text-white">Sunflower-Honeycomb Architecture:</strong> 8 departments × 6 agents = 48 specialized AI agents with hexagonal communication</li>
-                        <li><strong class="text-white">Multi-LLM Brain:</strong> Intelligent routing across 10+ LLM models (GPT-4, Claude, Gemini, DeepSeek, local models) with consensus mechanisms</li>
-                        <li><strong class="text-white">Governance & Safety:</strong> Proactive and reactive governance with council escalation, legal gates, and audit trails</li>
-                        <li><strong class="text-white">Memory System (NBMF):</strong> 3-tier memory (hot/warm/cold) with 99.5%+ accuracy and 60%+ cost savings</li>
-                    </ul>
-                </div>
-
-                <!-- VibeAgent -->
-                <div class="glass-card feature-card">
-                    <h3 class="text-2xl font-bold mb-4 text-yellow-400">VibeAgent: Visual Agent Builder</h3>
-                    <ul class="space-y-3 text-gray-300">
-                        <li><strong class="text-white">Visual No-Code Builder:</strong> Drag-and-drop interface for creating AI agents and workflows</li>
-                        <li><strong class="text-white">Intelligent Compilation:</strong> Plain-English "vibe" input → visual agent blueprint</li>
-                        <li><strong class="text-white">Legal/Ethics Gates:</strong> Automatic risk assessment, consent management, compliance</li>
-                        <li><strong class="text-white">Real-time Monitoring:</strong> Live event streaming, pause/resume controls, analytics</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Why Now Section -->
-    <section class="px-4 py-20" id="why-now">
-        <div class="max-w-6xl mx-auto">
-            <div class="glass-card">
-                <h2 class="text-3xl md:text-4xl font-bold mb-6 text-yellow-400">Why Now</h2>
-                <div class="space-y-4 text-gray-300">
-                    <p>
-                        <strong class="text-white">The AI Orchestration & Governance Gap:</strong> Current AI solutions are fragmented—single-LLM systems lack diversity, agent frameworks lack governance, and no-code tools lack intelligence. Businesses need integrated systems that combine intelligence, coordination, and governance.
-                    </p>
-                    <p>
-                        <strong class="text-white">Market Timing:</strong> The AI agent market is growing rapidly ($XX billion, XX% CAGR), but most solutions are either too technical (requiring coding) or too limited (lacking governance). Daena and VibeAgent address this gap with a unique combination of intelligence, governance, and accessibility.
-                    </p>
-                    <p>
-                        <strong class="text-white">Technology Readiness:</strong> Multi-LLM APIs are now mature, local models are becoming powerful, and governance frameworks are emerging. The time is right to build integrated AI-native business operating systems.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Founder Story Section -->
-    <section class="px-4 py-20" id="founder-story">
-        <div class="max-w-6xl mx-auto">
-            <div class="glass-card">
-                <h2 class="text-3xl md:text-4xl font-bold mb-6 text-yellow-400">Founder Story</h2>
-                <div class="space-y-4 text-gray-300">
-                    <p>
-                        <strong class="text-white">Masoud Masoori</strong> is a Convention Refugee and Protected Person in Canada, with Permanent Residency currently in process. He came to Canada seeking safety and opportunity, and is now building a world-class AI technology company from this country.
-                    </p>
-                    <p>
-                        Despite facing significant challenges—including being currently unemployed and building this company with limited resources—Masoud is determined to create something meaningful that contributes to Canada's economy and innovation ecosystem.
-                    </p>
-                    <p>
-                        <strong class="text-white">Impact for Canada:</strong>
-                    </p>
-                    <ul class="list-disc list-inside space-y-2 ml-4 mt-2">
-                        <li><strong class="text-white">Job Creation:</strong> 5-7 direct jobs over 18 months, 20-50 within 3-5 years</li>
-                        <li><strong class="text-white">Tax Revenue:</strong> Corporate taxes, payroll taxes, GST/HST</li>
-                        <li><strong class="text-white">Innovation Leadership:</strong> Canada becomes a leader in multi-agent AI systems</li>
-                        <li><strong class="text-white">Export Potential:</strong> Serve global markets (US, EU, Asia)</li>
-                        <li><strong class="text-white">Refugee Entrepreneurship:</strong> Demonstrates that refugees can build world-class technology companies</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Call to Action Section -->
-    <section class="px-4 py-20" id="cta">
-        <div class="max-w-4xl mx-auto text-center">
-            <div class="glass-card">
-                <h2 class="text-3xl md:text-4xl font-bold mb-6 text-yellow-400">Investors & Partners: Contact Us</h2>
-                <p class="text-lg text-gray-300 mb-8">
-                    We're seeking investors, partners, and advisors who share our vision of making AI-native business operations accessible to everyone.
-                </p>
-                <div class="flex flex-col md:flex-row justify-center items-center gap-4 mb-8">
-                    <a href="mailto:masoud.masoori@mas-ai.co" class="glass-button">
-                        Email Us
-                    </a>
-                    <a href="https://calendly.com/masoud-masoori-mas-ai/30min" target="_blank" class="glass-button">
-                        Schedule a Demo
-                    </a>
-                    <a href="/pitch-deck.html" class="glass-button">
-                        View Pitch Deck
-                    </a>
-                </div>
-                <div class="text-gray-400 text-sm">
-                    <p><strong class="text-white">Email:</strong> masoud.masoori@mas-ai.co</p>
-                    <p class="mt-2"><strong class="text-white">Website:</strong> <a href="https://daena.mas-ai.co" class="text-yellow-400 hover:underline">https://daena.mas-ai.co</a></p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="px-4 py-12 border-t border-white/10">
-        <div class="max-w-6xl mx-auto text-center text-gray-400">
-            <p>&copy; 2025 <a href="https://mas-ai.co" class="hover:text-yellow-400 transition" style="color: #ffd700;">Mas-AI Technology Inc.</a> All rights reserved.</p>
-            <p class="mt-2 mb-4">
-                <a href="/" class="hover:text-yellow-400 transition">Home</a> |
-                <a href="/docs.html" class="hover:text-yellow-400 transition">Docs</a> |
-                <a href="/funding.html" class="hover:text-yellow-400 transition">For Investors</a> |
-                <a href="/#contact" class="hover:text-yellow-400 transition">Contact</a>
-            </p>
-            <div class="flex justify-center gap-4 flex-wrap">
-                <a href="https://mas-ai.co" class="hover:text-yellow-400 transition" style="color: #ffd700;">← Back to MAS-AI Portfolio</a>
-                <span class="text-gray-600">•</span>
-                <a href="https://mas-ai.co#portfolio" class="hover:text-yellow-400 transition">View All Projects</a>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Mobile Menu Toggle -->
-    <script>
-        document.getElementById('mobile-menu-btn')?.addEventListener('click', () => {
-            const menu = document.getElementById('mobile-menu');
-            menu.classList.toggle('hidden');
-        });
-    </script>
+<body class="p-funding">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar" id="bar"><nav aria-label="Main"><div class="top">
+  <a class="brand" href="index.html"><img src="assets/mark-light.png" alt="">Daena</a>
+  <div class="links"><a href="index.html#work">What she does</a><a href="index.html#ask">When she asks</a><a href="docs.html">Docs</a><a href="whats-new.html">What’s new</a></div>
+  <a class="btn" href="index.html#demo">Bring her a task</a>
+  <button class="menu" id="menu" type="button" aria-label="Menu"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7.5h16"/><path d="M3 14.5h16"/></svg></button>
+</div></nav></header>
+<dialog class="sheet" id="sheet" aria-label="Menu"><div>
+  <div class="top"><a class="brand" href="index.html"><img src="assets/mark-light.png" alt="">Daena</a><button class="menu" id="shutmenu" type="button" autofocus aria-label="Close menu"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4.5 4.5l13 13M17.5 4.5l-13 13"/></svg></button></div>
+  <nav class="go" aria-label="Pages"><a href="index.html"><i style="background:#1f55f5"></i>Home</a><a href="index.html#hands"><i style="background:#0a9d5c"></i>What she does</a><a href="index.html#ask"><i style="background:#e62b2b"></i>When she asks</a><a href="docs.html"><i style="background:#6a3ff0"></i>Docs</a><a href="whats-new.html"><i style="background:#ffb400"></i>What’s new</a><a href="origin.html"><i style="background:#ff6207"></i>Her story</a><a href="funding.html" aria-current="page"><i style="background:#c53ce0"></i>Investors</a></nav>
+  <nav class="also" aria-label="Legal"><a href="terms-of-service.html">Terms</a><a href="privacy-policy.html">Privacy</a></nav>
+  <a class="btn dark" href="index.html#demo">Bring her a task</a>
+</div></dialog>
+<main id="main"><div class="art"><img src="assets/art/art-ring.webp" alt=""></div><div class="page wrap">
+<h1>For investors.</h1><p class="lead page-lead">Daena works today, in private preview. This page says what she does and what’s missing.</p>
+<dl class="facts">
+<div><dt>What we believe</dt><dd><p>We think small teams will give real work to AI and use several models at once. Someone still has to see that work and approve it. We’re building Daena to be the one place where they do.</p></dd></div>
+<div><dt id="what-exists">What exists</dt><dd><p>A working product, in private preview. She works with files, the web, commands and Gmail, on local models, eight providers and three command line apps. Approvals and the log are built in. <a href="docs.html">The docs</a> describe it in full.</p></dd></div>
+<div><dt id="what-doesn-t-yet">What doesn’t yet</dt><dd><p>Daena has no public release and no price yet, and there are no customers we can name here.</p></dd></div>
+<div><dt id="who-s-building-it">Who’s building it</dt><dd><p>MAS-AI Technologies Inc., a Canadian company founded by Masoud Masoori and incorporated in January 2026. Masoud designed and built Daena.</p></dd></div>
+<div><dt id="talk-to-us">Talk to us</dt><dd><p>Bring a task and we’ll give it to her in front of you. Slides come later, if you want them. <a href="https://calendly.com/masoud-masoori-mas-ai/30min">Book a 30-minute call</a> or write to <a href="mailto:masoud.masoori@mas-ai.co?subject=Daena%20investor">masoud.masoori@mas-ai.co</a>. There’s also a <a href="pitch-deck.html">short deck</a>.</p></dd></div></dl></div></main>
+<footer class="foot"><div class="wrap"><a class="brand" href="index.html"><img src="assets/mark-light.png" alt="">Daena</a>
+  <nav aria-label="Daena"><h2>Daena</h2><a href="index.html#hands">What she does</a><a href="index.html#ask">When she asks</a><a href="index.html#why">What’s different</a><a href="index.html#films">Films</a></nav>
+  <nav aria-label="Learn more"><h2>Learn more</h2><a href="docs.html">Docs</a><a href="whats-new.html">What’s new</a><a href="origin.html">Her story</a></nav>
+  <nav aria-label="Company"><h2>Company</h2><a href="funding.html">Investors</a><a href="terms-of-service.html">Terms</a><a href="privacy-policy.html">Privacy</a><a href="https://mas-ai.co/">MAS-AI</a></nav>
+  <p>Daena is made by MAS-AI Technologies.</p></div></footer>
+<script type="application/json" id="daena-guide">{"note": "Prepared answers, not the live app.", "places": [{"at": "#main", "say": "This page is for investors: what works today and what’s missing.", "ask": [{"q": "Is there a price yet?", "a": "Not yet. I’m in private preview."}], "tip": "For investors: what works today and what’s missing."}, {"at": "#what-exists", "say": "This part works today.", "tip": "This part works today."}, {"at": "#what-doesn-t-yet", "say": "There’s no public release or price yet.", "tip": "There’s no public release or price yet."}, {"at": "#who-s-building-it", "say": "The person who built me.", "tip": "The person who built me."}, {"at": "#talk-to-us", "say": "You see the product before any slides.", "tip": "You see the product before any slides."}], "always": [{"q": "What can you do?", "a": "I read and edit files, run commands and search the web. I can talk and listen, and I come with over 200 skills.", "go": "index.html#hands", "label": "Show me"}, {"q": "How do I try you?", "a": "Bring a real task to a call. You’ll see how I do it, and where I stop to ask you.", "go": "index.html#demo", "label": "Take me there"}]}</script>
+<script src="assets/daena-guide.js"></script>
+<script src="assets/js/site.js"></script>
 </body>
-
 </html>
-
