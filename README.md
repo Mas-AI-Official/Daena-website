@@ -21,7 +21,7 @@ Then open http://localhost:8000.
 | `assets/css/site.css` `assets/js/site.js` | Look and menu of the other pages, taken from the home page. The home page holds its own. |
 | `assets/art/` | Stills from the film, used on the other pages and the deck |
 | `assets/daena-guide.js` | Daena, the page guide. Each page holds her prepared answers in a block with the id `daena-guide`. |
-| `videos/` | The two films on the home page |
+| `videos/` | The film on the home page |
 | `llms.txt` `llms-full.txt` | The same facts, for AI assistants |
 
 The header and footer are repeated in every page. Change them in all of them.

@@ -1,5 +1,5 @@
 /* Daena site: shared look, taken from the home page */
-@font-face{font-family:Plex;src:url(../plex.woff2) format("woff2");font-weight:100 700;font-display:swap}
+@font-face{font-family:"Daena Text";src:url(../text.woff2) format("woff2");font-weight:100 700;font-display:swap}
 :root{color-scheme:light;
  --paper:#f4ede2;--card:#ebe2d4;--ink:#15171c;--dim:#5b564d;--line:#d9cfbf;--night:#0c0a15;--indigo:#1f55f5;
  --display:clamp(3.25rem,1.6rem + 6.6vw,7rem);      /* one per page */
@@ -10,7 +10,7 @@
  --gutter:clamp(24px,5vw,72px);--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:88px;scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.5 Plex,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.5 "Daena Text",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p,ul,figure,fieldset{margin:0;padding:0}ul{list-style:none}
 h1,h2,h3{font-weight:600;text-wrap:balance}
 h1{font-size:var(--display);line-height:.98;letter-spacing:-.045em}
@@ -23,7 +23,7 @@ h1+.lead,.statement+.lead{margin-top:20px}.heading+.lead{margin-top:12px}
 section{margin-top:var(--gap)}
 small,figcaption{font-size:.875rem;line-height:1.45;color:var(--dim)}
 [hidden]{display:none!important}
-button,.btn{font:600 1.0625rem/1 Plex,system-ui,sans-serif;min-height:52px;padding:0 26px;border:0;border-radius:99px;display:inline-flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background .2s,transform .3s var(--ease);-webkit-tap-highlight-color:transparent}
+button,.btn{font:600 1.0625rem/1 "Daena Text",system-ui,sans-serif;min-height:52px;padding:0 26px;border:0;border-radius:99px;display:inline-flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background .2s,transform .3s var(--ease);-webkit-tap-highlight-color:transparent}
 button:active,.btn:active{transform:scale(.97)}
 .dark{background:var(--ink);color:#fff}.dark:hover{background:#33363e}
 .soft{background:rgba(21,23,28,.09);color:var(--ink)}.soft:hover{background:rgba(21,23,28,.16)}
