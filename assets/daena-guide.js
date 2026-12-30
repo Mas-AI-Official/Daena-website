@@ -32,9 +32,9 @@ canvas{position:absolute;left:50%;top:50%;width:220px;height:220px;margin:-110px
 @media(max-width:820px){dialog{inset:auto 0 0;width:100%;max-width:none;max-height:88vh;max-height:88svh;border-radius:28px 28px 0 0;transform:translateY(100%);transform-origin:50% 100%}.stage{height:158px}canvas{width:196px;height:196px;margin:-98px}}
 @media(max-height:620px){.stage{height:104px}canvas{width:140px;height:140px;margin:-70px}}
 .me{position:fixed;right:calc(20px + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));z-index:29;width:64px;height:64px;padding:0;border:0;border-radius:18px;background:none;display:grid;place-items:center;cursor:pointer;transition:transform .4s cubic-bezier(.22,1,.36,1),opacity .25s,visibility .25s}
-.me img{width:64px;height:64px;object-fit:contain;display:block;pointer-events:none}.me:hover{transform:scale(1.06)}.me:active{transform:scale(.96)}
+.me img{width:64px;height:64px;object-fit:contain;display:block;pointer-events:none;transform:perspective(260px) rotate(var(--lean,0deg));transition:transform .5s cubic-bezier(.3,1.5,.5,1)}.me.lean{--lean:-13deg}.me:hover{transform:scale(1.06)}.me:active{transform:scale(.96)}
 .me.off{opacity:0;visibility:hidden;transform:scale(.7)}
-.me.hop img{animation:hop .62s cubic-bezier(.3,1.5,.5,1)}@keyframes hop{0%{transform:none}35%{transform:translateY(-7px) rotate(-9deg)}70%{transform:translateY(1px) rotate(4deg)}100%{transform:none}}
+.me.hop img{animation:turn 1s cubic-bezier(.45,.05,.3,1)}@keyframes turn{0%{transform:perspective(260px)}28%{transform:perspective(260px) translateY(-10px) rotateY(90deg);animation-timing-function:step-end}28.1%{transform:perspective(260px) translateY(-10px) rotateY(-90deg);animation-timing-function:cubic-bezier(.2,.8,.3,1)}70%{transform:perspective(260px) translateY(-3px) rotateY(0deg) rotate(-16deg)}100%{transform:perspective(260px) rotate(var(--lean,0deg))}}
 .tip{position:fixed;right:calc(20px + env(safe-area-inset-right));bottom:calc(100px + env(safe-area-inset-bottom));z-index:29;display:flex;align-items:stretch;max-width:min(300px,calc(100vw - 40px));border-radius:20px 20px 6px 20px;background:var(--p);color:var(--i);box-shadow:0 12px 36px rgba(12,10,21,.22),0 1px 4px rgba(12,10,21,.12);opacity:0;visibility:hidden;transform:translateY(10px) scale(.94);transform-origin:calc(100% - 34px) 100%;transition:opacity .2s,visibility .2s,transform .42s cubic-bezier(.22,1,.36,1)}
 .tip.side{right:calc(100px + env(safe-area-inset-right));bottom:calc(24px + env(safe-area-inset-bottom));border-radius:20px 20px 6px 20px;transform-origin:100% 80%}
 .tip.on{opacity:1;visibility:visible;transform:none}
@@ -43,7 +43,7 @@ canvas{position:absolute;left:50%;top:50%;width:220px;height:220px;margin:-110px
 .tip .n{flex:none;width:44px;min-height:44px;display:grid;place-items:center;color:var(--d)}.tip .n:hover{color:var(--i)}
 @media(max-width:820px){.me{right:calc(14px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));width:56px;height:56px}.me img{width:56px;height:56px}.tip{right:calc(14px + env(safe-area-inset-right));bottom:calc(82px + env(safe-area-inset-bottom));max-width:min(272px,calc(100vw - 28px))}.tip.side{right:calc(82px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));max-width:calc(100vw - 98px)}}
 @media print{.me,.tip{display:none}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.tip{transform:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.tip{transform:none}.me img{transform:none!important}}
 ${light ? '.stage{background:var(--daena-stage,#ebe2d4);color:#15171c}.x{color:#15171c;background:rgba(21,23,28,.09)}.x:hover{background:rgba(21,23,28,.17)}.stage :focus-visible{outline-color:#1f55f5}' : ''}
 </style><button class="me" type="button" aria-label="Ask Daena" aria-haspopup="dialog"><img alt=""></button><div class="tip"><button class="t" type="button"></button><button class="n" type="button" aria-label="Hide Daena’s notes"><svg width="14" height="14" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3.5 3.5l11 11M14.5 3.5l-11 11"/></svg></button></div><dialog aria-label="Daena, the page guide"><div class="stage"><canvas width="560" height="560" aria-hidden="true"></canvas><button class="x" type="button" aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3.5 3.5l11 11M14.5 3.5l-11 11"/></svg></button></div>
 <div class="talk"><p class="q" hidden></p><p class="say" aria-live="polite"></p><button class="go" type="button" hidden></button></div><ul class="asks"></ul><p class="note"></p></dialog>`;
@@ -90,17 +90,19 @@ let still; addEventListener('scroll', () => { if (!dlg.open || small.matches) re
 const me = $('.me'), tip = $('.tip'), line = $('.t'), told = new Set, KEY = 'daena-notes'; let quiet = data.notes === false, gone = 0, rest = 0;
 try { quiet ||= sessionStorage[KEY] === 'off' } catch {}
 $('.me img').src = new URL(data.mark || (light ? 'mark-light.png' : 'mark.png'), here);
-function hush() { clearTimeout(gone); clearTimeout(rest); tip.classList.remove('on') }
+function hush() { clearTimeout(gone); clearTimeout(rest); tip.classList.remove('on'); me.classList.remove('lean') }
+// the D turns over like a tile when a section arrives, and leans toward the note while it is up
+function turn() { me.classList.remove('hop'); void me.offsetWidth; me.classList.add('hop') }
 // a note never lands on something you can press, watch or type in, and keeps off headings where it can
 const PRESS = 'a,button,input,textarea,select,summary,video[controls],label,[role=button]', seen = e => +getComputedStyle(e).opacity > .1;
 function free(easy) { const x0 = tip.offsetLeft - 8, y0 = tip.offsetTop - 10, x1 = x0 + tip.offsetWidth + 16, y1 = y0 + tip.offsetHeight + 16; if (x0 < 0) return false;
   for (let y = y0; y <= y1; y += 13) for (let x = x0; x <= x1; x += 21) for (let e of document.elementsFromPoint(Math.min(x, innerWidth - 2), Math.min(y, innerHeight - 2))) if (e !== host && (e.closest(PRESS) || (e = e.closest(easy ? '[data-daena-clear]' : 'h1,h2,h3,[data-daena-clear]')) && seen(e))) return false; return true }
 function spot(easy) { for (const s of [false, true]) { tip.classList.toggle('side', s); if (free(easy)) return true } }
 function note(easy) { const p = where(), text = p && (p.tip || p.say); if (quiet || !p || told.has(p) || dlg.open || me.classList.contains('off') || document.querySelector('dialog[open]')) return;
-  line.textContent = text; if (!spot() && !(easy === true && spot(true))) return; told.add(p); tip.classList.add('on'); me.classList.remove('hop'); void me.offsetWidth; me.classList.add('hop'); stay() }
+  line.textContent = text; if (!spot() && !(easy === true && spot(true))) return; told.add(p); tip.classList.add('on'); me.classList.add('lean'); turn(); stay() }
 function stay() { clearTimeout(gone); gone = setTimeout(hush, 2600 + line.textContent.length*70) }
 let at = null, end = 0; // she speaks a moment after a section arrives, and tries again when the page comes to rest
-function settle() { const p = where(); if (p !== at) { at = p; hush(); rest = setTimeout(note, 380) } clearTimeout(end); end = setTimeout(() => { if (tip.classList.contains('on') && !free(true)) hush(); note(true) }, 520) }
+function settle() { const p = where(); if (p !== at) { at = p; hush(); rest = setTimeout(() => { note(); if (!quiet && !dlg.open && !tip.classList.contains('on')) turn() }, 380) } clearTimeout(end); end = setTimeout(() => { if (tip.classList.contains('on') && !free(true)) hush(); note(true) }, 520) }
 addEventListener('scroll', settle, {passive:true}); setTimeout(settle, 1400);
 tip.onpointerenter = () => clearTimeout(gone); tip.onpointerleave = stay; tip.addEventListener('focusin', () => clearTimeout(gone)); tip.addEventListener('focusout', stay);
 line.onclick = () => open(me); me.onclick = () => open(me); $('.n').onclick = () => { quiet = true; hush(); try { sessionStorage[KEY] = 'off' } catch {} me.focus({preventScroll:true}) };
