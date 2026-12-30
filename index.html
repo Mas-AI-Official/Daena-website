@@ -105,11 +105,11 @@ button:active,.btn:active{transform:scale(.97)}
 
 /* the bar: the shared MAS-AI menu, on Daena's light glass, dark glass over the dark parts */
 mas-menu{--h:60px;--mm-z:30;--mm-gutter:14px;--mm-bg-light:transparent;--mm-bg-dark:transparent;--mm-fg-light:var(--ink);--mm-go-light:var(--paper);--mm-go:var(--ink);--mm-deep:var(--night);--mm-accent:var(--indigo);
- top:12px;left:12px;right:12px;max-width:1200px;margin-inline:auto;border-radius:22px;background:rgba(250,246,239,.74);box-shadow:inset 0 0 0 1px rgba(21,23,28,.08);transition:background .35s,transform .5s var(--ease)}
-mas-menu.sc{background:rgba(24,21,38,.62);box-shadow:inset 0 0 0 1px rgba(255,255,255,.13)}
+ top:12px;left:12px;right:12px;max-width:1200px;margin-inline:auto;border-radius:22px;--glass:rgba(250,246,239,.74);background:var(--glass);box-shadow:inset 0 0 0 1px rgba(21,23,28,.08);transition:background .35s,transform .5s var(--ease)}
+mas-menu.sc{--glass:rgba(24,21,38,.62);box-shadow:inset 0 0 0 1px rgba(255,255,255,.13)}
 mas-menu:not(.open){-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%)}
-mas-menu.open{--mm-gutter:24px;top:0;left:0;right:0;max-width:none;border-radius:0;background:var(--paper);transition:none}mas-menu.open.sc{background:var(--night)}
-mas-menu.away:not(.open):not(:focus-within){transform:translateY(-90px)}
+mas-menu.open{--mm-gutter:24px;--glass:var(--paper);border-radius:0;transition:none}mas-menu.open.sc{--glass:var(--night)}
+mas-menu.away:not(.open):not(:focus-within){--lift:translateY(-90px)}
 mas-menu a{color:inherit;text-decoration:none}
 mas-menu:not(:defined){position:fixed;z-index:30;display:flex;align-items:center;height:60px;padding:0 14px}mas-menu:not(:defined) [slot=own]{display:none}mas-menu:not(:defined) [slot=go]{font-weight:600}
 [tabindex="-1"]:focus{outline:0}
