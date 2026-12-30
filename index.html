@@ -152,7 +152,7 @@ figcaption{margin-top:14px}
 @media(max-width:820px){.shot{aspect-ratio:1/1.04}.shot img{object-position:68% 50%;transform-origin:50% 60%}}
 
 /* clips: the picture melts into the page, so words and picture read as one */
-.clip{position:relative}.clip video{display:block;width:100%;height:100%;object-fit:cover}.full .clip video{object-position:50% 58%}
+.clip{position:relative}.clip video,.clip .pic{display:block;width:100%;height:100%;object-fit:cover}.clip video{position:relative;opacity:0}.clip .pic{position:absolute;inset:0}.full .clip video,.full .clip .pic{object-position:50% 58%}
 
 .again{position:absolute;right:20px;bottom:16px;width:48px;min-height:48px;padding:0;background:rgba(244,237,226,.9);color:var(--ink);opacity:0;pointer-events:none;transition:opacity .4s}
 .again.on{opacity:1;pointer-events:auto}.again svg{width:20px;height:20px}
@@ -173,7 +173,7 @@ figcaption{margin-top:14px}
 .card{background:var(--card);border-radius:28px;overflow:hidden;display:flex;flex-direction:column}
 .card .words{padding:clamp(28px,3vw,44px) clamp(24px,3vw,44px) 0}
 .card .clip{margin-top:auto;aspect-ratio:1/1;-webkit-mask:linear-gradient(transparent,#000 20%);mask:linear-gradient(transparent,#000 20%)}
-.card .clip video{object-position:50% 45%}
+.card .clip video,.card .clip .pic{object-position:50% 45%}
 @media(min-width:821px){.pair{grid-template-columns:1fr 1fr}.pair .lead{min-height:4.4em}}
 
 .models{margin:clamp(20px,2.4vw,32px) 0 0}.models div{display:grid;grid-template-columns:minmax(6.5rem,1fr) 2.2fr;gap:4px 20px;padding:18px 0;border-top:1px solid var(--line);font-size:var(--lead);line-height:1.4}.models div:last-child{border-bottom:1px solid var(--line)}.models dt{color:var(--dim)}.models dd{margin:0;font-weight:500;text-wrap:pretty}
@@ -408,42 +408,55 @@ const kick=()=>{raf||=requestAnimationFrame(draw)};
 addEventListener('scroll',kick,{passive:true}); addEventListener('resize',()=>{size();kick()}); size(); kick(); loadAll();
 const dlg=$('dlg'),big=$('big'); $('play').onclick=()=>{dlg.showModal();big.currentTime=0;big.play().catch(()=>{})}; $('shut').onclick=()=>dlg.close(); dlg.onclose=()=>big.pause(); dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
 
-// clips load just before they come into view, play once, and can be played again
+// clips load just before they come into view, play once, and can be played again.
+// a still picture always lies under each film, so a film that may not play, is late or was cleared from memory never leaves an empty space
 const src=(n,tall)=>`assets/story/clips/${n}-${tall||phone?'tall':'wide'}`;
-const near=new IntersectionObserver((es,o)=>es.forEach(e=>{if(!e.isIntersecting)return;o.unobserve(e.target);e.target.dispatchEvent(new Event('near'))}),{rootMargin:'120% 0px'});
+const pic=(box,u)=>{let m=box.pic; if(!m){m=box.pic=new Image;m.className='pic';m.alt='';box.prepend(m);m.src=box.want=u;return m.decode().catch(()=>{})} box.want=u; const n=new Image;n.src=u;return n.decode().catch(()=>{}).then(()=>{if(box.want===u)m.src=u;return m.decode().catch(()=>{})})};
+const load=v=>{if(!calm&&(!v.src||v.error)){v.src=v.film;v.preload='auto';v.load()}}, drop=v=>{v.style.opacity=0;if(v.src){v.removeAttribute('src');v.load()}};
+const film1=(v,n,tall)=>{v.film=src(n,tall)+'.mp4';v.addEventListener('playing',()=>v.style.opacity=1);v.addEventListener('error',()=>{if(v.src)v.style.opacity=0})};
+// answers false only when the phone refuses to play, as it does on low power; leaving before the film starts is no refusal
+const run=v=>{load(v);return v.play().then(()=>true,e=>e.name==='AbortError')};
+// far clips give their memory back: a phone holds only a few films at a time
+const near=new IntersectionObserver(es=>es.forEach(e=>e.target.dispatchEvent(new Event(e.isIntersecting?'near':'far'))),{rootMargin:'120% 0px'});
 const seen=new IntersectionObserver(es=>es.forEach(e=>e.target.dispatchEvent(new Event(e.isIntersecting?'enter':'leave'))),{threshold:.5});
-const fill=(v,n,tall)=>{v.poster=src(n,tall)+(calm?'-end.jpg':'.jpg');if(!calm){v.src=src(n,tall)+'.mp4';v.preload='auto';v.load()}};
-// a phone on low power refuses to autoplay: show the last picture instead
-const run=v=>v.play().catch(()=>{v.poster=v.src.replace('.mp4','-end.jpg');v.removeAttribute('src');v.load()});
+const waiting=new Set; for(const e of ['touchend','click'])addEventListener(e,()=>waiting.forEach(go=>go()),{passive:true}); // a tap lets them play
+const PLAY='<svg viewBox="0 0 20 20" fill="currentColor"><path d="M6 3.6v12.8L16.4 10z"/></svg>', PAUSE='<svg viewBox="0 0 20 20" fill="currentColor"><rect x="5" y="4" width="3.4" height="12" rx="1"/><rect x="11.6" y="4" width="3.4" height="12" rx="1"/></svg>', AGAIN='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 10a6.5 6.5 0 1 1-2-4.7"/><path d="M16.8 2.6v3.6h-3.6"/></svg>';
 document.querySelectorAll('[data-clip]').forEach(box=>{
-  const v=document.createElement('video'),n=box.dataset.clip,tall='tall' in box.dataset,loop='loop' in box.dataset; v.muted=v.playsInline=true; v.setAttribute('muted','');v.setAttribute('playsinline',''); v.loop=loop; v.setAttribute('aria-label',box.dataset.alt); box.append(v);
-  box.addEventListener('near',()=>fill(v,n,tall)); near.observe(box); if(calm)return;
-  const b=document.createElement('button'); b.className='again'; b.type='button'; b.setAttribute('aria-label',loop?'Pause':'Play again'); b.innerHTML=loop?'<svg viewBox="0 0 20 20" fill="currentColor"><rect x="5" y="4" width="3.4" height="12" rx="1"/><rect x="11.6" y="4" width="3.4" height="12" rx="1"/></svg>':'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 10a6.5 6.5 0 1 1-2-4.7"/><path d="M16.8 2.6v3.6h-3.6"/></svg>'; box.append(b);
-  let held=false;
-  b.onclick=()=>{ if(loop){held=!v.paused;held?v.pause():run(v);b.setAttribute('aria-label',held?'Play':'Pause')} else {v.currentTime=0;run(v);b.classList.remove('on')} };
-  if(loop)b.classList.add('on'); v.addEventListener('ended',()=>b.classList.add('on'));
-  box.addEventListener('enter',()=>{if(!held&&!v.ended)run(v)}); box.addEventListener('leave',()=>v.pause()); seen.observe(box);
+  const v=document.createElement('video'),n=box.dataset.clip,tall='tall' in box.dataset,loop='loop' in box.dataset,FIRST=src(n,tall)+'.jpg',LAST=src(n,tall)+'-end.jpg'; v.muted=v.playsInline=true; v.setAttribute('muted','');v.setAttribute('playsinline',''); v.loop=loop; v.setAttribute('aria-label',box.dataset.alt); film1(v,n,tall); box.append(v);
+  let held=false,done=false,here=false; const b=document.createElement('button'), face=(icon,name)=>{b.innerHTML=icon;b.setAttribute('aria-label',name)};
+  box.addEventListener('near',()=>{if(!box.pic)pic(box,calm?LAST:FIRST);if(!done)load(v)}); near.observe(box); if(calm)return;
+  b.className='again'; b.type='button'; face(loop?PAUSE:AGAIN,loop?'Pause':'Play again'); box.append(b);
+  const go=async()=>{ if(await run(v)){waiting.delete(go);face(loop?PAUSE:AGAIN,loop?'Pause':'Play again');if(!loop)b.classList.remove('on')} else {waiting.add(go);v.style.opacity=0;pic(box,LAST);face(PLAY,'Play');b.classList.add('on')} };
+  b.onclick=()=>{ if(waiting.has(go))return; if(loop){held=!v.paused;if(held){v.pause();face(PLAY,'Play')}else go()} else {done=false;if(v.src)v.currentTime=0;go()} };
+  if(loop)b.classList.add('on'); v.addEventListener('ended',()=>{done=true;pic(box,LAST);b.classList.add('on')});
+  box.addEventListener('enter',()=>{here=true;if(!held&&!done)go()}); box.addEventListener('leave',()=>{here=false;waiting.delete(go);v.pause()}); seen.observe(box);
+  box.addEventListener('far',()=>{if(!here)drop(v)});
 });
 // what she does: the list follows the picture, and the picture follows a tap
 { const v=document.querySelector('[data-clip=hands] video'),it=[...$('list').querySelectorAll('button')],S=1.55; let on=-1;
   const show=()=>{const t=v.currentTime,k=Math.min(5,Math.floor((t+.05)/S)); if(k!==on){on=k;it.forEach((b,i)=>{b.setAttribute('aria-current',i===k);b.lastElementChild.style.transform=''})} it[k].lastElementChild.style.transform=`scaleX(${clamp((t-k*S)/S).toFixed(3)})`; if(!v.paused)requestAnimationFrame(show)};
-  v.addEventListener('play',show); v.addEventListener('seeked',show); it.forEach((b,i)=>b.onclick=()=>{v.currentTime=i*S+.02;if(!calm)run(v)}); it[0].setAttribute('aria-current',true); }
+  v.addEventListener('play',show); v.addEventListener('seeked',show); it.forEach((b,i)=>b.onclick=()=>{if(calm)return;load(v);v.currentTime=i*S+.02;run(v)}); it[0].setAttribute('aria-current',true); }
 // the step that waits
-{ const HOLD=2.93,y=$('yes'),n=$('no'),say=$('say'),by=$('by'),bn=$('bn'),ba=$('ba'),box=$('askclip'); let st='';
+{ const HOLD=2.93,y=$('yes'),n=$('no'),say=$('say'),by=$('by'),bn=$('bn'),ba=$('ba'),box=$('askclip'); let st=''; film1(y,'ask');film1(n,'no');
   const show=(...b)=>[by,bn,ba].forEach(x=>x.hidden=!b.includes(x));
-  box.addEventListener('near',()=>{fill(y,'ask');fill(n,'no');n.poster='';if(calm){y.poster=src('no')+'.jpg'}}); near.observe(box);
-  const wait=()=>{if(st!=='run')return;st='wait';y.pause();say.textContent='The price is corrected. Put it online?';show(by,bn)};
+  const pics=u=>pic(box,src(u.replace('-end',''))+(u.endsWith('-end')?'-end.jpg':'.jpg')), fix=u=>pics(u).then(()=>{y.style.opacity=n.style.opacity=0});
+  box.addEventListener('near',()=>{if(!box.pic)pics(calm?'no':'ask');if(st!=='yes'&&st!=='no'){load(y);load(n)}}); near.observe(box);
+  box.addEventListener('far',()=>{if(st==='run')st='';drop(y);drop(n)});
+  const wait=()=>{if(st!=='run')return;st='wait';y.pause();pics('no');say.textContent='The price is corrected. Put it online?';show(by,bn)};
   const watch=()=>{if(st!=='run')return;y.currentTime>=HOLD-.03?wait():requestAnimationFrame(watch)};
-  const start=()=>{st='run';n.style.opacity=0;say.textContent="She’s working.";show();if(calm)return wait();y.currentTime=0;y.play().then(watch).catch(()=>{y.poster=src('no')+'.jpg';y.removeAttribute('src');y.load();wait()})};
-  const fin=(v,t)=>{let d=false;const f=()=>{if(!d){d=true;show(ba)}};say.textContent=t;show();v.addEventListener('ended',f,{once:true});setTimeout(f,3600)};
-  by.onclick=()=>{st='yes';if(calm||!y.src)y.poster=src('ask')+'-end.jpg';else y.play().catch(()=>{});fin(y,'It’s online, and she carries on with the job.')};
-  bn.onclick=()=>{st='no';if(calm||!y.src)y.poster=src('no')+'-end.jpg';else{n.currentTime=0;n.play().then(()=>n.style.opacity=1).catch(()=>{})}fin(n,'It stays offline. She stops, and your answer goes in the log.')};
+  const start=async()=>{st='run';n.pause();n.style.opacity=0;say.textContent="She’s working.";show();if(calm)return wait();load(y);load(n);y.currentTime=0;pics('ask');if(await run(y))watch();else{fix('no');wait()}};
+  const fin=(v,u,t)=>{let d=false;const f=()=>{if(!d){d=true;show(ba)}};say.textContent=t;show();v.addEventListener('ended',f,{once:true});setTimeout(f,3600);
+    if(calm)return fix(u); run(v).then(ok=>ok?setTimeout(()=>pics(u),1200):fix(u))};
+  by.onclick=()=>{st='yes';load(y);if(!calm&&y.currentTime<HOLD-.1)y.currentTime=HOLD;fin(y,'ask-end','It’s online, and she carries on with the job.')};
+  bn.onclick=()=>{st='no';load(n);if(!calm&&n.currentTime)n.currentTime=0;fin(n,'no-end','It stays offline. She stops, and your answer goes in the log.')};
   ba.onclick=start; box.addEventListener('enter',()=>{if(!st)start()}); seen.observe(box); }
 // the log
-{ const a=$('l1'),b=$('l2'),bt=$('lt'),box=$('logclip'); let bad=false;
-  box.addEventListener('near',()=>{fill(a,'log');fill(b,'tamper');b.poster='';if(calm)a.poster=src('log')+'-end.jpg'}); near.observe(box);
-  let begun=false; box.addEventListener('enter',()=>{if(!begun&&!calm){begun=true;run(a)}}); seen.observe(box);
-  bt.onclick=()=>{ bad=!bad; bt.textContent=bad?'Put it back':'Change one line'; if(calm||!b.src){a.poster=src(bad?'tamper':'log')+'-end.jpg';return} if(bad){b.currentTime=0;b.play().then(()=>b.style.opacity=1).catch(()=>{})}else{b.style.opacity=0;b.pause();a.currentTime=Math.max(0,(a.duration||3)-.05)} }; }
+{ const a=$('l1'),b=$('l2'),bt=$('lt'),box=$('logclip'); let bad=false,begun=false; film1(a,'log');film1(b,'tamper');
+  const pics=(u,last)=>pic(box,src(u)+(last?'-end.jpg':'.jpg')), fix=u=>pics(u,true).then(()=>{a.style.opacity=b.style.opacity=0});
+  box.addEventListener('near',()=>{if(!box.pic)pics('log',calm);if(!begun)load(a);load(b)}); near.observe(box); box.addEventListener('far',()=>{drop(a);drop(b)});
+  a.addEventListener('ended',()=>{if(!bad)pics('log',true)}); b.addEventListener('ended',()=>{if(bad)pics('tamper',true)});
+  box.addEventListener('enter',async()=>{if(!begun&&!calm){begun=true;if(!await run(a))fix('log')}}); seen.observe(box);
+  bt.onclick=async()=>{ bad=!bad; begun=true; bt.textContent=bad?'Put it back':'Change one line'; if(!bad||calm){b.pause();a.pause();return fix(bad?'tamper':'log')} load(b);if(b.currentTime)b.currentTime=0;if(!await run(b))fix('tamper') }; }
 // how often she asks
 const rows=[...$('risk').children], set=v=>rows.forEach((li,i)=>{const w=i===4||i>=v;li.className=w?'wait':'';li.querySelector('b').innerHTML=(w?'Waits for you':'Goes ahead')+'<i></i>'});
 $('modes').onchange=e=>set(+e.target.value); set(2);
