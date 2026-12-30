@@ -96,14 +96,18 @@ let spun = null; // once for each section, also when its note finds room a littl
 function turn() { if (spun === at) return; spun = at; me.classList.remove('hop'); void me.offsetWidth; me.classList.add('hop') }
 // a note never lands on something you can press, watch or type in, and keeps off headings where it can
 const PRESS = 'a,button,input,textarea,select,summary,video[controls],label,[role=button]', seen = e => +getComputedStyle(e).opacity > .1;
+// a part that is still being uncovered can't be found by its place on the screen, so look inside it
+const loading = () => (document.getAnimations ? document.getAnimations() : []).map(a => a.effect && a.effect.target).filter(e => e && e.closest && e.closest('main'));
 function free(easy) { const x0 = tip.offsetLeft - 8, y0 = tip.offsetTop - 10, x1 = x0 + tip.offsetWidth + 16, y1 = y0 + tip.offsetHeight + 16; if (x0 < 0) return false;
+  for (const part of loading()) for (const e of [part, ...part.querySelectorAll('*')]) if (e.matches(PRESS)) { const r = e.getBoundingClientRect(); if (r.width && r.left < x1 && r.right > x0 && r.top < y1 && r.bottom > y0) return false }
   for (let y = y0; y <= y1; y += 13) for (let x = x0; x <= x1; x += 21) for (let e of document.elementsFromPoint(Math.min(x, innerWidth - 2), Math.min(y, innerHeight - 2))) if (e !== host && (e.closest(PRESS) || (e = e.closest(easy ? '[data-daena-clear]' : 'h1,h2,h3,[data-daena-clear]')) && seen(e))) return false; return true }
 function spot(easy) { for (const s of [false, true]) { tip.classList.toggle('side', s); if (free(easy)) return true } }
 function note(easy) { const p = where(), text = p && (p.tip || p.say); if (quiet || !p || told.has(p) || dlg.open || me.classList.contains('off') || document.querySelector('dialog[open]')) return;
   line.textContent = text; if (!spot() && !(easy === true && spot(true))) return; told.add(p); tip.classList.add('on'); me.classList.add('lean'); turn(); stay() }
 function stay() { clearTimeout(gone); gone = setTimeout(hush, 2600 + line.textContent.length*70) }
-let at = null, end = 0; // she speaks a moment after a section arrives, and tries again when the page comes to rest
-function settle() { const p = where(); if (p !== at) { at = p; hush(); rest = setTimeout(() => { note(); if (!quiet && !dlg.open && !tip.classList.contains('on')) turn() }, 380) } clearTimeout(end); end = setTimeout(() => { if (tip.classList.contains('on') && !free(true)) hush(); note(true) }, 520) }
+let at = null, end = 0, late = 0; // she speaks a moment after a section arrives, and tries again when the page comes to rest
+function settle() { const p = where(); if (p !== at) { at = p; hush(); rest = setTimeout(() => { note(); if (!quiet && !dlg.open && !tip.classList.contains('on')) turn() }, 380) } clearTimeout(end); end = setTimeout(() => { if (tip.classList.contains('on') && !free(true)) hush(); note(true) }, 520);
+  clearTimeout(late); late = setTimeout(() => { if (tip.classList.contains('on') && !free(true) && !spot(true)) hush() }, 1100) } // one more look when the section has finished loading
 addEventListener('scroll', settle, {passive:true}); setTimeout(settle, 1400);
 tip.onpointerenter = () => clearTimeout(gone); tip.onpointerleave = stay; tip.addEventListener('focusin', () => clearTimeout(gone)); tip.addEventListener('focusout', stay);
 line.onclick = () => open(me); me.onclick = () => open(me); $('.n').onclick = () => { quiet = true; hush(); try { sessionStorage[KEY] = 'off' } catch {} me.focus({preventScroll:true}) };
