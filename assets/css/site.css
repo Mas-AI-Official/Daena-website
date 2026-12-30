@@ -31,32 +31,25 @@ button:active,.btn:active{transform:scale(.97)}
 :focus-visible{outline:3px solid var(--indigo);outline-offset:3px}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}.mid .row{justify-content:center}
 
-/* the bar: light glass on paper, dark glass over the dark parts */
-.bar{position:fixed;inset:0 0 auto;z-index:30;padding:12px 12px 0;pointer-events:none;--b:rgba(250,246,239,.74);--f:var(--ink);--h:rgba(21,23,28,.08);--e:rgba(21,23,28,.08)}
-.bar.over{--b:rgba(24,21,38,.62);--f:#fff;--h:rgba(255,255,255,.14);--e:rgba(255,255,255,.13)}
-.bar nav{pointer-events:auto;margin:auto;max-width:1200px;border-radius:22px;background:var(--b);color:var(--f);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);box-shadow:inset 0 0 0 1px var(--e);transition:background .35s,color .35s,transform .5s var(--ease)}
-.bar.away nav{transform:translateY(-90px)}.bar.away:focus-within nav{transform:none}
-.top{display:flex;align-items:center;gap:8px;height:60px;padding:0 8px 0 14px}
-.bar a{color:inherit;text-decoration:none}
+/* the bar: the shared MAS-AI menu, on Daena's light glass, dark glass over the dark parts */
+mas-menu{--h:60px;--mm-z:30;--mm-gutter:14px;--mm-bg-light:transparent;--mm-bg-dark:transparent;--mm-fg-light:var(--ink);--mm-go-light:var(--paper);--mm-go:var(--ink);--mm-deep:var(--night);--mm-accent:var(--indigo);
+ top:12px;left:12px;right:12px;max-width:1200px;margin-inline:auto;border-radius:22px;background:rgba(250,246,239,.74);box-shadow:inset 0 0 0 1px rgba(21,23,28,.08);transition:background .35s,transform .5s var(--ease)}
+mas-menu.sc{background:rgba(24,21,38,.62);box-shadow:inset 0 0 0 1px rgba(255,255,255,.13)}
+mas-menu:not(.open){-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%)}
+mas-menu.open{--mm-gutter:24px;top:0;left:0;right:0;max-width:none;border-radius:0;background:var(--paper);transition:none}mas-menu.open.sc{background:var(--night)}
+mas-menu.away:not(.open):not(:focus-within){transform:translateY(-90px)}
+mas-menu a{color:inherit;text-decoration:none}
+mas-menu:not(:defined){position:fixed;z-index:30;display:flex;align-items:center;height:60px;padding:0 14px}mas-menu:not(:defined) [slot=own]{display:none}mas-menu:not(:defined) [slot=go]{font-weight:600}
+[tabindex="-1"]:focus{outline:0}
 .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:1.1875rem;letter-spacing:-.02em;min-height:44px;margin-right:auto}
 .brand img{width:36px;height:36px}
-.links{display:flex;margin-right:6px}.links a{position:relative;font-weight:500;font-size:1rem;padding:12px 13px;border-radius:12px}.links a:hover{background:var(--h)}
-.links a::after{content:"";position:absolute;left:13px;right:13px;bottom:7px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:0 0;transition:transform .45s var(--ease)}.links a[aria-current]::after{transform:none}
-.bar .btn,.bar button{min-height:44px;padding:0 18px;font-size:1rem}
-.bar .btn{background:var(--f);color:var(--paper)}.bar.over .btn{color:var(--ink)}
-.bar .menu{display:none;width:48px;padding:0;background:none;color:inherit}.menu svg{width:22px;height:22px}
-.bar :focus-visible{outline-color:currentColor}
-.sheet{border:0;margin:0;padding:0;width:100%;max-width:none;height:100%;max-height:none;background:var(--paper);color:var(--ink);opacity:0;transition:opacity .25s}
-.sheet.in{opacity:1}.sheet>div{min-height:100%;display:flex;flex-direction:column;padding:12px 12px calc(24px + env(safe-area-inset-bottom))}
-.sheet .top{flex:none}.sheet .menu{display:inline-flex;width:48px;min-height:44px;padding:0;background:none;margin-left:auto}
-.sheet a{color:inherit;text-decoration:none}
-.go{padding:clamp(12px,4svh,36px) 12px 0}.go a{display:flex;align-items:center;gap:18px;font-weight:600;font-size:clamp(1.625rem,4.3svh,2.125rem);letter-spacing:-.03em;line-height:1.1;min-height:52px;padding:clamp(6px,1.3svh,12px) 0;opacity:0;transform:translateY(16px);transition:opacity .5s var(--ease),transform .6s var(--ease)}
-.go a[aria-current]::after{content:"Here";margin-left:auto;white-space:nowrap;font-size:.875rem;font-weight:500;letter-spacing:0;color:var(--dim)}
-.go i{width:20px;height:23px;flex:none;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
-.in .go a{opacity:1;transform:none}
-.sheet .also{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;margin:auto 12px 0;padding-top:20px}.also a{min-height:44px;display:flex;align-items:center;font-size:1.0625rem;color:var(--dim)}
-.sheet .btn{margin:16px 12px 0;color:#fff}
-@media(max-width:940px){.links{display:none}.bar .menu{display:inline-flex}}
+/* the rest of what MAS-AI offers, above the footer and in it */
+.more{background:var(--night);color:#c3bfd0;padding:clamp(36px,4vw,56px) 0 0}.more .wrap{display:grid;gap:4px 24px}.more h2{font-size:1.1875rem;font-weight:600;letter-spacing:-.01em;color:#fff}
+.more ul{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.more a{display:inline-flex;align-items:center;min-height:44px;line-height:1.25;color:#fff;text-decoration:none}.more a:hover{text-decoration:underline;text-underline-offset:4px}.more .all{justify-self:start;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.more .wrap::after{content:"";height:1px;background:rgba(255,255,255,.14);margin-top:20px}
+.foot .fam{grid-column:1/-1;padding-top:24px;border-top:1px solid rgba(255,255,255,.14)}.fam div{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.fam small{display:block;margin-top:8px;font-size:.9375rem;color:#c3bfd0}
+@media(min-width:821px){.more ul{grid-template-columns:repeat(4,auto);justify-content:space-between}.fam div{display:flex;flex-wrap:wrap;gap:0 36px}}
+.slide .alsofrom{margin-top:20px;font-size:1rem;color:var(--dim);max-width:44em;text-wrap:pretty}.slide .alsofrom a{color:var(--ink)}
 
 .foot{background:var(--night);color:#c3bfd0;padding:clamp(48px,5vw,80px) 0 calc(36px + env(safe-area-inset-bottom))}
 .foot .wrap{display:grid;grid-template-columns:1fr 1fr;gap:36px 24px}.foot a{color:#fff;text-decoration:none}.foot nav a{display:flex;align-items:center;min-height:44px}.foot a:hover{text-decoration:underline;text-underline-offset:4px}
