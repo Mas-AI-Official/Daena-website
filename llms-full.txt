@@ -2,7 +2,7 @@
 
 > Daena is an AI workspace for founders and small teams, made by MAS-AI Technologies Inc. (Canada). She reads and edits files, searches, writes and runs commands on the AI models you choose, and waits for a person's yes before anything that can't be undone.
 
-State: private preview. There is no public download, sign-up or price. Demos are given on a call.
+State: private preview. There is no public download, sign-up page or public price. Some customers pay and others are trying her out; the site does not name them. Demos are given on a call.
 
 ## What she does
 - Reads, searches and edits files in a project folder, and reads its AGENTS.md, CLAUDE.md or GEMINI.md first.
