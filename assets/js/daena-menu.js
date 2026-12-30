@@ -1,8 +1,8 @@
 /* Daena's own touches on the shared MAS-AI menu (assets/menu/mas-menu.js, used as it comes) */
 customElements.whenDefined('mas-menu').then(()=>{
 const menu=document.getElementById('bar'),r=menu&&menu.shadowRoot;if(!r)return;
-// the first drop-down also holds Daena's other pages, so it isn't only "On this page"
-for(const b of [r.querySelector('nav [data-k=own]'),r.querySelector('[aria-controls=f-own]')])if(b)b.textContent='This site';
+// the menu file fixes the bar's place and background itself, so Daena's glass (colours in the page's own styles) is set from in here
+const css=document.createElement('style');css.textContent=':host{inset:12px 12px auto!important;max-width:1200px!important;margin:0 auto!important;background:var(--glass)!important;transform:var(--lift,none)!important}:host(.open){inset:0 0 auto!important;max-width:none!important;transform:none!important}';r.append(css);
 // mark the page you're on
 const here=location.pathname.replace(/\/$/,'/index.html').split('/').pop();
 r.querySelectorAll('.own a').forEach(a=>{const h=a.getAttribute('href');if(h[0]!=='#'&&h===here){a.setAttribute('aria-current','page');a.style.textDecoration='underline';a.style.textUnderlineOffset='5px'}});
