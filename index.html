@@ -120,7 +120,7 @@ mas-menu:not(:defined){position:fixed;z-index:30;display:flex;align-items:center
 .more ul{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.more a{display:inline-flex;align-items:center;min-height:44px;line-height:1.25;color:#fff;text-decoration:none}.more a:hover{text-decoration:underline;text-underline-offset:4px}.more .all{justify-self:start;font-weight:600;text-decoration:underline;text-underline-offset:4px}
 .more .wrap::after{content:"";height:1px;background:rgba(255,255,255,.14);margin-top:20px}
 .foot .fam{grid-column:1/-1;padding-top:24px;border-top:1px solid rgba(255,255,255,.14)}.fam div{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.fam small{display:block;margin-top:8px;font-size:.9375rem;color:#c3bfd0}
-@media(min-width:821px){.more ul{grid-template-columns:repeat(4,auto);justify-content:space-between}.fam div{display:flex;flex-wrap:wrap;gap:0 36px}}
+@media(min-width:821px){.more ul{grid-template-columns:repeat(4,1fr)}.fam div{display:flex;flex-wrap:wrap;gap:0 36px}}
 .slide .alsofrom{margin-top:20px;font-size:1rem;color:var(--dim);max-width:44em;text-wrap:pretty}.slide .alsofrom a{color:var(--ink)}
 
 /* opening */
@@ -361,7 +361,7 @@ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches, TALL=innerHei
 // menu
 const bar=$('bar');
 // "Ten departments" is a moment inside the film, so go to that moment
-const jump=h=>{const f=$('film');scrollTo({top:h==='#film'?f.offsetTop+.57*(f.offsetHeight-innerHeight)-.0*innerHeight:$(h.slice(1)).getBoundingClientRect().top+scrollY-(h==='#top'?0:72),behavior:calm?'auto':'smooth'})};
+const jump=h=>{const f=$('film');scrollTo({top:h==='#film'?f.offsetTop+.57*(f.offsetHeight-innerHeight)-.0*innerHeight:$(h.slice(1)).getBoundingClientRect().top+scrollY-(h==='#top'?0:88),behavior:calm?'auto':'smooth'})};
 self.daenaJump=jump;
 const darks=[...document.querySelectorAll('.night,.more,.foot')];
 let was=0;const track=()=>{const y=42,f=film.getBoundingClientRect(),q=-f.top/(f.height-innerHeight);if(Math.abs(scrollY-was)>6){bar.classList.toggle('away',scrollY>was&&q>.06&&q<.8&&!bar.shadowRoot?.querySelector('[aria-expanded=true]'));was=scrollY}if(q>=.8||q<.02)bar.classList.remove('away');const dark=darks.some(d=>{const r=d.getBoundingClientRect();return r.top<y&&r.bottom>y})||(cur>8.3&&film.getBoundingClientRect().bottom>y&&scrollY>innerHeight);bar.classList.toggle('sc',dark);bar.classList.toggle('light',!dark)};

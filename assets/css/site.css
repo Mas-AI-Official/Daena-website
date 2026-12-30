@@ -48,7 +48,7 @@ mas-menu:not(:defined){position:fixed;z-index:30;display:flex;align-items:center
 .more ul{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.more a{display:inline-flex;align-items:center;min-height:44px;line-height:1.25;color:#fff;text-decoration:none}.more a:hover{text-decoration:underline;text-underline-offset:4px}.more .all{justify-self:start;font-weight:600;text-decoration:underline;text-underline-offset:4px}
 .more .wrap::after{content:"";height:1px;background:rgba(255,255,255,.14);margin-top:20px}
 .foot .fam{grid-column:1/-1;padding-top:24px;border-top:1px solid rgba(255,255,255,.14)}.fam div{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.fam small{display:block;margin-top:8px;font-size:.9375rem;color:#c3bfd0}
-@media(min-width:821px){.more ul{grid-template-columns:repeat(4,auto);justify-content:space-between}.fam div{display:flex;flex-wrap:wrap;gap:0 36px}}
+@media(min-width:821px){.more ul{grid-template-columns:repeat(4,1fr)}.fam div{display:flex;flex-wrap:wrap;gap:0 36px}}
 .slide .alsofrom{margin-top:20px;font-size:1rem;color:var(--dim);max-width:44em;text-wrap:pretty}.slide .alsofrom a{color:var(--ink)}
 
 .foot{background:var(--night);color:#c3bfd0;padding:clamp(48px,5vw,80px) 0 calc(36px + env(safe-area-inset-bottom))}
