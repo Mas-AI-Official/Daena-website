@@ -45,7 +45,7 @@ mas-menu:not(:defined){position:fixed;z-index:30;display:flex;align-items:center
 .brand img{width:36px;height:36px}
 /* the rest of what MAS-AI offers, above the footer and in it */
 .more{background:var(--night);color:#c3bfd0;padding:clamp(36px,4vw,56px) 0 0}.more .wrap{display:grid;gap:4px 24px}.more h2{font-size:1.1875rem;font-weight:600;letter-spacing:-.01em;color:#fff}
-.more ul{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.more a{display:inline-flex;align-items:center;min-height:44px;line-height:1.25;color:#fff;text-decoration:none}.more a:hover{text-decoration:underline;text-underline-offset:4px}.more .all{justify-self:start;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.more ul{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.more a{display:inline-flex;align-items:center;min-height:44px;padding:5px 0;line-height:1.25;color:#fff;text-decoration:none}.more a:hover{text-decoration:underline;text-underline-offset:4px}.more .all{justify-self:start;font-weight:600;text-decoration:underline;text-underline-offset:4px}
 .more .wrap::after{content:"";height:1px;background:rgba(255,255,255,.14);margin-top:20px}
 .foot .fam{grid-column:1/-1;padding-top:24px;border-top:1px solid rgba(255,255,255,.14)}.fam div{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.fam small{display:block;margin-top:8px;font-size:.9375rem;color:#c3bfd0}
 @media(min-width:821px){.more ul{grid-template-columns:repeat(4,1fr)}.fam div{display:flex;flex-wrap:wrap;gap:0 36px}}
