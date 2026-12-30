@@ -92,7 +92,8 @@ try { quiet ||= sessionStorage[KEY] === 'off' } catch {}
 $('.me img').src = new URL(data.mark || (light ? 'mark-light.png' : 'mark.png'), here);
 function hush() { clearTimeout(gone); clearTimeout(rest); tip.classList.remove('on'); me.classList.remove('lean') }
 // the D turns over like a tile when a section arrives, and leans toward the note while it is up
-function turn() { me.classList.remove('hop'); void me.offsetWidth; me.classList.add('hop') }
+let spun = null; // once for each section, also when its note finds room a little later
+function turn() { if (spun === at) return; spun = at; me.classList.remove('hop'); void me.offsetWidth; me.classList.add('hop') }
 // a note never lands on something you can press, watch or type in, and keeps off headings where it can
 const PRESS = 'a,button,input,textarea,select,summary,video[controls],label,[role=button]', seen = e => +getComputedStyle(e).opacity > .1;
 function free(easy) { const x0 = tip.offsetLeft - 8, y0 = tip.offsetTop - 10, x1 = x0 + tip.offsetWidth + 16, y1 = y0 + tip.offsetHeight + 16; if (x0 < 0) return false;
