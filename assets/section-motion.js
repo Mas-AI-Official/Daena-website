@@ -18,9 +18,10 @@ self.sectionMotion = (() => {
   const show = p => { if (p.off) { p.el.style.opacity = p.was; p.off = false; } };
   const hide = p => { if (!p.off) { p.was = p.el.style.opacity; p.el.style.opacity = 0; p.off = true; } };
   function play(p, n) {
-    show(p); const el = p.el, time = (ms, easing) => ({duration: speed > 3 ? ms * .6 : ms, easing, delay: n * STEP, fill: 'backwards'});
-    if (p.kind === 'words') { el.animate({opacity: [0, 1]}, time(SETTLE / 2, 'linear')); el.animate({translate: [`${-FROM}px 0`, '0 0']}, time(SETTLE, 'cubic-bezier(.22,1,.36,1)')); }
-    else el.animate({clipPath: [`inset(${-SPACE}px ${el.offsetWidth}px ${-SPACE}px 0px)`, `inset(${-SPACE}px ${-SPACE}px ${-SPACE}px ${-SPACE}px)`]}, time(UNCOVER, 'cubic-bezier(.3,.2,.1,1)'));
+    show(p); const el = p.el, runs = [], time = (ms, easing) => ({duration: speed > 3 ? ms * .6 : ms, easing, delay: n * STEP, fill: 'backwards'});
+    if (p.kind === 'words') { runs.push(el.animate({opacity: [0, 1]}, time(SETTLE / 2, 'linear')), el.animate({translate: [`${-FROM}px 0`, '0 0']}, time(SETTLE, 'cubic-bezier(.22,1,.36,1)'))); }
+    else runs.push(el.animate({clipPath: [`inset(${-SPACE}px ${el.offsetWidth}px ${-SPACE}px 0px)`, `inset(${-SPACE}px ${-SPACE}px ${-SPACE}px ${-SPACE}px)`]}, time(UNCOVER, 'cubic-bezier(.3,.2,.1,1)')));
+    setTimeout(() => runs.forEach(a => { if (a && a.playState !== 'finished') a.cancel(); }), UNCOVER + n * STEP + 800); // a phone that never runs it still shows the part
   }
   function finish(root = document) { list = list.filter(p => { if (root !== document && !root.contains(p.el)) return true; show(p); return false; }); }
 
@@ -61,7 +62,8 @@ self.sectionMotion = (() => {
   const jumps = () => { jump = now() + 1500; }, byHand = () => { jump = 0; };
   addEventListener('click', jumps, true); addEventListener('popstate', jumps);
   for (const e of ['wheel', 'touchmove', 'keydown']) addEventListener(e, byHand, {passive: true, capture: true});
-  addEventListener('scroll', ask, {passive: true}); addEventListener('resize', ask);
+  addEventListener('scroll', ask, {passive: true}); addEventListener('resize', ask); addEventListener('pageshow', ask);
+  if (self.ResizeObserver) new ResizeObserver(ask).observe(document.documentElement); // something above opened or closed, and moved the rest without a scroll
   addEventListener('focusin', e => { list = list.filter(p => !p.el.contains(e.target) || void show(p)); }); // the keyboard got there first
   addEventListener('beforeprint', () => finish());
   const api = {scan, tick: safe, finish, own: false};
