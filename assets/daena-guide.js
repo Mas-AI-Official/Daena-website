@@ -89,7 +89,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-daen
 let still; addEventListener('scroll', () => { if (!dlg.open || small.matches) return; clearTimeout(still); still = setTimeout(() => { const p = where(); if (p !== place && dlg.classList.contains('in') && !asked) { tell(p); ripple() } else if (p !== place) { place = p; asked = false } }, 260) }, {passive:true});
 
 // her corner: the avatar, and one short note as each section comes into view
-const me = $('.me'), tip = $('.tip'), line = $('.t'), told = new Set, KEY = 'daena-notes'; let quiet = data.notes === false, gone = 0, rest = 0, shown = 0;
+const me = $('.me'), tip = $('.tip'), line = $('.t'), told = new Set, KEY = 'daena-notes'; let quiet = data.notes === false, gone = 0, rest = 0, shown = 0, moved = 0; const brief = new Set;
 try { quiet ||= sessionStorage[KEY] === 'off' } catch {}
 $('.me img').src = new URL(data.mark || (light ? 'mark-light.png' : 'mark.png'), here);
 function hush() { clearTimeout(gone); clearTimeout(rest); tip.classList.remove('on'); me.classList.remove('lean') }
@@ -104,15 +104,15 @@ function free(easy) { const x0 = tip.offsetLeft - 8, y0 = tip.offsetTop - 10, x1
   for (const part of loading()) for (const e of [part, ...part.querySelectorAll('*')]) if (e.matches(PRESS)) { const r = e.getBoundingClientRect(); if (r.width && r.left < x1 && r.right > x0 && r.top < y1 && r.bottom > y0) return false }
   for (let y = y0; y <= y1; y += 13) for (let x = x0; x <= x1; x += 21) for (let e of document.elementsFromPoint(Math.min(x, innerWidth - 2), Math.min(y, innerHeight - 2))) if (e !== host && (e.closest(PRESS) || (e = e.closest(easy ? '[data-daena-clear]' : 'h1,h2,h3,[data-daena-clear]')) && seen(e))) return false; return true }
 function spot(easy) { for (const s of [false, true]) { tip.classList.toggle('side', s); if (free(easy)) return true } }
-function note(easy) { const p = where(), text = p && (p.tip || p.say); if (quiet || !p || told.has(p) || dlg.open || me.classList.contains('off') || document.querySelector('dialog[open]')) return;
+function note(easy) { const p = where(), text = p && (p.tip || p.say); if (quiet || !p || told.has(p) || brief.has(p) && performance.now() - moved < 1000 || dlg.open || me.classList.contains('off') || document.querySelector('dialog[open]')) return;
   line.textContent = text; if (!spot() && !(easy === true && spot(true))) return; told.add(p); shown = performance.now(); tip.classList.remove('quick'); tip.classList.add('on'); me.classList.add('lean'); turn(); stay() }
 function stay() { clearTimeout(gone); gone = setTimeout(hush, 2600 + line.textContent.length*70) }
-// while the page scrolls under an open note, it leaves before it reaches something you can press, and comes back later if you had no time to read it
+// while the page scrolls under an open note, it leaves before it reaches something you can press. If you had no time to read it, it comes back once, when the page has been still for a second
 function giveWay() { if (!tip.classList.contains('on')) return; const x = tip.getBoundingClientRect();
-  for (const e of document.querySelectorAll(PRESS)) { const r = e.getBoundingClientRect(); if (r.width && r.left < x.right && r.right > x.left && r.top < x.bottom + 16 && r.bottom > x.top - 16 && seen(e)) { if (performance.now() - shown < 1200) told.delete(at); tip.classList.add('quick'); return hush() } } }
+  for (const e of document.querySelectorAll(PRESS)) { const r = e.getBoundingClientRect(); if (r.width && r.left < x.right && r.right > x.left && r.top < x.bottom + 16 && r.bottom > x.top - 16 && seen(e)) { if (performance.now() - shown < 1200 && !brief.has(at)) { brief.add(at); told.delete(at) } tip.classList.add('quick'); return hush() } } }
 let at = null, end = 0, late = 0; // she speaks a moment after a section arrives, and tries again when the page comes to rest
-function settle() { giveWay(); const p = where(); if (p !== at) { at = p; hush(); rest = setTimeout(() => { note(); if (!quiet && !dlg.open && !tip.classList.contains('on')) turn() }, 380) } clearTimeout(end); end = setTimeout(() => { if (tip.classList.contains('on') && !free(true)) hush(); note(true) }, 520);
-  clearTimeout(late); late = setTimeout(() => { if (tip.classList.contains('on') && !free(true) && !spot(true)) hush() }, 1100) } // one more look when the section has finished loading
+function settle() { moved = performance.now(); giveWay(); const p = where(); if (p !== at) { at = p; hush(); rest = setTimeout(() => { note(); if (!quiet && !dlg.open && !tip.classList.contains('on')) turn() }, 380) } clearTimeout(end); end = setTimeout(() => { if (tip.classList.contains('on') && !free(true)) hush(); note(true) }, 520);
+  clearTimeout(late); late = setTimeout(() => { if (brief.has(at)) note(true); if (tip.classList.contains('on') && !free(true) && !spot(true)) hush() }, 1100) } // one more look when the section has finished loading
 addEventListener('scroll', settle, {passive:true}); setTimeout(settle, 1400);
 tip.onpointerenter = () => clearTimeout(gone); tip.onpointerleave = stay; tip.addEventListener('focusin', () => clearTimeout(gone)); tip.addEventListener('focusout', stay);
 line.onclick = () => open(me); me.onclick = () => open(me); $('.n').onclick = () => { quiet = true; hush(); try { sessionStorage[KEY] = 'off' } catch {} me.focus({preventScroll:true}) };
