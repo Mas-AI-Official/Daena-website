@@ -41,7 +41,7 @@ The first Daena (versions up to 3.7) was built around rules and approvals. In Oc
 MAS-AI Technologies Inc. was incorporated in Canada in January 2026. Founder: Masoud Masoori.
 
 ## Pages
-- [Home](https://daena.mas-ai.co/): what she does, how she asks, models, films
+- [Home](https://daena.mas-ai.co/): what she does, how she asks, models, film
 - [Docs](https://daena.mas-ai.co/docs.html): every idea in the app, and common questions
 - [What's new](https://daena.mas-ai.co/whats-new.html)
 - [Origin](https://daena.mas-ai.co/origin.html): why Daena was built twice

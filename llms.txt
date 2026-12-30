@@ -29,7 +29,7 @@ No single provider is required.
 - Security checks only read, and only run against targets the user has declared.
 
 ## Pages
-- [Home](https://daena.mas-ai.co/): what she does, how she asks, models, films
+- [Home](https://daena.mas-ai.co/): what she does, how she asks, models, film
 - [Docs](https://daena.mas-ai.co/docs.html): every idea in the app, and common questions
 - [What's new](https://daena.mas-ai.co/whats-new.html)
 - [Origin](https://daena.mas-ai.co/origin.html): why Daena was built twice

@@ -70,7 +70,7 @@
  ]
 }</script>
 <style>
-@font-face{font-family:Plex;src:url(assets/plex.woff2) format("woff2");font-weight:100 700;font-display:swap}
+@font-face{font-family:"Daena Text";src:url(assets/text.woff2) format("woff2");font-weight:100 700;font-display:swap}
 :root{color-scheme:light;
  --paper:#f4ede2;--card:#ebe2d4;--ink:#15171c;--dim:#5b564d;--line:#d9cfbf;--night:#0c0a15;--indigo:#1f55f5;
  --display:clamp(3.25rem,1.6rem + 6.6vw,7rem);      /* one per page */
@@ -81,7 +81,7 @@
  --gutter:clamp(24px,5vw,72px);--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:88px;scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.5 Plex,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.5 "Daena Text",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p,ul,figure,fieldset{margin:0;padding:0}ul{list-style:none}
 h1,h2,h3{font-weight:600;text-wrap:balance}
 h1{font-size:var(--display);line-height:.98;letter-spacing:-.045em}
@@ -94,12 +94,13 @@ h1+.lead,.statement+.lead{margin-top:20px}.heading+.lead{margin-top:12px}
 section{margin-top:var(--gap)}
 small,figcaption{font-size:.875rem;line-height:1.45;color:var(--dim)}
 [hidden]{display:none!important}
-button,.btn{font:600 1.0625rem/1 Plex,system-ui,sans-serif;min-height:52px;padding:0 26px;border:0;border-radius:99px;display:inline-flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background .2s,transform .3s var(--ease);-webkit-tap-highlight-color:transparent}
+button,.btn{font:600 1.0625rem/1 "Daena Text",system-ui,sans-serif;min-height:52px;padding:0 26px;border:0;border-radius:99px;display:inline-flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background .2s,transform .3s var(--ease);-webkit-tap-highlight-color:transparent}
 button:active,.btn:active{transform:scale(.97)}
 .dark{background:var(--ink);color:#fff}.dark:hover{background:#33363e}
 .soft{background:rgba(21,23,28,.09);color:var(--ink)}.soft:hover{background:rgba(21,23,28,.16)}
 .yes{background:#087a47;color:#fff}.yes:hover{background:#06643a}
 :focus-visible{outline:3px solid var(--indigo);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;z-index:99;background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px}.skip:focus{left:8px}.only-heard{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}.mid .row{justify-content:center}
 
 /* the bar: light glass on paper, dark glass over the dark parts */
@@ -225,11 +226,11 @@ figcaption{margin-top:14px}
 @media(min-width:821px){.why li>*{grid-template-columns:34px 5fr 7fr 24px;gap:24px;padding:28px 0}.why p{grid-column:3;grid-row:1}.why svg{grid-column:4}}
 
 .films{margin-top:var(--gap)}
-.two{display:grid;gap:36px 24px;margin-top:clamp(32px,4vw,56px)}
+.two{display:grid;gap:24px clamp(32px,4vw,64px);align-items:center;margin-top:clamp(32px,4vw,56px)}
 .two video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:20px;background:#000;object-fit:cover}
 .vid{position:relative}.vid button{position:absolute;inset:0;margin:auto;width:76px;height:76px;padding:0;background:rgba(250,246,239,.94);color:var(--ink);box-shadow:0 8px 30px rgba(0,0,0,.35)}.vid button svg{width:30px;height:30px}.vid button:hover{transform:scale(1.06)}.vid.on button{display:none}
 .two figcaption{color:#fff;font-size:1.0625rem}.two span{color:#c3bfd0}
-@media(min-width:821px){.two{grid-template-columns:1fr 1fr}}
+@media(min-width:821px){.two{grid-template-columns:7fr 4fr}}
 .end{padding-bottom:0;overflow:hidden}
 .end img{display:block;width:100%;aspect-ratio:2.2;object-fit:cover;object-position:50% 12%;margin-top:clamp(8px,1vw,20px);-webkit-mask:linear-gradient(transparent,#000 26%);mask:linear-gradient(transparent,#000 26%)}
 @media(max-width:820px){.end img{aspect-ratio:1/1.02;object-position:50% 14%}}
@@ -244,26 +245,27 @@ figcaption{margin-top:14px}
 #dlg button{position:absolute;right:10px;top:10px;min-height:44px;padding:0 18px;background:rgba(255,255,255,.94);color:var(--ink);z-index:1}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.why li:not(.in) i{transform:none}*{transition:none!important}.film{height:auto}.stick{position:relative}}
 .ask-form{max-width:34rem;margin:32px auto 0;text-align:left;display:grid;gap:14px}.ask-form label{display:grid;gap:7px;font-weight:600;font-size:1rem}.ask-form small{font-size:1rem;font-weight:400}
-.ask-form input,.ask-form textarea{font:400 1.0625rem/1.45 Plex,system-ui,sans-serif;color:var(--ink);background:#fffaf2;border:1px solid #8d8577;border-radius:16px;padding:14px 16px;width:100%;min-height:52px}.ask-form textarea{min-height:112px;resize:vertical}
+.ask-form input,.ask-form textarea{font:400 1.0625rem/1.45 "Daena Text",system-ui,sans-serif;color:var(--ink);background:#fffaf2;border:1px solid #8d8577;border-radius:16px;padding:14px 16px;width:100%;min-height:52px}.ask-form textarea{min-height:112px;resize:vertical}
 .ask-form button{margin-top:6px}.ask-form p{text-align:center;color:var(--dim)}.ask-form .no{color:#b01515}.ask-form .ok{color:#087a47}.ask-form p a{color:var(--ink)}
 @media(min-width:560px){.ask-form .half{display:grid;grid-template-columns:1fr 1fr;gap:14px}}@media(max-width:559px){.ask-form .half{display:grid;gap:14px}}
 </style>
 </head>
 <body>
+<a class="skip" href="#top">Skip to content</a>
 <header class="bar" id="bar"><nav aria-label="Main"><div class="top">
   <a class="brand" href="#top"><img src="assets/mark-light.png" alt="">Daena</a>
-  <div class="links" id="links"><a href="#work">What she does</a><a href="#ask">When she asks</a><a href="#why">What’s different</a><a href="#films">Films</a></div>
+  <div class="links" id="links"><a href="#work">What she does</a><a href="#ask">When she asks</a><a href="#why">What’s different</a><a href="#films">Film</a></div>
   <a class="btn" href="#demo">Bring her a task</a>
-  <button class="menu" id="menu" type="button" aria-label="Menu"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7.5h16"/><path d="M3 14.5h16"/></svg></button>
+  <button class="menu" id="menu" type="button" aria-label="Menu" aria-haspopup="dialog"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7.5h16"/><path d="M3 14.5h16"/></svg></button>
 </div></nav></header>
 <dialog class="sheet" id="sheet" aria-label="Menu"><div>
   <div class="top"><a class="brand" href="#top"><img src="assets/mark-light.png" alt="">Daena</a><button class="menu" id="shutmenu" type="button" autofocus aria-label="Close menu"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4.5 4.5l13 13M17.5 4.5l-13 13"/></svg></button></div>
-  <nav class="go" aria-label="On this page"><a href="#film"><i style="background:#1f55f5"></i>Her departments</a><a href="#meet"><i style="background:#0d9fb5"></i>Meet Daena</a><a href="#work"><i style="background:#6a3ff0"></i>How she plans</a><a href="#hands"><i style="background:#0a9d5c"></i>What she does</a><a href="#ask"><i style="background:#e62b2b"></i>When she asks</a><a href="#log"><i style="background:#ffb400"></i>Her log</a><a href="#why"><i style="background:#ff6207"></i>What’s different</a><a href="#films"><i style="background:#c53ce0"></i>Films</a></nav>
+  <nav class="go" aria-label="On this page"><a href="#film"><i style="background:#1f55f5"></i>Her departments</a><a href="#meet"><i style="background:#0d9fb5"></i>Meet Daena</a><a href="#work"><i style="background:#6a3ff0"></i>How she plans</a><a href="#hands"><i style="background:#0a9d5c"></i>What she does</a><a href="#ask"><i style="background:#e62b2b"></i>When she asks</a><a href="#log"><i style="background:#ffb400"></i>Her log</a><a href="#why"><i style="background:#ff6207"></i>What’s different</a><a href="#films"><i style="background:#c53ce0"></i>Film</a></nav>
   <nav class="also" aria-label="More pages"><a href="docs.html">Docs</a><a href="whats-new.html">What’s new</a><a href="origin.html">Her story</a><a href="funding.html">Investors</a></nav>
   <a class="btn dark" href="#demo">Bring her a task</a>
 </div></dialog>
 
-<main id="top">
+<main id="top" tabindex="-1">
 <section class="hero mid"><div class="wrap">
   <h1>Get it done without doing it&nbsp;yourself.</h1>
   <p class="lead">Daena is an AI for small teams. She works in your files, on the web and on your command line, and asks before she deletes anything or puts it&nbsp;online.</p>
@@ -273,6 +275,7 @@ figcaption{margin-top:14px}
 <section class="film" id="film" aria-label="Daena’s ten departments"><div class="stick">
   <canvas id="c" role="img" aria-label="Coloured tiles spiral out from the centre, settle into ten departments around a dark centre, then turn over to show Daena's emblem"></canvas>
   <div class="fade" id="fade"></div>
+  <p class="only-heard">Daena’s ten departments are Engineering, Product, Marketing, Sales, Finance, Operations, Research, Legal, Skills and Security.</p>
   <ul class="map" id="map"><li><h2>Ten departments.</h2></li><li><b>Engineering</b></li><li><b>Product</b></li><li><b>Marketing</b></li><li><b>Sales</b></li><li><b>Finance</b></li><li><b>Operations</b></li><li><b>Research</b></li><li><b>Legal</b></li><li><b>Skills</b></li><li><b>Security</b></li></ul>
   <p class="one statement" id="one" data-daena-clear>You only need to ask&nbsp;Daena.</p>
 </div></section>
@@ -319,7 +322,7 @@ figcaption{margin-top:14px}
 <section class="wrap dial" id="dial">
   <div data-enter="words"><h2 class="heading">You set how often she asks.</h2><p class="lead">Want fewer questions? Choose Unleashed. In a company, start with Governed.</p></div>
   <div data-enter="words"><fieldset class="seg" id="modes"><legend>How often she asks</legend><label><input type="radio" name="m" value="3"><span>Unleashed</span></label><label><input type="radio" name="m" value="2" checked><span>Balanced</span></label><label><input type="radio" name="m" value="1"><span>Governed</span></label></fieldset>
-  <ul class="risk" id="risk"><li>Low risk<b></b></li><li>Medium risk<b></b></li><li>High risk<b></b></li><li>Critical<b></b></li><li>Can’t be undone<b></b></li></ul></div>
+  <ul class="risk" id="risk" aria-live="polite"><li>Low risk<b></b></li><li>Medium risk<b></b></li><li>High risk<b></b></li><li>Critical<b></b></li><li>Can’t be undone<b></b></li></ul></div>
 </section>
 
 <section class="wide full" id="log"><div class="wrap words mid" data-enter="words"><h2 class="statement">Check what she did, line by&nbsp;line.</h2><p class="lead">Edit an old line in her log, and every line after it stops matching. Try&nbsp;it.</p></div>
@@ -343,23 +346,25 @@ figcaption{margin-top:14px}
   <li><a href="#keep"><i style="background:#6a3ff0"></i><h3>Keep your chats.</h3><p>They’re saved on your computer, along with her memory.</p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a></li></ul></section>
 
 <section class="night films" id="films"><div class="wrap"><h2 class="heading" data-enter="words">Rather watch&nbsp;first?</h2>
-  <div class="two" data-enter="show"><figure><div class="vid"><video playsinline preload="none" src="videos/daena-in-action.mp4" poster="videos/daena-in-action-poster.jpg"></video><button type="button" aria-label="Play Daena in Action"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8A.8.8 0 0 0 8 5.2z"/></svg></button></div><figcaption>Daena in Action <span>1:10</span></figcaption></figure>
-  <figure><div class="vid"><video playsinline preload="none" src="videos/daena_intro.mp4" poster="videos/how-daena-works-poster.jpg"></video><button type="button" aria-label="Play How Daena Works"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8A.8.8 0 0 0 8 5.2z"/></svg></button></div><figcaption>How Daena Works <span>4:38</span></figcaption></figure></div></div></section>
+  <div class="two" data-enter="show"><figure><div class="vid"><video playsinline preload="none" src="videos/daena-in-action.mp4" poster="videos/daena-in-action-poster.jpg"></video><button type="button" aria-label="Play Daena in Action"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8A.8.8 0 0 0 8 5.2z"/></svg></button></div><figcaption>Daena in Action <span>1:10, nobody speaks</span></figcaption></figure>
+  <p class="lead">This is an earlier version of her app. You’ll see a chat, the approvals page, the log, her skills, the models she can use, and the settings.</p>
+</div></div></section>
 
-<section class="end mid" id="demo"><div class="wrap"><h2 class="statement">What would you give her&nbsp;first?</h2><p class="lead">Pick the task that keeps slipping down your list. She’s in private preview, with no price yet, so we’ll try it together on a&nbsp;call.</p><form class="ask-form" id="demoForm" action="mailto:masoud.masoori@mas-ai.co" method="post" enctype="text/plain" novalidate>
-  <div class="half"><label>Your name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label></div>
-  <label>Which task?<textarea name="message" required></textarea></label>
-  <button class="dark" type="submit">Send my task</button>
-  <p class="said" role="status"></p><p>Your message goes to Masoud Masoori, who built her. Or <a href="https://calendly.com/masoud-masoori-mas-ai/30min">pick a time yourself</a>.</p>
+<section class="end mid" id="demo"><div class="wrap"><h2 class="statement">What would you give her&nbsp;first?</h2><p class="lead">Pick the task that keeps slipping down your list. She’s in private preview, with no price yet, so we’ll try it together on a&nbsp;call.</p><form class="ask-form" id="demoForm" aria-describedby="formNote" action="mailto:masoud.masoori@mas-ai.co" method="post" enctype="text/plain" novalidate>
+  <div class="half"><label>Your name<input aria-describedby="said" name="name" autocomplete="name" required></label><label>Your email<input aria-describedby="said" name="email" type="email" autocomplete="email" required></label></div>
+  <label>Which task?<textarea name="message" aria-describedby="said" required></textarea></label>
+  <p id="formNote">Please fill in all three. The button opens your email app, and nothing is sent until you press Send there. We use your details only to answer you. <a href="privacy-policy.html">Read how</a>.</p>
+  <button class="dark" type="submit">Write the email</button>
+  <p class="said" id="said" role="status"></p><p>Your message goes to Masoud Masoori, who built her. Or <a href="https://calendly.com/masoud-masoori-mas-ai/30min">pick a time yourself</a> on Calendly.</p>
 </form></div><img src="assets/story/end.jpg" alt="" loading="lazy"></section>
 </main>
 <footer class="foot"><div class="wrap"><a class="brand" href="#top"><img src="assets/mark-light.png" alt="">Daena</a>
-  <nav aria-label="Daena"><h2>Daena</h2><a href="#hands">What she does</a><a href="#ask">When she asks</a><a href="#why">What’s different</a><a href="#films">Films</a></nav>
+  <nav aria-label="Daena"><h2>Daena</h2><a href="#hands">What she does</a><a href="#ask">When she asks</a><a href="#why">What’s different</a><a href="#films">Film</a></nav>
   <nav aria-label="Learn more"><h2>Learn more</h2><a href="docs.html">Docs</a><a href="whats-new.html">What’s new</a><a href="origin.html">Her story</a></nav>
-  <nav aria-label="Company"><h2>Company</h2><a href="funding.html">Investors</a><a href="terms-of-service.html">Terms</a><a href="privacy-policy.html">Privacy</a><a href="https://mas-ai.co/">MAS-AI</a></nav>
+  <nav aria-label="Company"><h2>Company</h2><a href="funding.html">Investors</a><a href="terms-of-service.html">Terms</a><a href="privacy-policy.html">Privacy</a><a href="accessibility.html">Accessibility</a><a href="https://mas-ai.co/">MAS-AI</a></nav>
   <p class="made" data-daena-clear><img src="assets/mas-ai-logo.webp" alt="" width="28" height="32" loading="lazy"><span>Daena is made by MAS-AI. We build automation for companies, and we’re building Daena for that work. Need something set up for your team? Tell us the job at <a href="https://mas-ai.co/">mas-ai.co</a>.</span></p></div></footer>
-<dialog id="dlg" aria-label="The film"><button type="button" id="shut">Close</button><video id="big" src="assets/story/film.mp4" controls muted playsinline preload="none"></video></dialog>
-<script type="application/json" id="daena-guide">{"note": "Prepared answers, not the live app.", "places": [{"at": "#top", "say": "Hi, I’m Daena. Give me a job and you can watch how I do it.", "tip": "Hi, I’m Daena. Scroll, and I’ll show you what I can take off your hands."}, {"at": "#film", "say": "Each colour is one of my departments. You ask me, and I work in all ten.", "ask": [{"q": "What are the ten?", "a": "Engineering, Product, Marketing, Sales, Finance, Operations, Research, Legal, Skills and Security. Each one has its own chat.", "go": "#app", "label": "See them in the app"}], "tip": "Ten departments, and you only need to ask me."}, {"at": "#app", "say": "This is the real app with demo data in it. Each dot around me is a department you can open.", "tip": "This is the real app, with demo data."}, {"at": "#meet", "say": "That’s me. I’m an AI, so the face is a picture. I plan the job, do the work and wait for your yes.", "tip": "That’s me. I’m an AI, so the face is a picture."}, {"at": "#work", "say": "Before I call a model, I check what you want, how hard it is and what could go wrong. Rules on your computer do that, not a model.", "ask": [{"q": "Why check first?", "a": "A quick question gets a quick answer. The long planning, and the budget it uses, is kept for work that needs it."}], "tip": "I plan first, so a small question stays small."}, {"at": "#minds", "say": "I can use one model or several. Choose it yourself, or let me pick. On a hard question I ask at least three and give you one answer.", "tip": "No new AI plan needed if you already have one."}, {"at": "#hands", "say": "I work with files, commands and the web. I can also listen, talk, and read your Gmail once you connect it.", "ask": [{"q": "Do you send mail for me?", "a": "Not yet. Once you connect Gmail, I can read it when you ask, and write the reply for you to copy.", "go": "#ask", "label": "See how I ask"}], "tip": "Pick one, and think of a job you’d give me."}, {"at": "#ask", "say": "Here I stop and wait for you. Try both answers. Nothing real goes online.", "tip": "I stop here until you answer. Try both buttons."}, {"at": "#dial", "say": "You choose how often I ask. A step that can’t be undone waits for you on every setting.", "tip": "If I ask too often, turn me down here."}, {"at": "#log", "say": "My log shows what I did and what you decided. Each line carries a fingerprint of the one before it, so an edit shows.", "ask": [{"q": "Can someone still edit it?", "a": "Yes, a file on a computer can always be changed. You’d see it, because the lines after the edit stop matching."}], "tip": "Try to change my log. You’ll see it break."}, {"at": "#keep", "say": "Small details fade within a day. If you say “remember that”, I keep it for later chats.", "tip": "Say “remember that”, and you won’t have to say it again."}, {"at": "#scan", "say": "Give me a site or repo you own. I’ll list what’s exposed, suggest fixes and write you a report.", "tip": "I only check sites and repos you say are yours."}, {"at": "#why", "say": "These five are what I’d want you to compare with whatever you use now.", "tip": "Compare these five with what you use now."}, {"at": "#films", "say": "The short film shows me working. The longer one explains how I’m built. Both show an earlier version of me.", "tip": "Both films show an earlier version of me."}, {"at": "#demo", "say": "Bring something you’d really want done this week. You’ll see quickly if I’m any good at it.", "tip": "Bring me something you need done this week.", "ask": [{"q": "What does it cost?", "a": "There’s no price yet. I’m in private preview, so you try me on a call."}, {"q": "What should I bring?", "a": "Something you’d really hand over: a file to fix, a question to research or a site of yours to check."}]}], "always": [{"q": "Can I trust you with real work?", "a": "Up to a point, and you set it. Anything that can’t be undone waits for your yes, and you can check my log afterwards.", "go": "#ask", "label": "Show me"}, {"q": "What can you do?", "a": "I read and edit files, run commands and search the web. I can talk and listen, and I come with over 200 skills. Connect Gmail and I can read your mail too.", "go": "#hands", "label": "Show me"}, {"q": "Which models do you use?", "a": "Claude Code, Codex or Gemini if you have them, your own API keys, or a model on your computer. If one fails, I move to the next.", "go": "#minds", "label": "Show me"}, {"q": "Where does my data live?", "a": "Your chats and my memory are saved on your computer. If you choose an online model, it gets what it needs to answer. A local model runs on your machine.", "go": "#keep", "label": "Show me"}, {"q": "Can I set a limit?", "a": "Yes. You can give me a monthly budget and a cap for each run.", "go": "#why", "label": "Show me"}, {"q": "How do I try you?", "a": "Bring a real task to a call. You’ll see how I do it, and where I stop to ask you.", "go": "#demo", "label": "Take me there"}]}</script>
+<dialog id="dlg" aria-label="The film. It has no sound: coloured tiles spiral out, settle into Daena’s ten departments, then turn over to show her emblem."><button type="button" id="shut">Close</button><video id="big" src="assets/story/film.mp4" controls muted playsinline preload="none"></video></dialog>
+<script type="application/json" id="daena-guide">{"note": "Daena is an AI. These are prepared answers, not the live app.", "places": [{"at": "#top", "say": "Hi, I’m Daena. Give me a job and you can watch how I do it.", "tip": "Hi, I’m Daena. Scroll, and I’ll show you what I can take off your hands."}, {"at": "#film", "say": "Each colour is one of my departments. You ask me, and I work in all ten.", "ask": [{"q": "What are the ten?", "a": "Engineering, Product, Marketing, Sales, Finance, Operations, Research, Legal, Skills and Security. Each one has its own chat.", "go": "#app", "label": "See them in the app"}], "tip": "Ten departments, and you only need to ask me."}, {"at": "#app", "say": "This is the real app with demo data in it. Each dot around me is a department you can open.", "tip": "This is the real app, with demo data."}, {"at": "#meet", "say": "That’s me. I’m an AI, so the face is a picture. I plan the job, do the work and wait for your yes.", "tip": "That’s me. I’m an AI, so the face is a picture."}, {"at": "#work", "say": "Before I call a model, I check what you want, how hard it is and what could go wrong. Rules on your computer do that, not a model.", "ask": [{"q": "Why check first?", "a": "A quick question gets a quick answer. The long planning, and the budget it uses, is kept for work that needs it."}], "tip": "I plan first, so a small question stays small."}, {"at": "#minds", "say": "I can use one model or several. Choose it yourself, or let me pick. On a hard question I ask at least three and give you one answer.", "tip": "No new AI plan needed if you already have one."}, {"at": "#hands", "say": "I work with files, commands and the web. I can also listen, talk, and read your Gmail once you connect it.", "ask": [{"q": "Do you send mail for me?", "a": "Not yet. Once you connect Gmail, I can read it when you ask, and write the reply for you to copy.", "go": "#ask", "label": "See how I ask"}], "tip": "Pick one, and think of a job you’d give me."}, {"at": "#ask", "say": "Here I stop and wait for you. Try both answers. Nothing real goes online.", "tip": "I stop here until you answer. Try both buttons."}, {"at": "#dial", "say": "You choose how often I ask. A step that can’t be undone waits for you on every setting.", "tip": "If I ask too often, turn me down here."}, {"at": "#log", "say": "My log shows what I did and what you decided. Each line carries a fingerprint of the one before it, so an edit shows.", "ask": [{"q": "Can someone still edit it?", "a": "Yes, a file on a computer can always be changed. You’d see it, because the lines after the edit stop matching."}], "tip": "Try to change my log. You’ll see it break."}, {"at": "#keep", "say": "Small details fade within a day. If you say “remember that”, I keep it for later chats.", "tip": "Say “remember that”, and you won’t have to say it again."}, {"at": "#scan", "say": "Give me a site or repo you own. I’ll list what’s exposed, suggest fixes and write you a report.", "tip": "I only check sites and repos you say are yours."}, {"at": "#why", "say": "These five are what I’d want you to compare with whatever you use now.", "tip": "Compare these five with what you use now."}, {"at": "#films", "say": "The film shows me working. It’s an earlier version of me.", "tip": "This film shows an earlier version of me."}, {"at": "#demo", "say": "Bring something you’d really want done this week. You’ll see quickly if I’m any good at it.", "tip": "Bring me something you need done this week.", "ask": [{"q": "What does it cost?", "a": "There’s no price yet. I’m in private preview, so you try me on a call."}, {"q": "What should I bring?", "a": "Something you’d really hand over: a file to fix, a question to research or a site of yours to check."}]}], "always": [{"q": "Can I trust you with real work?", "a": "Up to a point, and you set it. Anything that can’t be undone waits for your yes, and you can check my log afterwards.", "go": "#ask", "label": "Show me"}, {"q": "What can you do?", "a": "I read and edit files, run commands and search the web. I can talk and listen, and I come with over 200 skills. Connect Gmail and I can read your mail too.", "go": "#hands", "label": "Show me"}, {"q": "Which models do you use?", "a": "Claude Code, Codex or Gemini if you have them, your own API keys, or a model on your computer. If one fails, I move to the next.", "go": "#minds", "label": "Show me"}, {"q": "Where does my data live?", "a": "Your chats and my memory are saved on your computer. If you choose an online model, it gets what it needs to answer. A local model runs on your machine.", "go": "#keep", "label": "Show me"}, {"q": "Can I set a limit?", "a": "Yes. You can give me a monthly budget and a cap for each run.", "go": "#why", "label": "Show me"}, {"q": "How do I try you?", "a": "Bring a real task to a call. You’ll see how I do it, and where I stop to ask you.", "go": "#demo", "label": "Take me there"}]}</script>
 <script src="assets/daena-guide.js"></script>
 <script src="assets/section-motion.js"></script>
 <script>
@@ -447,14 +452,12 @@ document.querySelectorAll('.vid button').forEach(b=>b.onclick=()=>{const v=b.pre
 const rise=new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}}),{threshold:.25}); document.querySelectorAll('.why li').forEach(e=>rise.observe(e));
 document.querySelector('main').addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();jump(a.getAttribute('href'))}});
 }
-// the demo form says "sent" only when the mail service confirms it
-{ const f=document.getElementById('demoForm'),said=f.querySelector('.said'),send=f.querySelector('button');
-  f.onsubmit=async e=>{ e.preventDefault(); said.className='said'; const bad=f.querySelector(':invalid');
-    if(bad){said.classList.add('no');said.textContent=bad.type==='email'&&bad.value?'That email address doesn’t look complete.':'Please fill in your name, your email and the job.';bad.focus();return}
-    const d=Object.fromEntries(new FormData(f)); send.disabled=true; send.textContent='Sending';
-    try{ const r=await fetch('https://formsubmit.co/ajax/masoud.masoori@mas-ai.co',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'Daena demo request: '+d.name,_template:'table',...d})}),j=await r.json(); if(!r.ok||String(j.success)!=='true')throw 0; said.classList.add('ok'); said.textContent='Sent. Masoud will write back to '+d.email+'.'; f.reset() }
-    catch{ said.classList.add('no'); said.textContent='That didn’t go through. '; const a=document.createElement('a'); a.href='mailto:masoud.masoori@mas-ai.co?subject='+encodeURIComponent('Daena demo request')+'&body='+encodeURIComponent(d.message+'\n\n'+d.name); a.textContent='Send it from your own email instead.'; said.append(a) }
-    send.disabled=false; send.textContent='Send my task' } }
+// the demo form writes an email in the visitor's own email app; nothing goes through another service
+{ const f=document.getElementById('demoForm'),said=document.getElementById('said'),TO='masoud.masoori@mas-ai.co';
+  f.onsubmit=e=>{ e.preventDefault(); said.className='said'; f.querySelectorAll('input,textarea').forEach(x=>x.setAttribute('aria-invalid',!x.checkValidity())); const bad=f.querySelector(':invalid');
+    if(bad){said.classList.add('no');said.textContent=bad.type==='email'&&bad.value?'That email address doesn’t look complete.':'Please fill in '+(bad.name==='name'?'your name.':bad.name==='email'?'your email.':'the task.');bad.focus();return}
+    const d=Object.fromEntries(new FormData(f)); location.href='mailto:'+TO+'?subject='+encodeURIComponent('A task for Daena')+'&body='+encodeURIComponent(d.message+'\n\n'+d.name+'\n'+d.email);
+    said.classList.add('ok'); said.textContent='Your email is ready to send in your email app. If nothing opened, write to '+TO+'.' } }
 </script>
 </body>
 </html>
